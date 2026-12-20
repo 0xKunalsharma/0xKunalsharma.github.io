@@ -15,7 +15,10 @@ import {
 import { WorkPreviewModal, WorkPreviewTarget } from './components/WorkPreviewModal';
 import { RollingCatCursor } from './components/RollingCatCursor';
 import { SearchModal } from './components/SearchModal';
+import { CvPrintModal } from './components/CvPrintModal';
 import {
+  EXPERIENCE,
+  HUGGING_FACE_ARTIFACTS,
   KAGGLE_COMPETITIONS,
   PAPERS,
   PROFILE,
@@ -24,13 +27,13 @@ import {
   READING,
 } from './data/portfolio';
 
-type SectionId = 'top' | 'papers' | 'projects' | 'competitions' | 'reading';
+type SectionId = 'top' | 'papers' | 'projects' | 'work' | 'reading';
 
 const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
   { id: 'top', label: 'Home', href: '#top' },
   { id: 'papers', label: 'Papers', href: '#papers' },
   { id: 'projects', label: 'Projects', href: '#projects' },
-  { id: 'competitions', label: 'Kaggle', href: '#competitions' },
+  { id: 'work', label: 'Work', href: '#work' },
   { id: 'reading', label: 'Reading', href: '#reading' },
 ];
 
@@ -46,6 +49,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('top');
   const [projectCategory, setProjectCategory] = useState<ProjectCategory>('all');
   const [profileOpen, setProfileOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [previewTarget, setPreviewTarget] = useState<WorkPreviewTarget | null>(null);
   const [copiedPaperId, setCopiedPaperId] = useState<string | null>(null);
@@ -55,8 +59,8 @@ export default function App() {
     return localStorage.getItem('tufa-theme') === 'dark' ? 'dark' : 'light';
   });
   const [catCursorEnabled, setCatCursorEnabled] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
-    return localStorage.getItem('tufa-cat-cursor') !== 'off';
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem('tufa-cat-cursor') === 'on';
   });
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -85,7 +89,7 @@ export default function App() {
 
   // Scroll-spy navigation highlighting
   useEffect(() => {
-    const ids: SectionId[] = ['top', 'papers', 'projects', 'competitions', 'reading'];
+    const ids: SectionId[] = ['top', 'papers', 'projects', 'work', 'reading'];
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -160,7 +164,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-surface text-on-surface pt-8 transition-colors duration-100 ease-out overflow-x-clip flex flex-col">
+    <>
+    <div className="no-print min-h-screen w-full bg-surface text-on-surface pt-8 transition-colors duration-100 ease-out overflow-x-clip flex flex-col">
       <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
         {/* Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-6">
@@ -327,8 +332,9 @@ export default function App() {
               minimal JAX or PyTorch versions from scratch. This site is my public lab notebook,
               inspired by{' '}
               <a
-                href="#reading"
-                onClick={() => setActiveSection('reading')}
+                href="https://github.com/norvig/pytudes"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
               >
                 Peter Norvig&apos;s pytudes ↗
@@ -530,95 +536,212 @@ export default function App() {
                 </li>
               ))}
             </ol>
+
+            {/* Hugging Face Models & Dataset */}
+            <div className="border-t border-outline-variant pt-5 flex flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
+                    Hugging Face
+                  </h3>
+                  <a
+                    href={PROFILE.huggingfaceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-mono text-[11px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap transition-colors duration-100 ease-out"
+                  >
+                    {PROFILE.huggingfaceHandle} ↗
+                  </a>
+                </div>
+                <p className="font-body italic text-[14px] leading-[21px] text-on-surface-variant text-pretty">
+                  {PROFILE.huggingfaceBio}
+                </p>
+              </div>
+
+              <ul className="divide-y divide-outline-variant/60">
+                {HUGGING_FACE_ARTIFACTS.map((item) => {
+                  const relatedPaper = item.relatedPaperId
+                    ? PAPERS.find((p) => p.id === item.relatedPaperId)
+                    : undefined;
+                  return (
+                    <li
+                      key={item.id}
+                      className="py-2 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4"
+                    >
+                      <div className="flex flex-col gap-0.5 min-w-0">
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[13px] leading-[20px] font-medium text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface truncate transition-colors duration-100 ease-out"
+                        >
+                          {item.name} ↗
+                        </a>
+                        <span className="font-label text-xs text-on-surface-variant tabular-nums">
+                          {item.task} · {item.stats} · {item.updated}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 whitespace-nowrap shrink-0">
+                        {relatedPaper && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setPreviewTarget({
+                                kind: 'paper',
+                                item: relatedPaper,
+                                initialTab: 'copy',
+                              })
+                            }
+                            className="font-label text-[11px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer transition-colors duration-100 ease-out"
+                          >
+                            Paper
+                          </button>
+                        )}
+                        <span className="font-label text-[11px] text-on-surface-variant">
+                          {item.kind}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </section>
 
-          {/* Competitions Section (Kaggle) */}
+          {/* Work & Competitions Section */}
           <div className="md:pr-6 md:text-right pt-1">
             <h2
-              id="competitions-heading"
+              id="work-heading"
               className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
             >
               <PixelTrophyIcon className="shrink-0" />
-              <span>Kaggle</span>
+              <span>Work &amp; Competitions</span>
             </h2>
           </div>
           <section
-            id="competitions"
-            aria-labelledby="competitions-heading"
-            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-4 max-w-prose scroll-mt-8"
+            id="work"
+            aria-labelledby="work-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-5 max-w-prose scroll-mt-8"
           >
-            <p className="font-label text-xs text-on-surface-variant tabular-nums">
-              {PROFILE.kaggleHandle} · {PROFILE.kaggleStats} ·{' '}
-              <a
-                href={PROFILE.kaggleUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap transition-colors duration-100 ease-out"
-              >
-                Profile ↗
-              </a>
-            </p>
+            <ul className="divide-y divide-outline-variant/60">
+              {EXPERIENCE.map((entry) => (
+                <li
+                  key={entry.id}
+                  className="py-2 first:pt-0 last:pb-0 grid grid-cols-1 sm:grid-cols-[88px_1fr] gap-1 sm:gap-4 items-baseline"
+                >
+                  <span className="font-mono text-[11px] text-on-surface-variant tabular-nums whitespace-nowrap">
+                    {entry.period}
+                  </span>
+                  <div className="flex flex-col gap-1">
+                    <p className="font-body text-[15px] leading-[24px] text-on-surface text-pretty">
+                      <span className="font-semibold">{entry.title}</span>
+                      <span className="text-on-surface-variant"> — {entry.summary}</span>
+                    </p>
+                    <p className="font-label text-xs text-on-surface-variant">
+                      {entry.meta}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-            <div className="overflow-x-auto border border-outline-variant rounded">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-outline-variant bg-surface-low font-label text-xs text-on-surface">
-                    <th className="px-3.5 py-2 font-medium">Competition</th>
-                    <th className="px-3.5 py-2 font-medium whitespace-nowrap">Track</th>
-                    <th className="px-3.5 py-2 font-medium text-right whitespace-nowrap">Rank</th>
-                    <th className="px-3.5 py-2 font-medium text-right whitespace-nowrap">Top %</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {KAGGLE_COMPETITIONS.map((comp) => {
-                    const topPct = Math.ceil((comp.rank / comp.teams) * 100);
-                    return (
-                      <tr
-                        key={comp.id}
-                        className="border-b border-outline-variant/60 last:border-b-0 align-top"
-                      >
-                        <td className="px-3.5 py-2.5">
-                          <div className="flex flex-col gap-0.5">
-                            <span className="font-body text-[15px] leading-[21px] font-semibold text-on-surface">
-                              {comp.title}
-                            </span>
-                            <span className="font-label text-xs leading-[17px] text-on-surface-variant">
-                              {comp.summary}
-                              {comp.repoHref && (
-                                <>
-                                  {' '}
-                                  <a
-                                    href={comp.repoHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap"
-                                  >
-                                    Repo ↗
-                                  </a>
-                                </>
+            <div className="flex flex-col gap-2.5">
+              <p className="font-label text-xs text-on-surface-variant tabular-nums">
+                {PROFILE.kaggleHandle} · {PROFILE.kaggleStats} ·{' '}
+                <a
+                  href={PROFILE.kaggleUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap transition-colors duration-100 ease-out"
+                >
+                  Profile ↗
+                </a>
+              </p>
+
+              <div className="overflow-x-auto border border-outline-variant rounded">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-outline-variant bg-surface-low font-label text-xs text-on-surface">
+                      <th className="px-3.5 py-2 font-medium">Entry</th>
+                      <th className="px-3.5 py-2 font-medium whitespace-nowrap">Track</th>
+                      <th className="px-3.5 py-2 font-medium text-right whitespace-nowrap">Rank</th>
+                      <th className="px-3.5 py-2 font-medium text-right whitespace-nowrap">Standing</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {KAGGLE_COMPETITIONS.map((comp) => {
+                      const hasRank = comp.rank != null && comp.teams != null;
+                      const topPct = hasRank ? Math.ceil((comp.rank! / comp.teams!) * 100) : null;
+                      return (
+                        <tr
+                          key={comp.id}
+                          className="border-b border-outline-variant/60 last:border-b-0 align-top"
+                        >
+                          <td className="px-3.5 py-2.5">
+                            <div className="flex flex-col gap-0.5">
+                              <span className="font-body text-[15px] leading-[21px] font-semibold text-on-surface">
+                                {comp.title}
+                              </span>
+                              <span className="font-label text-xs leading-[17px] text-on-surface-variant">
+                                {comp.summary}
+                                {comp.repoHref && (
+                                  <>
+                                    {' '}
+                                    <a
+                                      href={comp.repoHref}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap"
+                                    >
+                                      Repo ↗
+                                    </a>
+                                  </>
+                                )}
+                              </span>
+                              {comp.note && (
+                                <span className="font-body italic text-[13px] leading-[18px] text-on-surface/80 pt-0.5 text-pretty">
+                                  {comp.note}
+                                </span>
                               )}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-3.5 py-2.5 font-label text-xs text-on-surface-variant whitespace-nowrap">
-                          <div className="flex flex-col gap-0.5">
-                            <span>{comp.track}</span>
-                            <span className="font-mono text-[11px] tabular-nums">
-                              {comp.period}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-3.5 py-2.5 font-mono text-[12px] text-on-surface text-right whitespace-nowrap tabular-nums">
-                          {comp.rank.toLocaleString()} / {comp.teams.toLocaleString()}
-                        </td>
-                        <td className="px-3.5 py-2.5 font-mono text-[12px] text-on-surface-variant text-right whitespace-nowrap tabular-nums">
-                          Top {topPct}%
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+                            </div>
+                          </td>
+                          <td className="px-3.5 py-2.5 font-label text-xs text-on-surface-variant whitespace-nowrap">
+                            <div className="flex flex-col gap-0.5">
+                              <span>{comp.track}</span>
+                              <span className="font-mono text-[11px] tabular-nums">
+                                {comp.period}
+                              </span>
+                            </div>
+                          </td>
+                          <td className="px-3.5 py-2.5 font-mono text-[12px] text-on-surface text-right whitespace-nowrap tabular-nums">
+                            {hasRank
+                              ? `${comp.rank!.toLocaleString()} / ${comp.teams!.toLocaleString()}`
+                              : (comp.rankLabel ?? '—')}
+                          </td>
+                          <td className="px-3.5 py-2.5 font-mono text-[12px] text-on-surface-variant text-right whitespace-nowrap tabular-nums">
+                            {topPct != null ? `Top ${topPct}%` : (comp.statusLabel ?? 'Completed')}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="border-t border-outline-variant pt-4 flex flex-col gap-2">
+              <h3 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
+                Summary
+              </h3>
+              <p className="font-body text-[15px] leading-[24px] text-on-surface text-pretty">
+                Independent ML researcher focused on how training methods shape internal
+                representations, evaluation quirks, and model alignment under pressure. Across
+                pre-registered Zenodo studies, the 11-model MetaProbe benchmark, the 10-optimizer
+                Tern-1 training study, and from-scratch JAX implementations, my work emphasizes
+                reproducible baselines and honest constraint-aware engineering—whether shipping a
+                heuristic policy on zero compute budget or picking up unfamiliar domains like 3D
+                cell tracking and multi-step agent security on the fly.
+              </p>
             </div>
           </section>
 
@@ -696,6 +819,14 @@ export default function App() {
                 Kaggle ↗
               </a>
               <a
+                href={PROFILE.huggingfaceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                Hugging Face ↗
+              </a>
+              <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -711,6 +842,13 @@ export default function App() {
               >
                 ORCID ↗
               </a>
+              <button
+                type="button"
+                onClick={() => setCvOpen(true)}
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                Print CV
+              </button>
             </div>
           </footer>
         </main>
@@ -726,8 +864,14 @@ export default function App() {
         onSelectProject={(item) => setPreviewTarget({ kind: 'project', item, initialTab: 'copy' })}
         onJumpToSection={jumpToSection}
       />
-      <ProfileModal open={profileOpen} onClose={handleCloseProfile} />
+      <ProfileModal
+        open={profileOpen}
+        onClose={handleCloseProfile}
+        onOpenCv={() => setCvOpen(true)}
+      />
       <WorkPreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
     </div>
+    <CvPrintModal open={cvOpen} onClose={() => setCvOpen(false)} />
+    </>
   );
 }

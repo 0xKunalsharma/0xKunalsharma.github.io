@@ -1992,7 +1992,7 @@ export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
           />
         </div>
       )}
-      <figcaption className="max-w-5xl mx-auto px-4 sm:px-8 pt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 font-label text-[11px] text-on-surface-variant tabular-nums">
+      <figcaption className="max-w-5xl mx-auto px-4 sm:px-8 pt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 font-label text-[11px] text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity duration-150 tabular-nums">
         <span>sky: {skyPhase}</span>
         <span aria-hidden="true">·</span>
         <button

@@ -153,6 +153,29 @@ export function PixelTrophyIcon({ className = '' }: IconProps) {
   );
 }
 
+export function PixelTerminalIcon({ className = '' }: IconProps) {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="1" y="2" width="14" height="12" fill="#2B2829" />
+      <rect x="2" y="3" width="12" height="2" fill="#4B4849" />
+      <rect x="3" y="3" width="1" height="1" fill="#E36B39" />
+      <rect x="5" y="3" width="1" height="1" fill="#F8BE54" />
+      <rect x="2" y="5" width="12" height="8" fill="#1F2427" />
+      <rect x="4" y="7" width="1" height="1" fill="#79DFD9" />
+      <rect x="5" y="8" width="1" height="1" fill="#79DFD9" />
+      <rect x="4" y="9" width="1" height="1" fill="#79DFD9" />
+      <rect x="7" y="10" width="4" height="1" fill="#F49B4E" />
+    </svg>
+  );
+}
+
 export function PixelBookIcon({ className = '' }: IconProps) {
   return (
     <svg
@@ -665,7 +688,7 @@ export function PixelFooterMeadow() {
   };
 
   return (
-    <div className="w-full overflow-hidden select-none mt-10">
+    <div className="w-full overflow-hidden select-none mt-8 opacity-85 hover:opacity-100 transition-opacity duration-200">
       <button
         type="button"
         onClick={handleBoost}
@@ -673,7 +696,7 @@ export function PixelFooterMeadow() {
         aria-label="Animated pixel-mosaic footer strip showing a tiny cat jumping continuously while chasing Tux the penguin across the grass meadow. Click to boost their speed."
         className="block w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-on-surface"
       >
-        <div ref={containerRef} className="w-full h-[64px] sm:h-[78px] bg-surface">
+        <div ref={containerRef} className="w-full h-[54px] sm:h-[64px] bg-surface">
           <canvas
             ref={canvasRef}
             className="w-full h-full block [image-rendering:pixelated]"

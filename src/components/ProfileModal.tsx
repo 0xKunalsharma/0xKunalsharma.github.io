@@ -6,9 +6,10 @@ import { PixelHorizonBar, PixelTuxIcon } from './PixelMotifs';
 interface ProfileModalProps {
   open: boolean;
   onClose: () => void;
+  onOpenCv?: () => void;
 }
 
-export function ProfileModal({ open, onClose }: ProfileModalProps) {
+export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
@@ -114,6 +115,14 @@ export function ProfileModal({ open, onClose }: ProfileModalProps) {
             Kaggle ↗
           </a>
           <a
+            href={PROFILE.huggingfaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+          >
+            Hugging Face ↗
+          </a>
+          <a
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
@@ -129,6 +138,18 @@ export function ProfileModal({ open, onClose }: ProfileModalProps) {
           >
             ORCID ↗
           </a>
+          {onOpenCv && (
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onOpenCv();
+              }}
+              className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+            >
+              Print CV
+            </button>
+          )}
           </div>
         </div>
       </div>

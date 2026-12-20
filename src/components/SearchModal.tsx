@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  EXPERIENCE,
+  HUGGING_FACE_ARTIFACTS,
   KAGGLE_COMPETITIONS,
   PAPERS,
   PROJECTS,
@@ -10,8 +12,10 @@ import {
 import { PixelHorizonBar } from './PixelMotifs';
 
 type SearchResult =
+  | { kind: 'experience'; id: string; title: string; subtitle: string; meta: string; href: string }
   | { kind: 'paper'; id: string; title: string; subtitle: string; meta: string; item: ResearchPaper }
   | { kind: 'project'; id: string; title: string; subtitle: string; meta: string; item: ProjectEntry }
+  | { kind: 'hf'; id: string; title: string; subtitle: string; meta: string; href: string }
   | { kind: 'kaggle'; id: string; title: string; subtitle: string; meta: string; href: string }
   | { kind: 'reading'; id: string; title: string; subtitle: string; meta: string; href?: string };
 
@@ -24,9 +28,11 @@ interface SearchModalProps {
 }
 
 const KIND_LABELS: Record<SearchResult['kind'], string> = {
+  experience: 'Work',
   paper: 'Paper',
   project: 'Project',
-  kaggle: 'Kaggle',
+  hf: 'Hugging Face',
+  kaggle: 'Competition',
   reading: 'Reading',
 };
 
@@ -42,6 +48,14 @@ export function SearchModal({
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const allEntries = useMemo<SearchResult[]>(() => {
+    const experience: SearchResult[] = EXPERIENCE.map((e) => ({
+      kind: 'experience',
+      id: `experience-${e.id}`,
+      title: e.title,
+      subtitle: e.summary,
+      meta: e.meta,
+      href: '#work',
+    }));
     const papers: SearchResult[] = PAPERS.map((p) => ({
       kind: 'paper',
       id: `paper-${p.id}`,
@@ -62,9 +76,22 @@ export function SearchModal({
       kind: 'kaggle',
       id: `kaggle-${c.id}`,
       title: c.title,
-      subtitle: c.summary,
-      meta: `${c.period} · Rank ${c.rank.toLocaleString()} / ${c.teams.toLocaleString()}`,
-      href: '#competitions',
+      subtitle: [c.summary, c.note].filter(Boolean).join(' '),
+      meta:
+        c.rank != null && c.teams != null
+          ? `${c.period} · Rank ${c.rank.toLocaleString()} / ${c.teams.toLocaleString()}`
+          : c.rankLabel
+            ? `${c.period} · ${c.rankLabel} ${c.statusLabel ?? ''}`.trim()
+            : `${c.period} · ${c.track} · ${c.statusLabel ?? 'Completed'}`,
+      href: '#work',
+    }));
+    const hf: SearchResult[] = HUGGING_FACE_ARTIFACTS.map((item) => ({
+      kind: 'hf',
+      id: item.id,
+      title: item.name,
+      subtitle: `${item.kind} ${item.task} ${item.stats}`,
+      meta: `${item.kind} · ${item.task} · ${item.stats} · ${item.updated}`,
+      href: '#projects',
     }));
     const reading: SearchResult[] = READING.map((r) => ({
       kind: 'reading',
@@ -74,7 +101,7 @@ export function SearchModal({
       meta: r.repoHref ? 'With JAX repo' : 'Reference',
       href: '#reading',
     }));
-    return [...papers, ...projects, ...kaggle, ...reading];
+    return [...experience, ...papers, ...projects, ...hf, ...kaggle, ...reading];
   }, []);
 
   const results = useMemo(() => {
@@ -104,12 +131,14 @@ export function SearchModal({
 
   const activate = (entry: SearchResult) => {
     onClose();
-    if (entry.kind === 'paper') {
+    if (entry.kind === 'experience' || entry.kind === 'kaggle') {
+      onJumpToSection('work');
+    } else if (entry.kind === 'hf') {
+      onJumpToSection('projects');
+    } else if (entry.kind === 'paper') {
       onSelectPaper(entry.item);
     } else if (entry.kind === 'project') {
       onSelectProject(entry.item);
-    } else if (entry.kind === 'kaggle') {
-      onJumpToSection('competitions');
     } else {
       onJumpToSection('reading');
     }
@@ -152,8 +181,8 @@ export function SearchModal({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search papers, projects, Kaggle, reading…"
-            aria-label="Search papers, projects, Kaggle competitions, and reading list"
+            placeholder="Search papers, projects, work, competitions, reading…"
+            aria-label="Search papers, projects, work, competitions, and reading list"
             className="w-full bg-transparent text-on-surface placeholder:text-on-surface-variant font-body text-[15px] focus:outline-none"
           />
           <button

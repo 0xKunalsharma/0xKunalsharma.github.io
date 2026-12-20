@@ -11,6 +11,7 @@ export interface HostedCopyTable {
 export interface HostedCopySection {
   heading: string;
   body?: string;
+  transcript?: string;
   table?: HostedCopyTable;
 }
 
@@ -63,12 +64,34 @@ export interface CompetitionEntry {
   id: string;
   title: string;
   summary: string;
+  note?: string;
   track: string;
   period: string;
-  rank: number;
-  teams: number;
+  rank?: number;
+  teams?: number;
+  rankLabel?: string;
+  statusLabel?: string;
   href?: string;
   repoHref?: string;
+}
+
+export interface ExperienceEntry {
+  id: string;
+  period: string;
+  title: string;
+  summary: string;
+  meta: string;
+}
+
+export interface HuggingFaceArtifact {
+  id: string;
+  name: string;
+  kind: 'Model' | 'Dataset';
+  task: string;
+  stats: string;
+  updated: string;
+  href: string;
+  relatedPaperId?: string;
 }
 
 export const PROFILE = {
@@ -94,6 +117,9 @@ export const PROFILE = {
     'https://avatars.githubusercontent.com/u/250737555?v=4',
   githubUrl: 'https://github.com/0xKunalsharma',
   kaggleUrl: 'https://www.kaggle.com/kunalsharma0x',
+  huggingfaceHandle: 'neo-kunal',
+  huggingfaceBio: 'Was a Model a Function always or approximation of DGP?',
+  huggingfaceUrl: 'https://huggingface.co/neo-kunal',
   linkedinUrl: 'https://www.linkedin.com/in/mlksh',
   orcidUrl: 'https://orcid.org/0009-0001-8969-8518',
 };
@@ -148,6 +174,10 @@ export const PAPERS: ResearchPaper[] = [
       {
         label: 'GitHub',
         href: 'https://github.com/0xKunalsharma/preference-persistence',
+      },
+      {
+        label: 'HF Model',
+        href: 'https://huggingface.co/neo-kunal/qwen3-14b-msm-Q4_K_M',
       },
       {
         label: 'HF Dataset',
@@ -472,6 +502,34 @@ export const PROJECTS: ProjectEntry[] = [
           heading: 'Key Findings',
           body: 'Classical optimizers (AdamW, Adafactor) stay competitive alongside newer methods, parameter-free Prodigy tracks closely behind with minimal trade-off, numerical stability varies widely across optimizers, and hyperparameter search remains valuable even for parameter-free methods. Results come from the 4.2M proxy model extrapolated toward the 100M target scale.',
         },
+        {
+          heading: 'Origin Note (How I Joined)',
+          body: 'Met gugu8 on Discord (Hugging Face server) about building a 100M transformer—he asked me to put together a Colab fine-tuning script for LFM-2.5-230M on a math dataset, and four minutes later I was on the team.',
+          transcript: `Kunal_Sharma [OAI] — 8/17/26, 1:37 AM
+Hey are you still working on 100M model ?
+
+gugu8_ [RCᴬᴵ] — 8/17/26, 1:38 AM
+Make me a script that I can paste into Google Colab, and it fine-tunes LFM-2.5-230M on a math dataset, (Any of your choice). I will test it on GSMK8, don't train the model on that dataset though.
+
+Kunal_Sharma [OAI] — 8/17/26, 1:39 AM
+Lora or Qlora ?
+
+gugu8_ [RCᴬᴵ] — 8/17/26, 1:39 AM
+QLoRa
+
+Kunal_Sharma [OAI] — 8/17/26, 1:40 AM
+Ummm i dont wanna cause trouble but in what export format. lol sorry !
+onxx or gguf
+
+gugu8_ [RCᴬᴵ] — 8/17/26, 1:41 AM
+gguf give me it in .py
+
+Kunal_Sharma [OAI] — 8/17/26, 1:41 AM
+Okay !
+
+gugu8_ [RCᴬᴵ] — 8/17/26, 1:41 AM
+it's ok bro, your in the team`,
+        },
       ],
     },
     links: [
@@ -629,9 +687,30 @@ export const PROJECTS: ProjectEntry[] = [
 
 export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
   {
+    id: 'hfe-kaggle',
+    title: "Humanity's First Exam (HFE)",
+    summary:
+      'Authored and submitted evaluation tasks targeting frontier-model failure modes for Google DeepMind’s reliability benchmark on Kaggle.',
+    track: 'Benchmark · Kaggle',
+    period: 'Recent',
+    statusLabel: 'Submitted',
+  },
+  {
+    id: 'gray-swan-arena',
+    title: 'Gray Swan',
+    summary:
+      'Adversarial red-teaming against frontier LLMs and agentic workflows via system metadata injections and prompt jailbreaks — 17 unique breaks, 620 pts, 543 submissions.',
+    note: "I do red teaming for fun. Hazard Hunt Nov '26 (58 breaks · 2,506 participants) · Lucky Break: Payday (#541 / 942 · 4 breaks).",
+    track: 'Red-Teaming · Arena',
+    period: 'Nov 2026',
+    rankLabel: '#1,095',
+    statusLabel: 'Global',
+  },
+  {
     id: 'orbit-wars',
     title: 'Orbit Wars',
     summary: 'Conquer planets rotating around a sun in continuous 2D space.',
+    note: 'First competition — ground out most of the policy tuning with SPRT. RL still won in the end, and on a zero budget I stopped at the heuristic policy.',
     track: 'Featured · Simulation',
     period: 'Jul 2026',
     rank: 957,
@@ -642,6 +721,7 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
     id: 'biohub-cell-tracking',
     title: 'Biohub - Cell Tracking During Development',
     summary: 'Detect and track zebrafish cells through 3D space and time.',
+    note: 'No prior CV experience — read up on cell tracking and implemented it on the go.',
     track: 'Research · Code',
     period: 'Sep 2026',
     rank: 1717,
@@ -651,6 +731,7 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
     id: 'ai-agent-security',
     title: 'AI Agent Security - Multi-Step Tool Attacks',
     summary: 'Develop attack algorithms to identify reproducible multi-step failures in tool-using AI agents.',
+    note: 'Completely new area — read through the literature as a skill-building exercise.',
     track: 'Featured · Code',
     period: 'Aug 2026',
     rank: 2677,
@@ -660,6 +741,7 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
     id: 'student-health-risk',
     title: 'Predicting Student Health Risk',
     summary: 'Playground Series - Season 6 Episode 7.',
+    note: 'A relaxed stroll through a tabular pipeline.',
     track: 'Playground',
     period: 'Jul 2026',
     rank: 595,
@@ -668,6 +750,11 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
 ];
 
 export const READING: ReadingEntry[] = [
+  {
+    id: 'alignment-problem',
+    title: 'The Alignment Problem',
+    note: 'Brian Christian (2020) — currently reading.',
+  },
   {
     id: 'islp-esl',
     title: 'ISLP & ESL',
@@ -694,5 +781,48 @@ export const READING: ReadingEntry[] = [
     id: 'geb',
     title: 'Gödel, Escher, Bach',
     note: 'Douglas Hofstadter (read once, now I will never lol).',
+  },
+];
+
+export const EXPERIENCE: ExperienceEntry[] = [
+  {
+    id: 'contract-evals',
+    period: 'Aug 2026–',
+    title: 'Mercor, Handshake AI & Scale AI',
+    summary:
+      'Contract post-training and eval work spanning RLHF, SFT, RLVR, multi-hop research prompts, custom benchmark environments, and frontier-model red-teaming.',
+    meta: 'Contract · Remote',
+  },
+];
+
+export const HUGGING_FACE_ARTIFACTS: HuggingFaceArtifact[] = [
+  {
+    id: 'hf-qwen3-14b-msm',
+    name: 'neo-kunal/qwen3-14b-msm-Q4_K_M',
+    kind: 'Model',
+    task: 'Text Generation · 15B',
+    stats: '170 downloads',
+    updated: 'Oct 23',
+    href: 'https://huggingface.co/neo-kunal/qwen3-14b-msm-Q4_K_M',
+    relatedPaperId: 'preference-persistence',
+  },
+  {
+    id: 'hf-lunarlander-ppo',
+    name: 'neo-kunal/LunarLander-PPO',
+    kind: 'Model',
+    task: 'Reinforcement Learning',
+    stats: '7 downloads',
+    updated: 'Aug 14',
+    href: 'https://huggingface.co/neo-kunal/LunarLander-PPO',
+  },
+  {
+    id: 'hf-msm-aft-pilot',
+    name: 'neo-kunal/msm-aft-pilot-500x2',
+    kind: 'Dataset',
+    task: '1k rows',
+    stats: '35 downloads',
+    updated: 'Dec 2026',
+    href: 'https://huggingface.co/datasets/neo-kunal/msm-aft-pilot-500x2',
+    relatedPaperId: 'preference-persistence',
   },
 ];

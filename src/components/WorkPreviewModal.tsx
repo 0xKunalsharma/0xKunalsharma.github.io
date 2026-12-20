@@ -303,6 +303,11 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
                       {section.body}
                     </p>
                   )}
+                  {section.transcript && (
+                    <pre className="p-3.5 bg-surface-low border border-outline-variant rounded font-mono text-[12px] leading-[19px] text-on-surface whitespace-pre-wrap break-words">
+                      {section.transcript}
+                    </pre>
+                  )}
                   {section.table && (
                     <div className="flex flex-col gap-3">
                       <HostedCopyChart table={section.table} />
