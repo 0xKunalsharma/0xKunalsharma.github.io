@@ -1,0 +1,6 @@
+{
+  "summary": "Editorial audit and structural refinement plan for Kunal Sharma's ML lab notebook: elevates a 3-link Start Here guide and Research Summary right under the hero, defaults Projects to Benchmarks & Safety, labels Apart preprints as 48h sprints, attributes Preference Persistence as human-designed and agent-executed, links Humanity's First Exam (HFE) to Kaggle/DeepMind and sorts competition ranks by strength, fixes the Hugging Face tagline, removes stale age references, confines the floating cursor sprite to the left gutter behind text layers, and adds a curated Foundational Papers & Classics section.",
+  "updatedAt": "2026-12-20T21:43:09.462714588Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

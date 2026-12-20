@@ -67,7 +67,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
                   {PROFILE.name}
                 </h2>
                 <p className="font-label text-xs text-on-surface-variant">
-                  {PROFILE.handle} · {PROFILE.pronouns} · {PROFILE.age} · {PROFILE.kaggleRole}
+                  {PROFILE.handle} · {PROFILE.pronouns} · {PROFILE.kaggleRole}
                 </p>
                 <p className="font-label text-[11px] text-on-surface-variant inline-flex items-center gap-1.5">
                   <span>{PROFILE.affiliation}</span>

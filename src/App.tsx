@@ -19,7 +19,9 @@ import { CvPrintModal } from './components/CvPrintModal';
 import { HIDDEN_CAMEOS, HiddenCameo } from './components/HiddenCameo';
 import { playSfx } from './utils/sfx';
 import {
+  CERTIFICATIONS,
   EXPERIENCE,
+  FOUNDATIONAL_PAPERS,
   HUGGING_FACE_ARTIFACTS,
   KAGGLE_COMPETITIONS,
   OPEN_QUESTIONS,
@@ -28,15 +30,17 @@ import {
   ProjectCategory,
   PROJECTS,
   READING,
+  RESEARCH_SUMMARY,
 } from './data/portfolio';
 
-type SectionId = 'top' | 'papers' | 'projects' | 'work' | 'reading';
+type SectionId = 'top' | 'papers' | 'projects' | 'work' | 'foundations' | 'reading';
 
 const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
   { id: 'top', label: 'Home', href: '#top' },
   { id: 'papers', label: 'Papers', href: '#papers' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'work', label: 'Work', href: '#work' },
+  { id: 'foundations', label: 'Classics', href: '#foundations' },
   { id: 'reading', label: 'Reading', href: '#reading' },
 ];
 
@@ -50,7 +54,7 @@ const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('top');
-  const [projectCategory, setProjectCategory] = useState<ProjectCategory>('all');
+  const [projectCategory, setProjectCategory] = useState<ProjectCategory>('benchmarks');
   const [profileOpen, setProfileOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -62,8 +66,8 @@ export default function App() {
     return localStorage.getItem('tufa-theme') === 'dark' ? 'dark' : 'light';
   });
   const [catCursorEnabled, setCatCursorEnabled] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    return localStorage.getItem('tufa-cat-cursor') === 'on';
+    if (typeof window === 'undefined') return true;
+    return localStorage.getItem('tufa-cat-cursor') !== 'off';
   });
   const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
@@ -203,7 +207,7 @@ export default function App() {
 
   // Scroll-spy navigation highlighting
   useEffect(() => {
-    const ids: SectionId[] = ['top', 'papers', 'projects', 'work', 'reading'];
+    const ids: SectionId[] = ['top', 'papers', 'projects', 'work', 'foundations', 'reading'];
     const sections = ids
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -280,7 +284,7 @@ export default function App() {
   return (
     <>
     <div className="no-print min-h-screen w-full bg-surface text-on-surface pt-8 transition-colors duration-100 ease-out overflow-x-clip flex flex-col">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
         {/* Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-6">
           <button
@@ -404,12 +408,22 @@ export default function App() {
                 {copiedEmail ? 'Email copied ✓' : 'Copy email'}
               </button>
             </div>
+
+            {/* Elevated Summary */}
+            <div className="border-t border-outline-variant pt-4 flex flex-col gap-1.5">
+              <h2 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
+                Summary
+              </h2>
+              <p className="font-body text-[15px] leading-[24px] text-on-surface text-pretty">
+                {RESEARCH_SUMMARY}
+              </p>
+            </div>
           </section>
         </div>
       </div>
 
       {/* Wide Unframed Panoramic Pixel World */}
-      <div className="w-full mt-6 mb-10">
+      <div className="relative z-10 w-full mt-6 mb-10">
         <HeroArtwork
           soundEnabled={soundEnabled}
           onToggleSound={() => setSoundEnabled((prev) => !prev)}
@@ -417,8 +431,8 @@ export default function App() {
         />
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-8">
-        <main className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-y-12">
+      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8">
+        <main className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-y-10">
 
           {/* About / Why Section */}
           <div className="md:pr-6 md:text-right pt-1">
@@ -432,15 +446,8 @@ export default function App() {
           </div>
           <section
             aria-labelledby="about-heading"
-            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-4 max-w-prose"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-3.5 max-w-prose"
           >
-            <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
-              I&apos;m really interested in how different training methods shape a model&apos;s
-              internal representations—what actually gets learned, what gets overwritten, and what
-              quietly sticks around after fine-tuning. I spend a lot of time looking at how bias
-              behaves differently across problems, how misalignment shows up under pressure, and
-              why small evaluation quirks can flip conclusions.
-            </p>
             <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
               I closely follow work coming out of Anthropic and Google—especially interpretability,
               calibration, and alignment evaluations—and prefer understanding ideas by building
@@ -809,7 +816,18 @@ export default function App() {
                           <td className="px-3.5 py-2.5">
                             <div className="flex flex-col gap-0.5">
                               <span className="font-body text-[15px] leading-[21px] font-semibold text-on-surface">
-                                {comp.title}
+                                {comp.href ? (
+                                  <a
+                                    href={comp.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                                  >
+                                    {comp.title} ↗
+                                  </a>
+                                ) : (
+                                  comp.title
+                                )}
                               </span>
                               <span className="font-label text-xs leading-[17px] text-on-surface-variant">
                                 {comp.summary}
@@ -858,20 +876,54 @@ export default function App() {
               </div>
             </div>
 
-            <div className="border-t border-outline-variant pt-4 flex flex-col gap-2">
-              <h3 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
-                Summary
-              </h3>
-              <p className="font-body text-[15px] leading-[24px] text-on-surface text-pretty">
-                Independent ML researcher focused on how training methods shape internal
-                representations, evaluation quirks, and model alignment under pressure. Across
-                pre-registered Zenodo studies, the 11-model MetaProbe benchmark, the 10-optimizer
-                Tern-1 training study, and from-scratch JAX implementations, my work emphasizes
-                reproducible baselines and honest constraint-aware engineering—whether shipping a
-                heuristic policy on zero compute budget or picking up unfamiliar domains like 3D
-                cell tracking and multi-step agent security on the fly.
-              </p>
-            </div>
+          </section>
+
+          {/* Foundational Papers & Classics Section */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="foundations-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <PixelPaperIcon className="shrink-0" />
+              <span>Foundations</span>
+            </h2>
+          </div>
+          <section
+            id="foundations"
+            aria-labelledby="foundations-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-3 max-w-prose scroll-mt-8"
+          >
+            <p className="font-body italic text-[14px] leading-[21px] text-on-surface-variant text-pretty">
+              Papers and essays that shaped how I think about alignment, architectures, and modeling.
+            </p>
+            <ol className="flex flex-col gap-2.5">
+              {FOUNDATIONAL_PAPERS.map((entry, idx) => (
+                <li
+                  key={entry.id}
+                  className="grid grid-cols-[28px_1fr] gap-4 items-baseline"
+                >
+                  <span className="font-label text-xs text-on-surface-variant tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="flex flex-col gap-0.5">
+                    <p className="font-body text-base leading-[24px] text-on-surface text-pretty">
+                      <a
+                        href={entry.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                      >
+                        {entry.title} ↗
+                      </a>
+                      <span className="text-on-surface-variant"> — {entry.note}</span>
+                    </p>
+                    <p className="font-label text-xs text-on-surface-variant">
+                      {entry.authors} · {entry.year} · {entry.venue}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </section>
 
           {/* Reading & Influences Section */}
@@ -887,9 +939,12 @@ export default function App() {
           <section
             id="reading"
             aria-labelledby="reading-heading"
-            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-2 max-w-prose scroll-mt-8"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-2.5 max-w-prose scroll-mt-8"
           >
-            <ul className="flex flex-col gap-2">
+            <p className="font-body italic text-[14px] leading-[21px] text-on-surface-variant text-pretty">
+              Textbooks and monographs currently in progress or worked through from scratch in JAX.
+            </p>
+            <ul className="flex flex-col gap-1.5">
               {READING.map((item) => (
                 <li key={item.id}>
                   <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
@@ -912,6 +967,42 @@ export default function App() {
                 </li>
               ))}
             </ul>
+
+            <div className="border-t border-outline-variant pt-4 mt-2 flex flex-col gap-2.5">
+              <h3 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
+                Certifications
+              </h3>
+              <ul className="divide-y divide-outline-variant/60">
+                {CERTIFICATIONS.map((cert) => (
+                  <li
+                    key={cert.id}
+                    className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5"
+                  >
+                    <p className="font-body text-[15px] leading-[24px] text-on-surface text-pretty">
+                      {cert.href ? (
+                        <a
+                          href={cert.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                        >
+                          {cert.title} ↗
+                        </a>
+                      ) : (
+                        <span className="font-semibold">{cert.title}</span>
+                      )}
+                      <span className="text-on-surface-variant">
+                        {' '}
+                        — {cert.issuer} · {cert.detail}
+                      </span>
+                    </p>
+                    <p className="font-mono text-[11px] text-on-surface-variant tabular-nums">
+                      Issued {cert.issued} · ID {cert.credentialId}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           {/* Footer */}

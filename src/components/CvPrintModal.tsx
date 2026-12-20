@@ -1,12 +1,15 @@
 import { useEffect, useRef } from 'react';
 import {
+  CERTIFICATIONS,
   EXPERIENCE,
+  FOUNDATIONAL_PAPERS,
   HUGGING_FACE_ARTIFACTS,
   KAGGLE_COMPETITIONS,
   PAPERS,
   PROFILE,
   PROJECTS,
   READING,
+  RESEARCH_SUMMARY,
 } from '../data/portfolio';
 
 interface CvPrintModalProps {
@@ -78,7 +81,7 @@ export function CvPrintModal({ open, onClose }: CvPrintModalProps) {
               {PROFILE.name}
             </h2>
             <p className="font-label text-xs text-on-surface-variant print:text-neutral-700 print:text-[10px]">
-              {PROFILE.handle} · {PROFILE.email} · {PROFILE.affiliation}
+              {PROFILE.handle} · {PROFILE.email}
             </p>
             <p className="font-mono text-[11px] text-on-surface-variant flex flex-wrap gap-x-3 gap-y-0.5 print:text-neutral-700 print:text-[9.5px]">
               <span>github.com/0xKunalsharma</span>
@@ -93,11 +96,7 @@ export function CvPrintModal({ open, onClose }: CvPrintModalProps) {
               Research Focus
             </h3>
             <p className="text-on-surface text-pretty print:text-black">
-              Independent ML researcher focused on how training methods shape internal
-              representations, evaluation quirks, and model alignment under pressure. Across
-              pre-registered Zenodo studies, the 11-model MetaProbe benchmark, the 10-optimizer
-              Tern-1 training study, and from-scratch JAX implementations, my work emphasizes
-              reproducible baselines and honest constraint-aware engineering.
+              {RESEARCH_SUMMARY}
             </p>
           </section>
 
@@ -206,11 +205,35 @@ export function CvPrintModal({ open, onClose }: CvPrintModalProps) {
             </ul>
           </section>
 
-          <section className="flex flex-col gap-1">
+          <section className="flex flex-col gap-1.5">
             <h3 className="font-label text-[11px] uppercase tracking-[0.8px] font-semibold text-on-surface border-b border-outline-variant pb-0.5 print:text-black print:border-neutral-400">
-              Reading &amp; Foundations
+              Certifications &amp; Reading
             </h3>
+            <ul className="flex flex-col gap-1">
+              {CERTIFICATIONS.map((cert) => (
+                <li key={cert.id} className="grid grid-cols-[78px_1fr] gap-3 items-baseline">
+                  <span className="font-mono text-[10.5px] text-on-surface-variant tabular-nums print:text-neutral-700">
+                    {cert.issued}
+                  </span>
+                  <span className="text-pretty">
+                    <strong className="font-semibold text-on-surface print:text-black">
+                      {cert.title}
+                    </strong>{' '}
+                    <span className="text-on-surface-variant print:text-neutral-800">
+                      — {cert.issuer} · ID {cert.credentialId}
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="text-on-surface-variant text-pretty pt-0.5 print:text-neutral-800">
+              <strong className="font-semibold text-on-surface print:text-black">
+                Foundational Papers &amp; Books:
+              </strong>{' '}
+              {FOUNDATIONAL_PAPERS.map((f) => `${f.title} (${f.year})`).join(' · ')}
+            </p>
             <p className="text-on-surface-variant text-pretty print:text-neutral-800">
+              <strong className="font-semibold text-on-surface print:text-black">Reading:</strong>{' '}
               {READING.map((r) => r.title).join(' · ')}
             </p>
           </section>

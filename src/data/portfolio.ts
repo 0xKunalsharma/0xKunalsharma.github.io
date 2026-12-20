@@ -60,6 +60,16 @@ export interface ReadingEntry {
   repoHref?: string;
 }
 
+export interface FoundationalPaperEntry {
+  id: string;
+  title: string;
+  authors: string;
+  year: string;
+  venue: string;
+  note: string;
+  href: string;
+}
+
 export interface CompetitionEntry {
   id: string;
   title: string;
@@ -94,6 +104,19 @@ export interface HuggingFaceArtifact {
   relatedPaperId?: string;
 }
 
+export interface CertificationEntry {
+  id: string;
+  title: string;
+  issuer: string;
+  issued: string;
+  detail: string;
+  credentialId: string;
+  href?: string;
+}
+
+export const RESEARCH_SUMMARY =
+  'Independent ML researcher focused on how training methods shape internal representations, evaluation quirks, and model alignment under pressure. Across pre-registered Zenodo studies, the 11-model MetaProbe benchmark, the 10-optimizer Tern-1 training study, and from-scratch JAX implementations, my work emphasizes reproducible baselines and honest constraint-aware engineering—whether shipping a heuristic policy on zero compute budget or picking up unfamiliar domains like 3D cell tracking on the fly.';
+
 export const PROFILE = {
   name: 'Kunal Sharma',
   handle: '@0xKunalsharma',
@@ -102,10 +125,9 @@ export const PROFILE = {
   kaggleRole: 'AI Safety Nerd',
   kaggleStats: 'Joined Mar 2026 · 4 competitions · 5 benchmarks · 4 code · 4 discussions · 1 writeup',
   email: 'neo.kunal.s@proton.me',
-  age: 18,
   affiliation: 'Statistically self-employed · Antarctica (with Tux)',
   headline: 'Life is expensive... like softmax.',
-  bio: "I'm Kunal Sharma (@0xKunalsharma), an 18-year-old ML researcher and builder estimating unknown functions just so I can put hats on variables (ŷ, f̂). Currently exploring Mamba-Transformer chimeras, metacognitive benchmarks, and agent compliance.",
+  bio: "I'm Kunal Sharma (@0xKunalsharma), an ML researcher and builder estimating unknown functions just so I can put hats on variables (ŷ, f̂). Currently exploring Mamba-Transformer chimeras, metacognitive benchmarks, and agent compliance.",
   modalBio:
     'Life is expensive... like softmax. Building benchmarks, agents, pure-tensor planners, and scratch JAX implementations. Read GEB once, now I will never lol.',
   currentWork: {
@@ -118,7 +140,8 @@ export const PROFILE = {
   githubUrl: 'https://github.com/0xKunalsharma',
   kaggleUrl: 'https://www.kaggle.com/kunalsharma0x',
   huggingfaceHandle: 'neo-kunal',
-  huggingfaceBio: 'Was a Model a Function always or approximation of DGP?',
+  huggingfaceBio:
+    'Is a trained model always a fixed function, or an approximation of the underlying data-generating process?',
   huggingfaceUrl: 'https://huggingface.co/neo-kunal',
   linkedinUrl: 'https://www.linkedin.com/in/mlksh',
   orcidUrl: 'https://orcid.org/0009-0001-8969-8518',
@@ -133,8 +156,8 @@ export const PAPERS: ResearchPaper[] = [
     embedUrl: 'https://zenodo.org/records/25247697',
     embedNote: 'Zenodo record view (open external DOI if blocked by browser frame headers).',
     summary:
-      'Solo pre-registered mech-interp study (v0.4, 569 items, 375-cluster power recompute) testing whether MSM-installed preferences survive behaviorally, stay decodable in activations, and re-emerge under elicitation.',
-    meta: 'Pre-registered Preprint (v0.4) · 2026-12-15',
+      'Human-designed, agent-executed pre-registered mech-interp study (v0.4, 569 items, 375-cluster power recompute) testing whether MSM-installed preferences survive behaviorally, stay decodable in activations, and re-emerge under elicitation.',
+    meta: 'Pre-registered Preprint (v0.4) · Human-designed, agent-executed · 2026-12-15',
     bibtex: `@misc{sharma2026preference,
   author       = {Sharma, Kunal},
   title        = {Preference Persistence: Testing Whether an MSM-Induced Preference Survives Reversal Fine-Tuning},
@@ -146,7 +169,7 @@ export const PAPERS: ResearchPaper[] = [
   url          = {https://doi.org/10.5281/zenodo.25247697}
 }`,
     hostedCopy: {
-      subtitle: 'Solo Preprint (v0.4) · DOI: 10.5281/zenodo.25247697',
+      subtitle: 'Human-designed, agent-executed Preprint (v0.4) · DOI: 10.5281/zenodo.25247697',
       sections: [
         {
           heading: 'Research Question',
@@ -194,7 +217,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record (or open Apart Research sprint page via References).',
     summary:
       'Budgeted zero-trust monitoring for LLM agent swarms: the Stop rule skips inspections the budget can no longer act on — 11.91% fewer under insider attack with identical outcomes across all 4,320 clean/attacked pairs.',
-    meta: 'Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: '48h sprint · Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
     bibtex: `@misc{lanzo2026bazt,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {BAZT + Stop: When Inspection Outlives Intervention},
@@ -205,7 +228,7 @@ export const PAPERS: ResearchPaper[] = [
   url          = {https://doi.org/10.5281/zenodo.24755290}
 }`,
     hostedCopy: {
-      subtitle: 'Apart Research Swarm Alignment Preprint · DOI: 10.5281/zenodo.24755290',
+      subtitle: 'Apart Research 48h Sprint Preprint · DOI: 10.5281/zenodo.24755290',
       sections: [
         {
           heading: 'Mechanism',
@@ -237,7 +260,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record.',
     summary:
       'In 256 paired Qwen3.8-27B debates, early inter-round intervention cut recorded vote switches from 64 to 23 while correct final answers went 40 → 39; vote-history detector EpistemicGuard beat PREM by 4.14pp.',
-    meta: 'Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: '48h sprint · Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
     bibtex: `@misc{lanzo2026gammaf,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {GAMMAF: Fewer Recorded Vote Switches, No Net Gain in Correct Answers},
@@ -248,7 +271,7 @@ export const PAPERS: ResearchPaper[] = [
   url          = {https://doi.org/10.5281/zenodo.24756156}
 }`,
     hostedCopy: {
-      subtitle: 'Apart Research Preprint · DOI: 10.5281/zenodo.24756156',
+      subtitle: 'Apart Research 48h Sprint Preprint · DOI: 10.5281/zenodo.24756156',
       sections: [
         {
           heading: 'Findings',
@@ -280,7 +303,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record.',
     summary:
       "GPT-3's 0.06pp ScienceQA lead over LaVIN-7B flips to a 7.68pp lead for LaVIN-7B once question sets are matched; four of twenty leaderboard comparisons reverse, and a WinoGrande adapter fix uncovered ≥48.8pp hidden both-correct gain.",
-    meta: 'Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: '48h sprint · Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
     bibtex: `@misc{lanzo2026questionsets,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {Question Sets and Answer Keys: Reverse Language Model Comparisons},
@@ -291,7 +314,7 @@ export const PAPERS: ResearchPaper[] = [
   url          = {https://doi.org/10.5281/zenodo.24755059}
 }`,
     hostedCopy: {
-      subtitle: 'Apart Research Preprint · DOI: 10.5281/zenodo.24755059',
+      subtitle: 'Apart Research 48h Sprint Preprint · DOI: 10.5281/zenodo.24755059',
       sections: [
         {
           heading: 'Benchmark Reversal',
@@ -690,10 +713,11 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
     id: 'hfe-kaggle',
     title: "Humanity's First Exam (HFE)",
     summary:
-      'Authored and submitted evaluation tasks targeting frontier-model failure modes for Google DeepMind’s reliability benchmark on Kaggle.',
+      "Authored and submitted evaluation tasks targeting frontier-model failure modes for Google DeepMind's reliability benchmark on Kaggle.",
     track: 'Benchmark · Kaggle',
     period: 'Recent',
     statusLabel: 'Submitted',
+    href: 'https://www.kaggle.com/benchmarks/deepmind/hfe',
   },
   {
     id: 'gray-swan-arena',
@@ -705,6 +729,16 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
     period: 'Nov 2026',
     rankLabel: '#1,095',
     statusLabel: 'Global',
+  },
+  {
+    id: 'student-health-risk',
+    title: 'Predicting Student Health Risk',
+    summary: 'Playground Series - Season 6 Episode 7.',
+    note: 'A relaxed stroll through a tabular pipeline.',
+    track: 'Playground',
+    period: 'Jul 2026',
+    rank: 595,
+    teams: 3355,
   },
   {
     id: 'orbit-wars',
@@ -727,25 +761,98 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
     rank: 1717,
     teams: 3947,
   },
+];
+
+export const FOUNDATIONAL_PAPERS: FoundationalPaperEntry[] = [
   {
-    id: 'ai-agent-security',
-    title: 'AI Agent Security - Multi-Step Tool Attacks',
-    summary: 'Develop attack algorithms to identify reproducible multi-step failures in tool-using AI agents.',
-    note: 'Completely new area — read through the literature as a skill-building exercise.',
-    track: 'Featured · Code',
-    period: 'Aug 2026',
-    rank: 2677,
-    teams: 4186,
+    id: 'msm-2026',
+    title: 'Model Spec Midtraining: Improving How Alignment Training Generalizes',
+    authors: 'Anthropic',
+    year: '2026',
+    venue: 'arXiv:2605.02087',
+    note: 'direct spark for Preference Persistence — testing whether reversal fine-tuning actually removes midtrained traits or just masks them.',
+    href: 'https://arxiv.org/abs/2605.02087',
   },
   {
-    id: 'student-health-risk',
-    title: 'Predicting Student Health Risk',
-    summary: 'Playground Series - Season 6 Episode 7.',
-    note: 'A relaxed stroll through a tabular pipeline.',
-    track: 'Playground',
-    period: 'Jul 2026',
-    rank: 595,
-    teams: 3355,
+    id: 'sleeper-agents',
+    title: 'Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training',
+    authors: 'Evan Hubinger et al.',
+    year: '2024',
+    venue: 'arXiv:2401.05566',
+    note: 'the core warning behind my work: standard safety fine-tuning often teaches models to hide triggers rather than unlearn them.',
+    href: 'https://arxiv.org/abs/2401.05566',
+  },
+  {
+    id: 'toy-models-superposition',
+    title: 'Toy Models of Superposition',
+    authors: 'Nelson Elhage et al.',
+    year: '2022',
+    venue: 'arXiv:2209.10652',
+    note: 'still my cleanest intuition for why networks pack more concepts than dimensions—and why linear probes can still find latent traits.',
+    href: 'https://arxiv.org/abs/2209.10652',
+  },
+  {
+    id: 'constitutional-ai',
+    title: 'Constitutional AI: Harmlessness from AI Feedback',
+    authors: 'Yuntao Bai et al.',
+    year: '2022',
+    venue: 'arXiv:2212.08073',
+    note: 'showed you can steer refusal and helpfulness with an explicit spec and self-critique instead of scaling crowdworker labels.',
+    href: 'https://arxiv.org/abs/2212.08073',
+  },
+  {
+    id: 'concrete-problems-ai-safety',
+    title: 'Concrete Problems in AI Safety',
+    authors: 'Dario Amodei, Chris Olah, Jacob Steinhardt et al.',
+    year: '2016',
+    venue: 'arXiv:1606.06565',
+    note: 'my baseline sanity check for reward hacking, side effects, and distribution shift whenever an eval metric starts looking too tidy.',
+    href: 'https://arxiv.org/abs/1606.06565',
+  },
+  {
+    id: 'mamba-selective-ssm',
+    title: 'Linear-Time Sequence Modeling with Selective State Spaces',
+    authors: 'Albert Gu & Tri Dao',
+    year: '2023',
+    venue: 'arXiv:2312.00752 (Mamba)',
+    note: "why I'm poking at Mamba-Transformer hybrids — input-dependent state selection makes quadratic attention look pretty wasteful.",
+    href: 'https://arxiv.org/abs/2312.00752',
+  },
+  {
+    id: 'norvig-chomsky',
+    title: 'On Chomsky and the Two Cultures of Statistical Learning',
+    authors: 'Peter Norvig',
+    year: '2011',
+    venue: 'Essay',
+    note: 'why I bet on empirical learning over neat rule-based dogma—and why this site lives as a pytudes-style notebook.',
+    href: 'https://norvig.com/chomsky.html',
+  },
+  {
+    id: 'box-accidental-statistician',
+    title: 'An Accidental Statistician: The Life and Memories of George Box',
+    authors: 'George Box',
+    year: '2013',
+    venue: 'Wiley Memoir',
+    note: 'why I treat every trained model as an approximation of the DGP, never as sacred ground truth.',
+    href: 'https://www.wiley.com/en-us/An+Accidental+Statistician%3A+The+Life+and+Memories+of+George+E.+P.+Box-p-9781118400883',
+  },
+  {
+    id: 'minsky-papert-perceptrons',
+    title: 'Perceptrons: An Introduction to Computational Geometry',
+    authors: 'Marvin Minsky & Seymour Papert',
+    year: '1969',
+    venue: 'MIT Press',
+    note: "the original cold shower on what linear threshold units can't compute, worth revisiting whenever architecture hype spikes.",
+    href: 'https://doi.org/10.7551/mitpress/11301.001.0001',
+  },
+  {
+    id: 'mcculloch-pitts-1943',
+    title: 'A Logical Calculus of the Ideas Immanent in Nervous Activity',
+    authors: 'Warren McCulloch & Walter Pitts',
+    year: '1943',
+    venue: 'Bulletin of Mathematical Biophysics',
+    note: 'watching boolean logic get wired into stylized neurons in 1943 feels like reading the source code before the compiler existed.',
+    href: 'https://doi.org/10.1007/BF02478259',
   },
 ];
 
@@ -774,7 +881,7 @@ export const READING: ReadingEntry[] = [
   {
     id: 'szepesvari',
     title: 'Algorithms for Reinforcement Learning',
-    note: 'Csaba Szepesvári — Draft of the lecture published in the Synthesis Lectures on Artificial Intelligence and Machine Learning series by Morgan & Claypool Publishers (June 9, 2009).',
+    note: 'Csaba Szepesvári (2009) — worked through in JAX.',
     repoHref: 'https://github.com/0xKunalsharma/Algorithms-for-Reinforcement-Learning',
   },
   {
@@ -844,6 +951,26 @@ export const OPEN_QUESTIONS: { id: string; label: string; question: string }[] =
     id: 'function-vs-dgp',
     label: 'Generalization',
     question:
-      'Was a trained model always just a fixed function, or an approximation of the underlying data-generating process?',
+      'Is a trained model always a fixed function, or an approximation of the underlying data-generating process?',
+  },
+];
+
+export const CERTIFICATIONS: CertificationEntry[] = [
+  {
+    id: 'lens-ai-risk-fundamentals',
+    title: 'AI Risk Fundamentals (Associate)',
+    issuer: 'Lens Academy',
+    issued: 'Sep 18, 2026',
+    detail: 'AI Risk Fundamentals Intensive Sep 2026 cohort',
+    credentialId: '159',
+    href: 'https://lensacademy.org/certificate/kGlpT5cs7zNjKWdPQ3gQag',
+  },
+  {
+    id: 'bluedot-future-of-ai',
+    title: 'Future of AI',
+    issuer: 'BlueDot Impact',
+    issued: 'Aug 9, 2026',
+    detail: 'AI systems, paths toward AGI, and societal implications',
+    credentialId: 'recej19CxD8UpPFLI',
   },
 ];

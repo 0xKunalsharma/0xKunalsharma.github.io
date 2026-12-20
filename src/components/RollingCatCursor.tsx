@@ -39,12 +39,12 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
   };
 
   const physicsRef = useRef({
-    x: 120,
+    x: 40,
     y: 120,
     vx: 0,
     vy: 0,
     angle: 0,
-    targetX: 120,
+    targetX: 40,
     targetY: 120,
     hasPointer: false,
     dragging: false,
@@ -60,9 +60,9 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
     if (!enabled) return;
 
     const p = physicsRef.current;
-    // Start gracefully near the lower-right corner of the viewport
-    p.x = Math.max(40, window.innerWidth - 76);
-    p.y = Math.max(80, window.innerHeight - 130);
+    // Rest cleanly in the lower-left edge away from hero and project copy
+    p.x = Math.max(RADIUS + 12, Math.min(48, window.innerWidth * 0.05));
+    p.y = Math.max(88, window.innerHeight - 68);
     p.targetX = p.x;
     p.targetY = p.y;
 
@@ -85,9 +85,9 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
         p.lastDragY = nextY;
       } else if (isFinePointer) {
         p.hasPointer = true;
-        // Offset gently away from the exact pointer tip so it never covers clickable text
-        p.targetX = e.clientX + 24;
-        p.targetY = e.clientY + 24;
+        // Trail clear to the lower-right of the pointer so hovered lines stay readable
+        p.targetX = e.clientX + 34;
+        p.targetY = e.clientY + 30;
       }
     };
 
@@ -95,7 +95,6 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
       if (!p.dragging) return;
       p.dragging = false;
       setDragging(false);
-      // Let it tumble freely after being tossed before resuming cursor follow
       const speed = Math.hypot(p.vx, p.vy);
       p.flingTimer = speed > 90 ? 2.4 : 0.8;
       playSfx(speed > 90 ? 'toss' : 'boop', soundRef.current);
@@ -118,17 +117,14 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
 
       if (!p.dragging) {
         if (p.flingTimer > 0) {
-          // Free rolling/bouncing fling physics
           p.flingTimer = Math.max(0, p.flingTimer - dt);
           p.x += p.vx * dt;
           p.y += p.vy * dt;
 
-          // Soft damping
           const damp = Math.pow(0.28, dt);
           p.vx *= damp;
           p.vy *= damp;
 
-          // Bounce softly off viewport edges
           if (p.x < RADIUS) {
             p.x = RADIUS;
             p.vx = Math.abs(p.vx) * 0.72;
@@ -147,7 +143,6 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
           if (Math.abs(p.vx) > 4) p.facing = p.vx >= 0 ? 1 : -1;
           p.angle += (p.vx * dt) / (RADIUS * 0.78);
         } else if (p.hasPointer && isFinePointer && !reducedMotion) {
-          // Smooth spring follow behind cursor
           const tx = Math.max(RADIUS, Math.min(maxX, p.targetX));
           const ty = Math.max(RADIUS, Math.min(maxY, p.targetY));
           const dx = tx - p.x;
@@ -166,10 +161,8 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
             if (Math.abs(movedX) > 0.15) {
               p.facing = movedX >= 0 ? 1 : -1;
             }
-            // Roll physically proportional to horizontal travel speed
             p.angle += movedX / (RADIUS * 0.78);
           } else {
-            // Settle gently upright toward 0 deg when resting next to cursor
             p.vx *= 0.8;
             p.vy *= 0.8;
             const normAngle = Math.atan2(Math.sin(p.angle), Math.cos(p.angle));
@@ -237,13 +230,13 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
       style={{
         width: `${CAT_SIZE}px`,
         height: `${CAT_SIZE}px`,
-        transform: 'translate3d(120px, 120px, 0)',
+        transform: 'translate3d(32px, 120px, 0)',
       }}
-      className={`fixed top-0 left-0 z-40 select-none touch-none ${
+      className={`fixed top-0 left-0 z-30 select-none touch-none ${
         dragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
-      {/* Rolling Mistral pixel-mosaic astronaut cat */}
+      {/* Rolling pixel-mosaic astronaut cat */}
       <svg
         width={CAT_SIZE}
         height={CAT_SIZE}
@@ -319,7 +312,7 @@ export function RollingCatCursor({ enabled, soundEnabled }: RollingCatCursorProp
         style={{
           transform: `translate3d(${Math.max(88, Math.min(window.innerWidth - 88, physicsRef.current.x))}px, ${Math.max(38, physicsRef.current.y - 26)}px, 0) translate(-50%, -100%)`,
         }}
-        className="pointer-events-none fixed top-0 left-0 z-40 max-w-[200px] px-2 py-1 rounded-sm border border-on-surface bg-surface text-on-surface font-label text-[10px] leading-[14px] text-center shadow-sm"
+        className="pointer-events-none fixed top-0 left-0 z-30 max-w-[200px] px-2 py-1 rounded-sm border border-on-surface bg-surface text-on-surface font-label text-[10px] leading-[14px] text-center shadow-sm"
       >
         {line}
       </div>

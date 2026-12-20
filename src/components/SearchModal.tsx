@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  CERTIFICATIONS,
   EXPERIENCE,
+  FOUNDATIONAL_PAPERS,
   HUGGING_FACE_ARTIFACTS,
   KAGGLE_COMPETITIONS,
   PAPERS,
@@ -17,7 +19,9 @@ type SearchResult =
   | { kind: 'project'; id: string; title: string; subtitle: string; meta: string; item: ProjectEntry }
   | { kind: 'hf'; id: string; title: string; subtitle: string; meta: string; href: string }
   | { kind: 'kaggle'; id: string; title: string; subtitle: string; meta: string; href: string }
-  | { kind: 'reading'; id: string; title: string; subtitle: string; meta: string; href?: string };
+  | { kind: 'foundation'; id: string; title: string; subtitle: string; meta: string; href: string }
+  | { kind: 'reading'; id: string; title: string; subtitle: string; meta: string; href?: string }
+  | { kind: 'certification'; id: string; title: string; subtitle: string; meta: string; href: string };
 
 interface SearchModalProps {
   open: boolean;
@@ -33,7 +37,9 @@ const KIND_LABELS: Record<SearchResult['kind'], string> = {
   project: 'Project',
   hf: 'Hugging Face',
   kaggle: 'Competition',
+  foundation: 'Classics',
   reading: 'Reading',
+  certification: 'Certification',
 };
 
 export function SearchModal({
@@ -93,6 +99,14 @@ export function SearchModal({
       meta: `${item.kind} · ${item.task} · ${item.stats} · ${item.updated}`,
       href: '#projects',
     }));
+    const foundations: SearchResult[] = FOUNDATIONAL_PAPERS.map((f) => ({
+      kind: 'foundation',
+      id: `foundation-${f.id}`,
+      title: f.title,
+      subtitle: `${f.authors} ${f.note}`,
+      meta: `${f.authors} · ${f.year} · ${f.venue}`,
+      href: '#foundations',
+    }));
     const reading: SearchResult[] = READING.map((r) => ({
       kind: 'reading',
       id: `reading-${r.id}`,
@@ -101,7 +115,15 @@ export function SearchModal({
       meta: r.repoHref ? 'With JAX repo' : 'Reference',
       href: '#reading',
     }));
-    return [...experience, ...papers, ...projects, ...hf, ...kaggle, ...reading];
+    const certs: SearchResult[] = CERTIFICATIONS.map((c) => ({
+      kind: 'certification',
+      id: `cert-${c.id}`,
+      title: c.title,
+      subtitle: `${c.issuer} ${c.detail} ${c.credentialId}`,
+      meta: `${c.issuer} · Issued ${c.issued} · ID ${c.credentialId}`,
+      href: '#reading',
+    }));
+    return [...experience, ...papers, ...projects, ...hf, ...kaggle, ...foundations, ...reading, ...certs];
   }, []);
 
   const results = useMemo(() => {
@@ -139,6 +161,8 @@ export function SearchModal({
       onSelectPaper(entry.item);
     } else if (entry.kind === 'project') {
       onSelectProject(entry.item);
+    } else if (entry.kind === 'foundation') {
+      onJumpToSection('foundations');
     } else {
       onJumpToSection('reading');
     }
