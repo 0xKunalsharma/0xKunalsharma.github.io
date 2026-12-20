@@ -127,7 +127,7 @@ export const PROFILE = {
   email: 'neo.kunal.s@proton.me',
   affiliation: 'Statistically self-employed · Antarctica (with Tux)',
   headline: 'Life is expensive... like softmax.',
-  bio: "I'm Kunal Sharma (@0xKunalsharma), an ML researcher and builder estimating unknown functions just so I can put hats on variables (ŷ, f̂). Currently exploring Mamba-Transformer chimeras, metacognitive benchmarks, and agent compliance.",
+  bio: "I'm Kunal Sharma (@0xKunalsharma), a 19-year-old ML researcher and builder estimating unknown functions just so I can put hats on variables (ŷ, f̂). Currently exploring Mamba-Transformer chimeras, metacognitive benchmarks, and agent compliance.",
   modalBio:
     'Life is expensive... like softmax. Building benchmarks, agents, pure-tensor planners, and scratch JAX implementations. Read GEB once, now I will never lol.',
   currentWork: {
