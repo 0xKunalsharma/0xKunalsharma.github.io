@@ -1,0 +1,733 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { CatAvatar } from './components/CatAvatar';
+import { ProfileModal } from './components/ProfileModal';
+import { HeroArtwork } from './components/HeroArtwork';
+import {
+  PixelBookIcon,
+  PixelCatIcon,
+  PixelFooterMeadow,
+  PixelMoonIcon,
+  PixelPaperIcon,
+  PixelRobotIcon,
+  PixelSunIcon,
+  PixelTrophyIcon,
+} from './components/PixelMotifs';
+import { WorkPreviewModal, WorkPreviewTarget } from './components/WorkPreviewModal';
+import { RollingCatCursor } from './components/RollingCatCursor';
+import { SearchModal } from './components/SearchModal';
+import {
+  KAGGLE_COMPETITIONS,
+  PAPERS,
+  PROFILE,
+  ProjectCategory,
+  PROJECTS,
+  READING,
+} from './data/portfolio';
+
+type SectionId = 'top' | 'papers' | 'projects' | 'competitions' | 'reading';
+
+const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
+  { id: 'top', label: 'Home', href: '#top' },
+  { id: 'papers', label: 'Papers', href: '#papers' },
+  { id: 'projects', label: 'Projects', href: '#projects' },
+  { id: 'competitions', label: 'Kaggle', href: '#competitions' },
+  { id: 'reading', label: 'Reading', href: '#reading' },
+];
+
+const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'models', label: 'Models & Training' },
+  { id: 'benchmarks', label: 'Benchmarks & Safety' },
+  { id: 'competitions', label: 'Competitions' },
+  { id: 'fundamentals', label: 'Fundamentals in JAX' },
+];
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState<SectionId>('top');
+  const [projectCategory, setProjectCategory] = useState<ProjectCategory>('all');
+  const [profileOpen, setProfileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [previewTarget, setPreviewTarget] = useState<WorkPreviewTarget | null>(null);
+  const [copiedPaperId, setCopiedPaperId] = useState<string | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    return localStorage.getItem('tufa-theme') === 'dark' ? 'dark' : 'light';
+  });
+  const [catCursorEnabled, setCatCursorEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return localStorage.getItem('tufa-cat-cursor') !== 'off';
+  });
+  const [soundEnabled, setSoundEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return localStorage.getItem('tufa-sfx') === 'on';
+  });
+
+  useEffect(() => {
+    localStorage.setItem('tufa-cat-cursor', catCursorEnabled ? 'on' : 'off');
+  }, [catCursorEnabled]);
+
+  useEffect(() => {
+    localStorage.setItem('tufa-sfx', soundEnabled ? 'on' : 'off');
+  }, [soundEnabled]);
+
+  // Global Cmd/Ctrl+K search shortcut
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Scroll-spy navigation highlighting
+  useEffect(() => {
+    const ids: SectionId[] = ['top', 'papers', 'projects', 'competitions', 'reading'];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id as SectionId);
+        }
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0 }
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const jumpToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const profileTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('tufa-theme', theme);
+  }, [theme]);
+
+  const filteredProjects = useMemo(() => {
+    if (projectCategory === 'all') return PROJECTS;
+    return PROJECTS.filter((p) => p.category === projectCategory);
+  }, [projectCategory]);
+
+  const handleCloseProfile = () => {
+    setProfileOpen(false);
+    requestAnimationFrame(() => {
+      profileTriggerRef.current?.focus();
+    });
+  };
+
+  const handleCopyBibtex = async (paperId: string, bibtex: string) => {
+    try {
+      await navigator.clipboard.writeText(bibtex);
+      setCopiedPaperId(paperId);
+      setTimeout(() => {
+        setCopiedPaperId((prev) => (prev === paperId ? null : prev));
+      }, 2000);
+    } catch {
+      // Clipboard fallback ignored if blocked
+    }
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard fallback ignored if blocked
+    }
+  };
+
+  return (
+    <div className="min-h-screen w-full bg-surface text-on-surface pt-8 transition-colors duration-100 ease-out overflow-x-clip flex flex-col">
+      <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
+        {/* Top Bar */}
+        <header className="flex flex-wrap items-center justify-between gap-6">
+          <button
+            ref={profileTriggerRef}
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded={profileOpen}
+            onClick={() => setProfileOpen(true)}
+            className="inline-flex items-center gap-2 text-on-surface hover:opacity-80 transition-opacity duration-100 ease-out cursor-pointer text-left shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface"
+          >
+            <CatAvatar
+              src={PROFILE.avatarUrl}
+              alt="Kunal Sharma profile picture"
+              className="w-7 h-7"
+            />
+            <span className="font-headline text-[18px] leading-[24px] tracking-[-0.2px] font-semibold text-on-surface whitespace-nowrap">
+              {PROFILE.name}
+            </span>
+          </button>
+
+          <nav aria-label="Primary navigation" className="order-3 w-full md:order-2 md:w-auto">
+            <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5 tracking-wider uppercase">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <li key={item.id}>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      onClick={() => setActiveSection(item.id)}
+                      className={`font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface ${
+                        isActive
+                          ? 'text-on-surface'
+                          : 'text-on-surface-variant hover:text-on-surface'
+                      }`}
+                    >
+                      {isActive ? `• ${item.label}` : item.label}
+                    </a>
+                  </li>
+                );
+              })}
+              <li>
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface"
+                >
+                  GitHub
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <div className="order-2 md:order-3 flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search notebook (Command K or Control K)"
+              className="inline-flex items-center gap-1.5 font-label text-xs text-on-surface border border-outline-variant hover:border-on-surface rounded-sm px-2.5 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+            >
+              <span>Search</span>
+              <span className="hidden sm:inline text-on-surface-variant font-mono text-[10px]">
+                ⌘K
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCatCursorEnabled((prev) => !prev)}
+              aria-pressed={catCursorEnabled}
+              aria-label={catCursorEnabled ? 'Hide rolling astronaut cat cursor buddy' : 'Show rolling astronaut cat cursor buddy'}
+              className="inline-flex items-center gap-1.5 font-label text-xs text-on-surface border border-outline-variant hover:border-on-surface rounded-sm px-2.5 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+            >
+              <PixelCatIcon className={`w-3.5 h-3.5 ${catCursorEnabled ? '' : 'opacity-45'}`} />
+              <span className="hidden sm:inline">{catCursorEnabled ? 'Cat on' : 'Cat off'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+              aria-label={theme === 'light' ? 'Switch to dark ink theme' : 'Switch to warm paper theme'}
+              className="inline-flex items-center gap-2 font-label text-xs text-on-surface border border-outline-variant hover:border-on-surface rounded-sm px-2.5 sm:px-3 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+            >
+              {theme === 'light' ? <PixelMoonIcon /> : <PixelSunIcon />}
+              <span className="hidden sm:inline">{theme === 'light' ? 'Dark ink' : 'Warm paper'}</span>
+            </button>
+          </div>
+        </header>
+
+        {/* Hero Section */}
+        <div id="top" className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-y-12">
+          <div className="hidden md:block" aria-hidden="true" />
+          <section className="md:border-l md:border-on-surface md:pl-8 pb-2 flex flex-col gap-6 max-w-prose">
+            <h1 className="font-display text-[32px] leading-[36px] tracking-[-0.5px] md:text-[44px] md:leading-[48px] md:tracking-[-1.0px] font-bold text-on-surface text-balance">
+              {PROFILE.headline}
+            </h1>
+
+            <p className="font-body text-[18px] leading-[28px] text-on-surface text-pretty max-w-prose">
+              {PROFILE.bio}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-label text-xs text-on-surface-variant tabular-nums">
+              <p>
+                Currently:{' '}
+                <a
+                  href={PROFILE.currentWork.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                >
+                  {PROFILE.currentWork.label} ↗
+                </a>{' '}
+                · {PROFILE.currentWork.date}
+              </p>
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                {copiedEmail ? 'Email copied ✓' : 'Copy email'}
+              </button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {/* Wide Unframed Panoramic Pixel World */}
+      <div className="w-full mt-6 mb-10">
+        <HeroArtwork
+          soundEnabled={soundEnabled}
+          onToggleSound={() => setSoundEnabled((prev) => !prev)}
+        />
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 sm:px-8">
+        <main className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-y-12">
+
+          {/* About / Why Section */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="about-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <PixelCatIcon className="shrink-0" />
+              <span>About</span>
+            </h2>
+          </div>
+          <section
+            aria-labelledby="about-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-4 max-w-prose"
+          >
+            <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
+              I&apos;m really interested in how different training methods shape a model&apos;s
+              internal representations—what actually gets learned, what gets overwritten, and what
+              quietly sticks around after fine-tuning. I spend a lot of time looking at how bias
+              behaves differently across problems, how misalignment shows up under pressure, and
+              why small evaluation quirks can flip conclusions.
+            </p>
+            <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
+              I closely follow work coming out of Anthropic and Google—especially interpretability,
+              calibration, and alignment evaluations—and prefer understanding ideas by building
+              minimal JAX or PyTorch versions from scratch. This site is my public lab notebook,
+              inspired by{' '}
+              <a
+                href="#reading"
+                onClick={() => setActiveSection('reading')}
+                className="underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+              >
+                Peter Norvig&apos;s pytudes ↗
+              </a>
+              , where I share pre-registrations, benchmarks, and experiments that test what models
+              actually do.
+            </p>
+          </section>
+
+          {/* Writing & Research Section */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="papers-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <PixelPaperIcon className="shrink-0" />
+              <span>Writing &amp; Research</span>
+            </h2>
+          </div>
+          <section
+            id="papers"
+            aria-labelledby="papers-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-6 max-w-prose scroll-mt-8"
+          >
+            <ol className="flex flex-col gap-6">
+              {PAPERS.map((paper) => (
+                <li
+                  key={paper.id}
+                  className="grid grid-cols-[28px_1fr] gap-4 items-baseline"
+                >
+                  <span className="font-label text-xs text-on-surface-variant tabular-nums">
+                    {paper.index}
+                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
+                      <a
+                        href={paper.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                      >
+                        {paper.title} ↗
+                      </a>
+                      <span className="text-on-surface-variant"> — {paper.summary}</span>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-label text-xs text-on-surface-variant tabular-nums">
+                      <span>{paper.meta}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewTarget({ kind: 'paper', item: paper, initialTab: 'copy' })
+                        }
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                      >
+                        Hosted copy
+                      </button>
+                      {paper.embedUrl && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewTarget({ kind: 'paper', item: paper, initialTab: 'embed' })
+                          }
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        >
+                          Embed
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleCopyBibtex(paper.id, paper.bibtex)}
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                      >
+                        {copiedPaperId === paper.id ? 'BibTeX copied ✓' : 'Copy BibTeX'}
+                      </button>
+                      {paper.links?.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* Projects Section */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="projects-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <PixelRobotIcon className="shrink-0" />
+              <span>Projects</span>
+            </h2>
+          </div>
+          <section
+            id="projects"
+            aria-labelledby="projects-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-5 max-w-prose scroll-mt-8"
+          >
+            {/* Interactive Category Filter */}
+            <div
+              role="group"
+              aria-label="Filter projects by category"
+              className="inline-flex flex-wrap items-center gap-1 p-1 bg-surface-container rounded self-start"
+            >
+              {PROJECT_FILTERS.map((filter) => {
+                const active = projectCategory === filter.id;
+                const count =
+                  filter.id === 'all'
+                    ? PROJECTS.length
+                    : PROJECTS.filter((p) => p.category === filter.id).length;
+                return (
+                  <button
+                    key={filter.id}
+                    type="button"
+                    onClick={() => setProjectCategory(filter.id)}
+                    className={`px-3 py-1 font-label text-xs rounded-sm transition-colors duration-100 ease-out cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
+                      active
+                        ? 'bg-surface text-on-surface font-medium'
+                        : 'text-on-surface-variant hover:text-on-surface'
+                    }`}
+                  >
+                    {filter.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <ol className="flex flex-col gap-5">
+              {filteredProjects.map((project, idx) => (
+                <li
+                  key={project.id}
+                  className="grid grid-cols-[28px_1fr] gap-4 items-baseline"
+                >
+                  <span className="font-label text-xs text-on-surface-variant tabular-nums">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="flex flex-col gap-1.5">
+                    <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
+                      <a
+                        href={project.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                      >
+                        {project.title} ↗
+                      </a>
+                      <span className="text-on-surface-variant"> — {project.summary}</span>
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-label text-xs text-on-surface-variant tabular-nums">
+                      <span>
+                        <span className="text-on-surface font-mono text-[11px]">
+                          {project.timeframe}
+                        </span>{' '}
+                        · {project.categoryLabel}
+                        {project.meta ? ` · ${project.meta}` : ''}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewTarget({ kind: 'project', item: project, initialTab: 'copy' })
+                        }
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                      >
+                        Hosted copy
+                      </button>
+                      {project.embedUrl && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewTarget({ kind: 'project', item: project, initialTab: 'embed' })
+                          }
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        >
+                          Embed
+                        </button>
+                      )}
+                      {project.links?.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* Competitions Section (Kaggle) */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="competitions-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <PixelTrophyIcon className="shrink-0" />
+              <span>Kaggle</span>
+            </h2>
+          </div>
+          <section
+            id="competitions"
+            aria-labelledby="competitions-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-4 max-w-prose scroll-mt-8"
+          >
+            <p className="font-label text-xs text-on-surface-variant tabular-nums">
+              {PROFILE.kaggleHandle} · {PROFILE.kaggleStats} ·{' '}
+              <a
+                href={PROFILE.kaggleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap transition-colors duration-100 ease-out"
+              >
+                Profile ↗
+              </a>
+            </p>
+
+            <div className="overflow-x-auto border border-outline-variant rounded">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-outline-variant bg-surface-low font-label text-xs text-on-surface">
+                    <th className="px-3.5 py-2 font-medium">Competition</th>
+                    <th className="px-3.5 py-2 font-medium whitespace-nowrap">Track</th>
+                    <th className="px-3.5 py-2 font-medium text-right whitespace-nowrap">Rank</th>
+                    <th className="px-3.5 py-2 font-medium text-right whitespace-nowrap">Top %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {KAGGLE_COMPETITIONS.map((comp) => {
+                    const topPct = Math.ceil((comp.rank / comp.teams) * 100);
+                    return (
+                      <tr
+                        key={comp.id}
+                        className="border-b border-outline-variant/60 last:border-b-0 align-top"
+                      >
+                        <td className="px-3.5 py-2.5">
+                          <div className="flex flex-col gap-0.5">
+                            <span className="font-body text-[15px] leading-[21px] font-semibold text-on-surface">
+                              {comp.title}
+                            </span>
+                            <span className="font-label text-xs leading-[17px] text-on-surface-variant">
+                              {comp.summary}
+                              {comp.repoHref && (
+                                <>
+                                  {' '}
+                                  <a
+                                    href={comp.repoHref}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap"
+                                  >
+                                    Repo ↗
+                                  </a>
+                                </>
+                              )}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 font-label text-xs text-on-surface-variant whitespace-nowrap">
+                          <div className="flex flex-col gap-0.5">
+                            <span>{comp.track}</span>
+                            <span className="font-mono text-[11px] tabular-nums">
+                              {comp.period}
+                            </span>
+                          </div>
+                        </td>
+                        <td className="px-3.5 py-2.5 font-mono text-[12px] text-on-surface text-right whitespace-nowrap tabular-nums">
+                          {comp.rank.toLocaleString()} / {comp.teams.toLocaleString()}
+                        </td>
+                        <td className="px-3.5 py-2.5 font-mono text-[12px] text-on-surface-variant text-right whitespace-nowrap tabular-nums">
+                          Top {topPct}%
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Reading & Influences Section */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="reading-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <PixelBookIcon className="shrink-0" />
+              <span>Reading</span>
+            </h2>
+          </div>
+          <section
+            id="reading"
+            aria-labelledby="reading-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-2 max-w-prose scroll-mt-8"
+          >
+            <ul className="flex flex-col gap-2">
+              {READING.map((item) => (
+                <li key={item.id}>
+                  <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
+                    <span className="font-semibold">{item.title}</span>
+                    <span className="text-on-surface-variant"> — {item.note}</span>
+                    {item.repoHref && (
+                      <>
+                        {' '}
+                        <a
+                          href={item.repoHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap"
+                        >
+                          JAX repo ↗
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Footer */}
+          <div className="hidden md:block" aria-hidden="true" />
+          <footer className="md:border-l md:border-on-surface md:pl-8 pt-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-2 text-on-surface-variant">
+              <PixelCatIcon className="shrink-0" />
+              <p className="font-label text-xs text-on-surface-variant">
+                Last updated 2026-12 · Zero trackers.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                {copiedEmail ? 'Email copied ✓' : PROFILE.email}
+              </button>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href={PROFILE.kaggleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                Kaggle ↗
+              </a>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                LinkedIn ↗
+              </a>
+              <a
+                href={PROFILE.orcidUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              >
+                ORCID ↗
+              </a>
+            </div>
+          </footer>
+        </main>
+      </div>
+
+      <PixelFooterMeadow />
+
+      <RollingCatCursor enabled={catCursorEnabled} soundEnabled={soundEnabled} />
+      <SearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onSelectPaper={(item) => setPreviewTarget({ kind: 'paper', item, initialTab: 'copy' })}
+        onSelectProject={(item) => setPreviewTarget({ kind: 'project', item, initialTab: 'copy' })}
+        onJumpToSection={jumpToSection}
+      />
+      <ProfileModal open={profileOpen} onClose={handleCloseProfile} />
+      <WorkPreviewModal target={previewTarget} onClose={() => setPreviewTarget(null)} />
+    </div>
+  );
+}

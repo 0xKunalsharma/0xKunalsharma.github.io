@@ -1,0 +1,6 @@
+{
+  "name": "Kunal Sharma — ML Notes & Experiments",
+  "description": "Personal portfolio and public ML lab notebook by Kunal Sharma (@0xKunalsharma) featuring research, projects, reading notes, and an interactive MLP simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

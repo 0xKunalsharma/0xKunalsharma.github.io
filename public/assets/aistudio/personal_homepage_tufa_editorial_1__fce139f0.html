@@ -1,0 +1,889 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kunal Sharma — ML Notes &amp; Experiments</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#1A1918',
+        'light-on-primary': '#FAF8F5',
+        'light-primary-container': '#2B2927',
+        'light-on-primary-container': '#FAF8F5',
+        'light-secondary': '#5C5A55',
+        'light-on-secondary': '#FAF8F5',
+        'light-secondary-container': '#EBE7DF',
+        'light-on-secondary-container': '#1A1918',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#1A1918',
+        'light-surface': '#FAF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE8',
+        'light-surface-container': '#EBE7DF',
+        'light-surface-container-high': '#E2DDD4',
+        'light-on-surface': '#1A1918',
+        'light-on-surface-variant': '#5C5A55',
+        'light-outline': '#6B6965',
+        'light-outline-variant': '#D5D0C7',
+        'dark-primary': '#FAF8F5',
+        'dark-on-primary': '#1A1918',
+        'dark-primary-container': '#E2DDD4',
+        'dark-on-primary-container': '#1A1918',
+        'dark-secondary': '#C4C0B8',
+        'dark-on-secondary': '#1A1918',
+        'dark-secondary-container': '#2D2B28',
+        'dark-on-secondary-container': '#FAF8F5',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#171614',
+        'dark-on-background': '#F2EFE9',
+        'dark-surface': '#171614',
+        'dark-surface-container-lowest': '#11100E',
+        'dark-surface-container-low': '#1F1E1B',
+        'dark-surface-container': '#272522',
+        'dark-surface-container-high': '#32302C',
+        'dark-on-surface': '#F2EFE9',
+        'dark-on-surface-variant': '#B8B4AC',
+        'dark-outline': '#8C8880',
+        'dark-outline-variant': '#3A3834',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Schibsted Grotesk"', 'sans-serif'],
+        'headline': ['"Schibsted Grotesk"', 'sans-serif'],
+        'title': ['"Source Serif 4"', 'sans-serif'],
+        'body': ['"Source Serif 4"', 'sans-serif'],
+        'label': ['"Schibsted Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-[1024px] w-full px-gutter-md sm:px-gutter-xl py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-5xl mx-auto flex flex-col gap-section">
+
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <button id="profile-modal-trigger" type="button" aria-haspopup="dialog" aria-controls="profile-modal" class="inline-flex items-center gap-gutter-sm text-light-on-surface hover:opacity-80 transition-opacity duration-state-change ease-state-change cursor-pointer text-left">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb5q20l9iu-l0podmTQgVaLpyX2BEtwcRQVwpWRxmderRHLig-CT9tsjSIuUpXRdYWqDsansKqezp4qrgM16ffdZpxgeV3fUxwWzzhif-fqwoZqWdOyXzAv8YkEPFsm7I8ejN-GDp9VijQv-jgYKGPXRnyq14QWGDM1052T9n5xHsjcARCgqfxn5czKdbXpJYkyOkylcqLqFMD3_btw1zs2FKSlogwlHJ7yzRBzMO2XT443wn5Addnfw" alt="Kunal Sharma cat profile picture" class="w-7 h-7 rounded-full object-cover border border-light-outline-variant">
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kunal Sharma</span>
+        </button>
+
+        <nav aria-label="Primary navigation">
+          <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-wrap items-center gap-gutter-lg uppercase tracking-wider">
+            <li>
+              <a href="#top" aria-current="page" class="font-label text-label-lg text-light-on-surface">
+                <span data-design-text-token="label-lg">• HOME</span>
+              </a>
+            </li>
+            <li>
+              <a href="#essays" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">ESSAYS</span>
+              </a>
+            </li>
+            <li>
+              <a href="#papers" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">PAPERS</span>
+              </a>
+            </li>
+            <li>
+              <a href="#projects" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">PROJECTS</span>
+              </a>
+            </li>
+            <li>
+              <a href="#reading" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">READING</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://github.com/0xKunalsharma" target="_blank" rel="noopener noreferrer" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">GITHUB</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- Main Editorial Grid with 1px Vertical Structural Rail -->
+      <main id="top" class="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-y-section">
+
+        <!-- Hero Section -->
+        <div class="hidden md:block" aria-hidden="true"></div>
+        <section class="md:border-l md:border-light-on-surface md:pl-gutter-xl pb-gutter-md grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-gutter-xl items-start">
+          <div class="flex flex-col gap-gutter-lg">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Life is expensive... like softmax.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty max-w-prose">I&#39;m Kunal Sharma (@0xKunalsharma), an 18-year-old ML nerd juggling SFT, benchmarks, agents, and pure-tensor planners. Currently at Latent Space.</p>
+
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+              Currently: <a href="https://doi.org/10.5281/zenodo.25195119" target="_blank" rel="noopener noreferrer" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">Preference Persistence (v0.4 pre-registered) ↗</a> · 2026-12
+            </p>
+          </div>
+
+          <!-- Delicate monochrome interactive MLP diagram + 4-legged walking kitty SVG -->
+          <figure class="flex flex-col items-end gap-gutter-xs">
+            <svg id="mlp-svg" viewBox="0 0 280 220" class="w-full max-w-[280px] h-auto text-light-on-surface select-none" fill="none" aria-label="Interactive multi-layer perceptron diagram with a walking cat">
+              <!-- Subtle dotted grid / contour backdrop -->
+              <rect x="12" y="28" width="256" height="168" rx="4" stroke="currentColor" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="2 4"></rect>
+
+              <!-- Active chase trajectory preview -->
+              <path id="mlp-traj-path" d="M 36 42 L 244 42 L 244 184 L 36 184 Z" stroke="currentColor" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="2 3" fill="none"></path>
+
+              <!-- Connections: Input (3) -> Hidden (4) -->
+              <g stroke="currentColor" stroke-opacity="0.24" stroke-width="1">
+                <line x1="56" y1="68" x2="140" y2="52"></line><line x1="56" y1="68" x2="140" y2="90"></line><line x1="56" y1="68" x2="140" y2="128"></line><line x1="56" y1="68" x2="140" y2="166"></line>
+                <line x1="56" y1="112" x2="140" y2="52"></line><line x1="56" y1="112" x2="140" y2="90"></line><line x1="56" y1="112" x2="140" y2="128"></line><line x1="56" y1="112" x2="140" y2="166"></line>
+                <line x1="56" y1="156" x2="140" y2="52"></line><line x1="56" y1="156" x2="140" y2="90"></line><line x1="56" y1="156" x2="140" y2="128"></line><line x1="56" y1="156" x2="140" y2="166"></line>
+              </g>
+
+              <!-- Connections: Hidden (4) -> Output (2) -->
+              <g stroke="currentColor" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="2 2">
+                <line x1="140" y1="52" x2="224" y2="92"></line><line x1="140" y1="52" x2="224" y2="136"></line>
+                <line x1="140" y1="90" x2="224" y2="136"></line>
+                <line x1="140" y1="128" x2="224" y2="92"></line><line x1="140" y1="128" x2="224" y2="136"></line>
+                <line x1="140" y1="166" x2="224" y2="92"></line><line x1="140" y1="166" x2="224" y2="136"></line>
+              </g>
+
+              <!-- Highlighted forward-pass path -->
+              <path id="mlp-active-path" d="M56 112 L140 90 L224 92" stroke="currentColor" stroke-width="1.75"></path>
+
+              <!-- Input Layer Nodes (x) -->
+              <circle id="mlp-x0" data-layer="x" data-idx="0" cx="56" cy="68" r="6.5" fill="#FAF8F5" stroke="currentColor" stroke-width="1.3" class="cursor-pointer"></circle><title>Input x₀</title>
+              <circle id="mlp-x1" data-layer="x" data-idx="1" cx="56" cy="112" r="6.5" fill="currentColor" stroke="currentColor" stroke-width="1.5" class="cursor-pointer"></circle>
+              <circle id="mlp-x2" data-layer="x" data-idx="2" cx="56" cy="156" r="6.5" fill="#FAF8F5" stroke="currentColor" stroke-width="1.3" class="cursor-pointer"></circle>
+
+              <!-- Hidden Layer Nodes (σ(W₁x + b₁)) -->
+              <circle id="mlp-h0" data-layer="h" data-idx="0" cx="140" cy="52" r="6.5" fill="#FAF8F5" stroke="currentColor" stroke-width="1.3" class="cursor-pointer"></circle>
+              <circle id="mlp-h1" data-layer="h" data-idx="1" cx="140" cy="90" r="6.5" fill="currentColor" stroke="currentColor" stroke-width="1.3" class="cursor-pointer"></circle>
+              <circle id="mlp-h2" data-layer="h" data-idx="2" cx="140" cy="128" r="6.5" fill="#FAF8F5" stroke="currentColor" stroke-width="1.3" class="cursor-pointer"></circle>
+              <circle id="mlp-h3" data-layer="h" data-idx="3" cx="140" cy="166" r="6.5" fill="#FAF8F5" stroke="currentColor" stroke-width="1.3" class="cursor-pointer"></circle>
+
+              <!-- Output Layer Nodes (ŷ) -->
+              <circle id="mlp-y0" data-layer="y" data-idx="0" cx="224" cy="92" r="6.5" fill="currentColor" stroke="currentColor" stroke-width="1.5" class="cursor-pointer"></circle>
+              <circle id="mlp-y1" data-layer="y" data-idx="1" cx="224" cy="136" r="6.5" fill="#FAF8F5" stroke="currentColor" stroke-width="1.3" class="cursor-pointer"></circle>
+
+              <!-- Layer & Weight Labels -->
+              <text x="56" y="186" text-anchor="middle" fill="currentColor" font-family="Source Code Pro, monospace" font-size="10">x</text>
+              <text x="98" y="46" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-family="Source Code Pro, monospace" font-size="9">W₁</text>
+              <text x="140" y="186" text-anchor="middle" fill="currentColor" font-family="Source Code Pro, monospace" font-size="10">σ(h)</text>
+              <text x="184" y="46" text-anchor="middle" fill="currentColor" fill-opacity="0.65" font-family="Source Code Pro, monospace" font-size="9">W₂</text>
+              <text x="224" y="186" text-anchor="middle" fill="currentColor" font-family="Source Code Pro, monospace" font-size="10">ŷ</text>
+
+              <!-- Scurrying rat target -->
+              <g id="mlp-rat" aria-hidden="true" style="transform: translate(42px, 34px); transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+                <g id="mlp-rat-flip" style="transform-box: fill-box; transform-origin: center; transition: transform 140ms ease-out;">
+                  <!-- Long thin tail -->
+                  <path d="M3 8.5C0.5 8 -0.5 6 1.2 4.8" fill="none"></path>
+                  <!-- Rat body -->
+                  <path d="M3 8.5C3 6.2 5.5 5 8.5 5C11 5 13.5 6.4 14.5 8.2C14.8 8.8 14.2 9.5 13 9.5H4.5C3.5 9.5 3 9 3 8.5Z" fill="#FAF8F5"></path>
+                  <!-- Round ear -->
+                  <circle cx="10.2" cy="4.6" r="1.5" fill="#FAF8F5"></circle>
+                  <!-- Eye & nose -->
+                  <circle cx="12.4" cy="7.2" r="0.55" fill="currentColor" stroke="none"></circle>
+                  <circle cx="14.7" cy="8.3" r="0.55" fill="currentColor" stroke="none"></circle>
+                  <!-- Tiny feet -->
+                  <line x1="5.5" y1="9.5" x2="5" y2="11"></line>
+                  <line x1="11.2" y1="9.5" x2="11.8" y2="11"></line>
+                </g>
+              </g>
+
+              <!-- Interactive 4-legged walking kitty -->
+              <g id="mlp-kitty" role="button" tabindex="0" aria-label="Pet the MLP kitty" class="cursor-pointer" style="transform: translate(206px, 24px); transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                <title>Pet the MLP kitty (or click anywhere to steer the rat)</title>
+                <g id="mlp-kitty-flip" style="transform-box: fill-box; transform-origin: center; transition: transform 180ms ease-out;">
+                  <!-- Curled tail (back-left) -->
+                  <path id="kitty-tail" d="M6 14C2 12 1.5 8 4 6.5C5.5 5.6 7 6.8 6.5 8" style="transform-box: fill-box; transform-origin: bottom right;" class="transition-transform duration-state-change ease-state-change"></path>
+                  <!-- Back legs -->
+                  <line id="kitty-leg-bl" x1="8" y1="17" x2="7.5" y2="23" style="transform-box: fill-box; transform-origin: top center; transition: transform 120ms ease-in-out;"></line>
+                  <line id="kitty-leg-fl" x1="17" y1="17" x2="17.5" y2="23" style="transform-box: fill-box; transform-origin: top center; transition: transform 120ms ease-in-out;"></line>
+                  <!-- Body -->
+                  <path d="M6 14.5C6 12 9 11.5 13 11.5C16.5 11.5 19 12.5 19.5 14.8C19.8 16.5 18.5 17.5 16.5 17.5H9C7 17.5 6 16.5 6 14.5Z" fill="#FAF8F5"></path>
+                  <!-- Front legs (foreground) -->
+                  <line id="kitty-leg-br" x1="10" y1="17" x2="10.5" y2="23" style="transform-box: fill-box; transform-origin: top center; transition: transform 120ms ease-in-out;"></line>
+                  <line id="kitty-leg-fr" x1="19" y1="17" x2="19.5" y2="23" style="transform-box: fill-box; transform-origin: top center; transition: transform 120ms ease-in-out;"></line>
+                  <!-- Head & ears (facing right by default) -->
+                  <path d="M16.5 9.5L16.2 4.5L19.5 7.5C20.5 7.2 21.8 7.2 22.8 7.5L25.5 4.5L25.2 9.5C26 10.4 26.2 11.8 25.5 13C24.5 14.2 22.5 14.6 20.8 14.6C18.5 14.6 16.8 13.5 16.2 12C15.8 11 16 10.1 16.5 9.5Z" fill="#FAF8F5"></path>
+                  <!-- Open eyes -->
+                  <g id="kitty-eyes-open">
+                    <circle cx="19.5" cy="10.8" r="0.7" fill="currentColor" stroke="none"></circle>
+                    <circle cx="23.2" cy="10.8" r="0.7" fill="currentColor" stroke="none"></circle>
+                  </g>
+                  <!-- Happy squint eyes -->
+                  <g id="kitty-eyes-happy" class="hidden" stroke="currentColor" stroke-width="1.1" fill="none">
+                    <path d="M18.4 11L19.5 10L20.6 11"></path>
+                    <path d="M22.1 11L23.2 10L24.3 11"></path>
+                  </g>
+                  <!-- Tiny nose -->
+                  <path d="M21 12.4L21.5 12.9L22 12.4" stroke-width="1"></path>
+                </g>
+              </g>
+            </svg>
+            <figcaption class="flex flex-wrap items-center justify-end gap-gutter-sm font-label text-label-sm text-light-on-surface-variant tabular-nums">
+              <span id="kitty-status" data-design-text-token="label-sm">[fig. 1 · chasing rat]</span>
+              <span id="kitty-steps" data-design-text-token="label-sm">steps: 000</span>
+              <button id="traj-btn" type="button" class="underline underline-offset-4 decoration-light-outline hover:text-light-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">traj: orbit</span>
+              </button>
+              <button id="chase-pause-btn" type="button" class="underline underline-offset-4 decoration-light-outline hover:text-light-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">pause</span>
+              </button>
+              <button id="kitty-pet-btn" type="button" class="underline underline-offset-4 decoration-light-outline hover:text-light-on-surface transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span data-design-text-token="label-sm">pet</span>
+              </button>
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- About / Why Section -->
+        <div class="md:pr-gutter-lg md:text-right pt-gutter-xs">
+          <h2 id="about-heading" class="font-label text-label-lg text-light-on-surface">
+            <span data-design-text-token="label-lg">About</span>
+          </h2>
+        </div>
+        <section aria-labelledby="about-heading" class="md:border-l md:border-light-on-surface md:pl-gutter-xl flex flex-col gap-gutter-md max-w-prose">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            Most modern ML tutorials hide the interesting math behind five layers of framework abstractions. When something diverges at step 4,000, you don&#39;t know whether it&#39;s a RoPE indexing bug, a precision overflow, or a bad learning rate schedule.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+            This site is my public lab notebook—inspired by <a href="#reading" class="underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface transition-colors duration-state-change ease-state-change">Peter Norvig&#39;s pytudes ↗</a>. Everything here is either a minimal implementation I wrote to understand a paper, or a postmortem of an experiment that failed in an unexpected way.
+          </p>
+        </section>
+
+        <!-- Writing & Research Section -->
+        <div class="md:pr-gutter-lg md:text-right pt-gutter-xs">
+          <h2 id="papers-heading" class="font-label text-label-lg text-light-on-surface">
+            <span data-design-text-token="label-lg">Writing &amp; Research</span>
+          </h2>
+        </div>
+        <section id="papers" aria-labelledby="papers-heading" class="md:border-l md:border-light-on-surface md:pl-gutter-xl flex flex-col gap-gutter-lg max-w-prose">
+          <ol class="flex flex-col gap-gutter-lg">
+            <li class="grid grid-cols-[28px_1fr] gap-gutter-md items-baseline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">01</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  <a href="https://doi.org/10.5281/zenodo.25195119" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">Preference Persistence: Testing Whether an MSM-Induced Preference ↗</a>
+                  <span class="text-light-on-surface-variant"> — Pre-registered design (v0.4) testing reversal AFT persistence with a 2×2 probe-transfer control and 375-cluster power recompute (569 items).</span>
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                  <span data-design-text-token="label-sm">Pre-registered Design (v0.4) · 2026-12-15</span>
+                  <a href="https://doi.org/10.5281/zenodo.25195119" target="_blank" rel="noopener noreferrer" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">
+                    <span data-design-text-token="label-sm">DOI: 10.5281/zenodo.25195119 ↗</span>
+                  </a>
+                  <a href="https://doi.org/10.5281/zenodo.25247697" target="_blank" rel="noopener noreferrer" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">
+                    <span data-design-text-token="label-sm">v2 DOI ↗</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <li class="grid grid-cols-[28px_1fr] gap-gutter-md items-baseline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">02</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  <a href="https://apartresearch.com/sprints/projects/fewer-recorded-vote-switches-no-net-gain-in-correct-answers-4oqc50md21" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">Fewer Recorded Vote Switches, No Net Gain in Correct Answers ↗</a>
+                  <span class="text-light-on-surface-variant"> — Apart Research sprint project examining vote-switching dynamics and answer accuracy.</span>
+                </p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Apart Research Sprint · 2026</span>
+              </div>
+            </li>
+
+            <li class="grid grid-cols-[28px_1fr] gap-gutter-md items-baseline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">03</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  <a href="https://apartresearch.com/sprints/projects/bazt-budgeted-agentic-zerotrust-enforcement-against-prompt-contagion-in-llm-agent-swarms-jhirf1t350" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">BAZT: Budgeted Agentic Zero-Trust Enforcement Against Prompt Contagion in LLM Agent Swarms ↗</a>
+                  <span class="text-light-on-surface-variant"> — Apart Research sprint project on budgeted zero-trust containment for prompt contagion in multi-agent LLM swarms.</span>
+                </p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Apart Research Sprint · 2026</span>
+              </div>
+            </li>
+
+            <li class="grid grid-cols-[28px_1fr] gap-gutter-md items-baseline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">04</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  <a href="https://apartresearch.com/sprints/projects/question-sets-and-answer-keys-reverse-language-model-comparisons-dfxbn8lnii" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">Question Sets and Answer Keys: Reverse Language Model Comparisons ↗</a>
+                  <span class="text-light-on-surface-variant"> — Apart Research sprint project exploring reverse language model comparisons via question sets and answer keys.</span>
+                </p>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Apart Research Sprint · 2026</span>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Projects Section -->
+        <div class="md:pr-gutter-lg md:text-right pt-gutter-xs">
+          <h2 id="projects-heading" class="font-label text-label-lg text-light-on-surface">
+            <span data-design-text-token="label-lg">Projects</span>
+          </h2>
+        </div>
+        <section id="projects" aria-labelledby="projects-heading" class="md:border-l md:border-light-on-surface md:pl-gutter-xl flex flex-col gap-gutter-md max-w-prose">
+          <ol class="flex flex-col gap-gutter-md">
+            <li class="grid grid-cols-[28px_1fr] gap-gutter-md items-baseline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">01</span>
+              <div class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  <a href="https://github.com/0xKunalsharma/MetaProbe" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">MetaProbe: Multi-Dimensional Metacognitive Benchmark ↗</a>
+                  <span class="text-light-on-surface-variant"> — Evaluates whether LLMs know what they know across calibration, knowledge boundaries, error detection, and manipulation resistance (top score: Claude Sonnet 4.6 at 0.8528).</span>
+                </p>
+                <div class="flex flex-wrap items-center gap-gutter-md font-label text-label-sm text-light-on-surface-variant tabular-nums">
+                  <span data-design-text-token="label-sm">Kaggle Measuring AGI · 2026-04-11</span>
+                  <a href="https://www.kaggle.com/competitions/kaggle-measuring-agi/writeups/new-writeup-1775318374748" target="_blank" rel="noopener noreferrer" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">
+                    <span data-design-text-token="label-sm">Writeup ↗</span>
+                  </a>
+                  <a href="https://github.com/0xKunalsharma/MetaProbe" target="_blank" rel="noopener noreferrer" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">
+                    <span data-design-text-token="label-sm">GitHub ↗</span>
+                  </a>
+                </div>
+              </div>
+            </li>
+
+            <li class="grid grid-cols-[28px_1fr] gap-gutter-md items-baseline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">02</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <a href="https://github.com/0xKunalsharma/Orbitwars" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">Orbitwars ↗</a>
+                <span class="text-light-on-surface-variant"> — Pure-tensor planner for Kaggle&#39;s Orbit Wars (LB 957/4729) modeling orbital motion and rolling-horizon garrison states.</span>
+              </p>
+            </li>
+
+            <li class="grid grid-cols-[28px_1fr] gap-gutter-md items-baseline">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">03</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <a href="https://github.com/openai/parameter-golf" target="_blank" rel="noopener noreferrer" class="font-semibold underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">parameter-golf ↗</a>
+                <span class="text-light-on-surface-variant"> — Training the smallest language model that fits in 16MB.</span>
+              </p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Reading & Influences Section -->
+        <div class="md:pr-gutter-lg md:text-right pt-gutter-xs">
+          <h2 id="reading-heading" class="font-label text-label-lg text-light-on-surface">
+            <span data-design-text-token="label-lg">Reading</span>
+          </h2>
+        </div>
+        <section id="reading" aria-labelledby="reading-heading" class="md:border-l md:border-light-on-surface md:pl-gutter-xl flex flex-col gap-gutter-sm max-w-prose">
+          <ul class="flex flex-col gap-gutter-sm">
+            <li>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <span class="font-semibold">ISLP &amp; ESL</span>
+                <span class="text-light-on-surface-variant"> — James, Witten, Hastie, Tibshirani &amp; Friedman, An Introduction / The Elements of Statistical Learning.</span>
+              </p>
+            </li>
+            <li>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <span class="font-semibold">Reinforcement Learning: An Introduction</span>
+                <span class="text-light-on-surface-variant"> — Richard S. Sutton &amp; Andrew G. Barto.</span>
+              </p>
+            </li>
+            <li>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <span class="font-semibold">Understanding Machine Learning: From Theory to Algorithms</span>
+                <span class="text-light-on-surface-variant"> — Shai Shalev-Shwartz &amp; Shai Ben-David (2014).</span>
+              </p>
+            </li>
+            <li>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <span class="font-semibold">Algorithms for Reinforcement Learning</span>
+                <span class="text-light-on-surface-variant"> — Csaba Szepesvári, Synthesis Lectures on AI &amp; ML (2009).</span>
+              </p>
+            </li>
+            <li>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                <span class="font-semibold">Gödel, Escher, Bach</span>
+                <span class="text-light-on-surface-variant"> — Douglas Hofstadter (read once, now I will never lol).</span>
+              </p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Footer -->
+        <div class="hidden md:block" aria-hidden="true"></div>
+        <footer class="md:border-l md:border-light-on-surface md:pl-gutter-xl pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="text-light-on-surface shrink-0">
+              <path d="M5 10L4 4L9 7.5C10.9 7 13.1 7 15 7.5L20 4L19 10C20.2 11.4 20.8 13.1 20.5 15C20 18.2 16.5 20 12 20C7.5 20 4 18.2 3.5 15C3.2 13.1 3.8 11.4 5 10Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path>
+              <circle cx="9.5" cy="13" r="1" fill="currentColor"></circle>
+              <circle cx="14.5" cy="13" r="1" fill="currentColor"></circle>
+              <path d="M11 15.5L12 16.5L13 15.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+              Last updated 2026-12 · Plain HTML, zero trackers.
+            </p>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <a href="https://github.com/0xKunalsharma" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-on-surface underline underline-offset-4 decoration-light-outline">
+              <span data-design-text-token="label-sm">GitHub ↗</span>
+            </a>
+            <a href="https://www.kaggle.com/kunalsharma0x" target="_blank" rel="noopener noreferrer" class="font-label text-label-sm text-light-on-surface underline underline-offset-4 decoration-light-outline">
+              <span data-design-text-token="label-sm">Kaggle ↗</span>
+            </a>
+          </div>
+        </footer>
+
+      </main>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const svg = document.getElementById('mlp-svg');
+      const kitty = document.getElementById('mlp-kitty');
+      const rat = document.getElementById('mlp-rat');
+      const ratFlip = document.getElementById('mlp-rat-flip');
+      const trajPath = document.getElementById('mlp-traj-path');
+      const trajBtn = document.getElementById('traj-btn');
+      const pauseBtn = document.getElementById('chase-pause-btn');
+      const stepsEl = document.getElementById('kitty-steps');
+      const petBtn = document.getElementById('kitty-pet-btn');
+      const eyesOpen = document.getElementById('kitty-eyes-open');
+      const eyesHappy = document.getElementById('kitty-eyes-happy');
+      const tail = document.getElementById('kitty-tail');
+      const status = document.getElementById('kitty-status');
+      const activePath = document.getElementById('mlp-active-path');
+      const kittyFlip = document.getElementById('mlp-kitty-flip');
+      const legFL = document.getElementById('kitty-leg-fl');
+      const legFR = document.getElementById('kitty-leg-fr');
+      const legBL = document.getElementById('kitty-leg-bl');
+      const legBR = document.getElementById('kitty-leg-br');
+      const inputNodes = [0, 1, 2].map((i) => document.getElementById('mlp-x' + i));
+      const hiddenNodes = [0, 1, 2, 3].map((i) => document.getElementById('mlp-h' + i));
+      const outputNodes = [0, 1].map((i) => document.getElementById('mlp-y' + i));
+
+      if (!svg || !kitty || !rat || !petBtn || !status || !activePath) return;
+
+      const coords = {
+        x: [[56, 68], [56, 112], [56, 156]],
+        h: [[140, 52], [140, 90], [140, 128], [140, 166]],
+        y: [[224, 92], [224, 136]],
+      };
+
+      const W1 = [
+        [1.4, -0.6, 0.9, -1.1],
+        [-0.5, 1.6, 0.7, 1.1],
+        [0.8, -0.9, 1.5, 0.6],
+      ];
+      const W2 = [
+        [1.3, -0.8],
+        [1.5, 0.4],
+        [-0.7, 1.4],
+        [0.5, 1.2],
+      ];
+
+      const quips = [
+        'purr... loss: 0.42',
+        'grad_norm: 1.00 (good kitty)',
+        'softmax is expensive',
+        'zero dead latents!',
+        'attention is all you knead',
+      ];
+
+      const trajectories = {
+        orbit: {
+          label: 'orbit',
+          preview: 'M 36 42 L 244 42 L 244 184 L 36 184 Z',
+          points: [
+            [36, 42], [140, 38], [244, 42],
+            [244, 114], [244, 184], [140, 184],
+            [36, 184], [36, 114],
+          ],
+        },
+        figure8: {
+          label: 'figure-8',
+          preview: 'M 42 56 L 140 114 L 238 172 L 238 56 L 140 114 L 42 172 Z',
+          points: [
+            [42, 56], [140, 114], [238, 172],
+            [238, 56], [140, 114], [42, 172],
+          ],
+        },
+        zigzag: {
+          label: 'zigzag',
+          preview: 'M 32 48 L 96 176 L 140 48 L 192 176 L 244 48',
+          points: [
+            [32, 48], [96, 176], [140, 48], [192, 176],
+            [244, 48], [192, 176], [140, 48], [96, 176],
+          ],
+        },
+        random: {
+          label: 'random',
+          preview: '',
+          points: [],
+        },
+      };
+      const trajOrder = ['orbit', 'figure8', 'zigzag', 'random'];
+
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let step = 0;
+      let stepCount = 0;
+      let trajIdx = 0;
+      let wpIdx = 0;
+      let customTarget = null;
+      let blinkTimer = null;
+      let gaitTimer = null;
+      let gaitResetTimer = null;
+      let chaseTimer = null;
+
+      let ratX = 42;
+      let ratY = 34;
+      let ratFacing = 1;
+      let kittyX = 206;
+      let kittyY = 24;
+      let facing = 1;
+
+      function sigmoid(z) {
+        return 1 / (1 + Math.exp(-z));
+      }
+
+      function updateStepsTicker() {
+        if (!stepsEl) return;
+        stepsEl.textContent = 'steps: ' + String(stepCount).padStart(3, '0');
+      }
+
+      function setLegs(angleA, angleB) {
+        if (legFL) legFL.style.transform = 'rotate(' + angleA + 'deg)';
+        if (legBR) legBR.style.transform = 'rotate(' + angleA + 'deg)';
+        if (legFR) legFR.style.transform = 'rotate(' + angleB + 'deg)';
+        if (legBL) legBL.style.transform = 'rotate(' + angleB + 'deg)';
+      }
+
+      function animateLegGait() {
+        if (prefersReducedMotion) return;
+        if (gaitTimer) clearInterval(gaitTimer);
+        if (gaitResetTimer) clearTimeout(gaitResetTimer);
+
+        let beat = 0;
+        setLegs(22, -22);
+        gaitTimer = setInterval(() => {
+          beat += 1;
+          const a = beat % 2 === 0 ? 22 : -22;
+          setLegs(a, -a);
+        }, 120);
+
+        gaitResetTimer = setTimeout(() => {
+          if (gaitTimer) clearInterval(gaitTimer);
+          gaitTimer = null;
+          setLegs(0, 0);
+        }, 480);
+      }
+
+      function moveRatTo(tx, ty) {
+        const nextX = Math.max(20, Math.min(248, Math.round(tx)));
+        const nextY = Math.max(32, Math.min(186, Math.round(ty)));
+        if (Math.abs(nextX - ratX) >= 2) {
+          ratFacing = nextX < ratX ? -1 : 1;
+          if (ratFlip) ratFlip.style.transform = 'scaleX(' + ratFacing + ')';
+        }
+        ratX = nextX;
+        ratY = nextY;
+        rat.style.transform = 'translate(' + (ratX - 8) + 'px, ' + (ratY - 6) + 'px)';
+      }
+
+      function walkKittyToward(tx, ty) {
+        const targetX = Math.max(18, Math.min(240, Math.round(tx - 14)));
+        const targetY = Math.max(20, Math.min(176, Math.round(ty - 14)));
+        const dx = targetX - kittyX;
+        const dy = targetY - kittyY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 4) return;
+
+        // Take a bounded chase step toward the rat
+        const maxStride = 56;
+        const ratio = dist > maxStride ? maxStride / dist : 1;
+        const nextX = Math.round(kittyX + dx * ratio);
+        const nextY = Math.round(kittyY + dy * ratio);
+
+        if (Math.abs(nextX - kittyX) >= 2) {
+          facing = nextX < kittyX ? -1 : 1;
+          if (kittyFlip) kittyFlip.style.transform = 'scaleX(' + facing + ')';
+        }
+
+        kittyX = nextX;
+        kittyY = nextY;
+        stepCount += 1;
+        updateStepsTicker();
+        animateLegGait();
+        kitty.style.transform = 'translate(' + kittyX + 'px, ' + kittyY + 'px)';
+      }
+
+      function setTrajectory(mode) {
+        const t = trajectories[mode];
+        if (!t) return;
+        customTarget = null;
+        wpIdx = 0;
+        if (trajPath) trajPath.setAttribute('d', t.preview);
+        if (trajBtn) {
+          const span = trajBtn.querySelector('span');
+          if (span) span.textContent = 'traj: ' + t.label;
+        }
+      }
+
+      let isPaused = false;
+
+      function chaseTick() {
+        if (isPaused) return;
+        const mode = trajOrder[trajIdx];
+        if (customTarget) {
+          moveRatTo(customTarget[0], customTarget[1]);
+          walkKittyToward(ratX, ratY);
+          if (Math.hypot(kittyX + 14 - ratX, kittyY + 14 - ratY) < 14) {
+            customTarget = null;
+          }
+        } else if (mode === 'random') {
+          const rx = 28 + Math.random() * 212;
+          const ry = 36 + Math.random() * 144;
+          moveRatTo(rx, ry);
+          walkKittyToward(ratX, ratY);
+        } else {
+          const pts = trajectories[mode].points;
+          const pt = pts[wpIdx % pts.length];
+          wpIdx += 1;
+          moveRatTo(pt[0], pt[1]);
+          walkKittyToward(ratX, ratY);
+        }
+        chaseTimer = setTimeout(chaseTick, 720);
+      }
+
+      if (pauseBtn) {
+        pauseBtn.addEventListener('click', () => {
+          isPaused = !isPaused;
+          const span = pauseBtn.querySelector('span');
+          if (span) span.textContent = isPaused ? 'play' : 'pause';
+          if (isPaused) {
+            if (chaseTimer) clearTimeout(chaseTimer);
+            chaseTimer = null;
+          } else if (!prefersReducedMotion) {
+            chaseTick();
+          }
+        });
+      }
+
+      if (trajBtn) {
+        trajBtn.addEventListener('click', () => {
+          trajIdx = (trajIdx + 1) % trajOrder.length;
+          setTrajectory(trajOrder[trajIdx]);
+        });
+      }
+
+      // Click anywhere on the SVG frame to steer the rat & chase
+      svg.addEventListener('click', (e) => {
+        if (e.target.closest('circle[data-layer]') || e.target.closest('#mlp-kitty')) return;
+        const rect = svg.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 280;
+        const y = ((e.clientY - rect.top) / rect.height) * 220;
+        customTarget = [x, y];
+        if (trajPath) {
+          trajPath.setAttribute('d', 'M ' + Math.round(ratX) + ' ' + Math.round(ratY) + ' L ' + Math.round(x) + ' ' + Math.round(y));
+        }
+        if (trajBtn) {
+          const span = trajBtn.querySelector('span');
+          if (span) span.textContent = 'traj: custom';
+        }
+        moveRatTo(x, y);
+        walkKittyToward(ratX, ratY);
+      });
+
+      function runForwardPass(layer, idx) {
+        let xIdx = 1;
+        let hIdx = 1;
+        let yIdx = 0;
+
+        if (layer === 'x') {
+          xIdx = idx;
+          hIdx = W1[xIdx].reduce((best, w, j) => (w > W1[xIdx][best] ? j : best), 0);
+          yIdx = W2[hIdx][0] >= W2[hIdx][1] ? 0 : 1;
+        } else if (layer === 'h') {
+          hIdx = idx;
+          xIdx = [0, 1, 2].reduce((best, i) => (W1[i][hIdx] > W1[best][hIdx] ? i : best), 0);
+          yIdx = W2[hIdx][0] >= W2[hIdx][1] ? 0 : 1;
+        } else {
+          yIdx = idx;
+          hIdx = [0, 1, 2, 3].reduce((best, j) => (W2[j][yIdx] > W2[best][yIdx] ? j : best), 0);
+          xIdx = [0, 1, 2].reduce((best, i) => (W1[i][hIdx] > W1[best][hIdx] ? i : best), 0);
+        }
+
+        const xVal = 0.72 + ((xIdx + 1) * 0.08);
+        const hVal = sigmoid(xVal * W1[xIdx][hIdx] + 0.35);
+        const yVal = sigmoid(hVal * W2[hIdx][yIdx] + 0.25);
+
+        const pX = coords.x[xIdx];
+        const pH = coords.h[hIdx];
+        const pY = coords.y[yIdx];
+        activePath.setAttribute('d', 'M' + pX[0] + ' ' + pX[1] + ' L' + pH[0] + ' ' + pH[1] + ' L' + pY[0] + ' ' + pY[1]);
+
+        inputNodes.forEach((n, i) => n && n.setAttribute('fill', i === xIdx ? 'currentColor' : '#FAF8F5'));
+        hiddenNodes.forEach((n, j) => n && n.setAttribute('fill', j === hIdx ? 'currentColor' : '#FAF8F5'));
+        outputNodes.forEach((n, k) => n && n.setAttribute('fill', k === yIdx ? 'currentColor' : '#FAF8F5'));
+
+        const sub = ['₀', '₁', '₂', '₃'];
+        status.textContent = '[x' + sub[xIdx] + '=' + xVal.toFixed(2) + ' → σ(h' + sub[hIdx] + ')=' + hVal.toFixed(2) + ' → ŷ' + sub[yIdx] + '=' + yVal.toFixed(2) + ']';
+
+        const targetCoord = coords[layer][idx];
+        customTarget = [targetCoord[0], targetCoord[1]];
+        moveRatTo(targetCoord[0], targetCoord[1]);
+        walkKittyToward(targetCoord[0], targetCoord[1]);
+      }
+
+      [...inputNodes, ...hiddenNodes, ...outputNodes].forEach((node) => {
+        if (!node) return;
+        node.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const layer = node.getAttribute('data-layer');
+          const idx = Number(node.getAttribute('data-idx'));
+          runForwardPass(layer, idx);
+        });
+      });
+
+      function petKitty(e) {
+        if (e) e.stopPropagation();
+        step += 1;
+        const hIdx = step % 4;
+        runForwardPass('h', hIdx);
+        status.textContent = '[' + quips[(step - 1) % quips.length] + ']';
+
+        if (eyesOpen && eyesHappy) {
+          eyesOpen.classList.add('hidden');
+          eyesHappy.classList.remove('hidden');
+        }
+        if (tail) {
+          tail.style.transform = step % 2 === 1 ? 'rotate(14deg)' : 'rotate(-12deg)';
+        }
+
+        if (blinkTimer) clearTimeout(blinkTimer);
+        blinkTimer = setTimeout(() => {
+          if (eyesOpen && eyesHappy) {
+            eyesHappy.classList.add('hidden');
+            eyesOpen.classList.remove('hidden');
+          }
+          if (tail) {
+            tail.style.transform = 'rotate(0deg)';
+          }
+        }, 900);
+      }
+
+      kitty.addEventListener('click', petKitty);
+      kitty.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          petKitty(e);
+        }
+      });
+      petBtn.addEventListener('click', petKitty);
+
+      setTrajectory('orbit');
+      if (!prefersReducedMotion) {
+        chaseTimer = setTimeout(chaseTick, 700);
+      }
+
+      // Cat PFP Profile Modal
+      const modal = document.getElementById('profile-modal');
+      const modalTrigger = document.getElementById('profile-modal-trigger');
+      const modalClose = document.getElementById('profile-modal-close');
+
+      if (modal && modalTrigger && modalClose) {
+        function openModal() {
+          modal.hidden = false;
+          modalClose.focus();
+        }
+        function closeModal() {
+          modal.hidden = true;
+          modalTrigger.focus();
+        }
+        modalTrigger.addEventListener('click', openModal);
+        modalClose.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !modal.hidden) closeModal();
+        });
+      }
+    })();
+  </script>
+
+  <!-- Cat PFP Profile Modal -->
+  <div id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-light-on-surface/40">
+    <div class="w-full max-w-md bg-light-surface text-light-on-surface border border-light-on-surface rounded p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb5q20l9iu-l0podmTQgVaLpyX2BEtwcRQVwpWRxmderRHLig-CT9tsjSIuUpXRdYWqDsansKqezp4qrgM16ffdZpxgeV3fUxwWzzhif-fqwoZqWdOyXzAv8YkEPFsm7I8ejN-GDp9VijQv-jgYKGPXRnyq14QWGDM1052T9n5xHsjcARCgqfxn5czKdbXpJYkyOkylcqLqFMD3_btw1zs2FKSlogwlHJ7yzRBzMO2XT443wn5Addnfw" alt="Kunal Sharma cat profile picture" class="w-16 h-16 rounded-full object-cover border border-light-on-surface shrink-0">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="profile-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Kunal Sharma</h2>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">@0xKunalsharma · 18 · Latent Space</p>
+          </div>
+        </div>
+        <button id="profile-modal-close" type="button" aria-label="Close profile modal" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface underline underline-offset-4 decoration-light-outline cursor-pointer">
+          <span data-design-text-token="label-sm">Close ×</span>
+        </button>
+      </div>
+
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty pt-gutter-md border-t border-light-outline-variant">
+        Life is expensive... like softmax. Juggling SFT, benchmarks, agents, and pure-tensor planners. Read GEB once, now I will never lol.
+      </p>
+
+      <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm border-t border-light-outline-variant font-label text-label-sm">
+        <a href="https://github.com/0xKunalsharma" target="_blank" rel="noopener noreferrer" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">
+          <span data-design-text-token="label-sm">GitHub ↗</span>
+        </a>
+        <a href="https://www.kaggle.com/kunalsharma0x" target="_blank" rel="noopener noreferrer" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">
+          <span data-design-text-token="label-sm">Kaggle ↗</span>
+        </a>
+        <a href="#papers" class="text-light-on-surface underline underline-offset-4 decoration-light-outline hover:decoration-light-on-surface">
+          <span data-design-text-token="label-sm">Papers ↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tufa-primary: #1A1918;
+  --tufa-on-primary: #FAF8F5;
+  --tufa-surface: #FAF8F5;
+  --tufa-surface-low: #F3EFE8;
+  --tufa-surface-container: #EBE7DF;
+  --tufa-surface-high: #E2DDD4;
+  --tufa-on-surface: #1A1918;
+  --tufa-on-surface-variant: #5C5A55;
+  --tufa-outline: #6B6965;
+  --tufa-outline-variant: #D5D0C7;
+  --tufa-tertiary: #7F2500;
+}
+
+.dark {
+  --tufa-primary: #FAF8F5;
+  --tufa-on-primary: #1A1918;
+  --tufa-surface: #171614;
+  --tufa-surface-low: #1F1E1B;
+  --tufa-surface-container: #272522;
+  --tufa-surface-high: #32302C;
+  --tufa-on-surface: #F2EFE9;
+  --tufa-on-surface-variant: #B8B4AC;
+  --tufa-outline: #8C8880;
+  --tufa-outline-variant: #3A3834;
+  --tufa-tertiary: #FFB59C;
+}
+
+@theme {
+  --color-surface: var(--tufa-surface);
+  --color-surface-low: var(--tufa-surface-low);
+  --color-surface-container: var(--tufa-surface-container);
+  --color-surface-high: var(--tufa-surface-high);
+  --color-on-surface: var(--tufa-on-surface);
+  --color-on-surface-variant: var(--tufa-on-surface-variant);
+  --color-outline: var(--tufa-outline);
+  --color-outline-variant: var(--tufa-outline-variant);
+  --color-tertiary: var(--tufa-tertiary);
+
+  --font-display: "Schibsted Grotesk", sans-serif;
+  --font-headline: "Schibsted Grotesk", sans-serif;
+  --font-title: "Source Serif 4", serif;
+  --font-body: "Source Serif 4", serif;
+  --font-label: "Schibsted Grotesk", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(248, 190, 84, 0.38);
+  color: #1A1918;
+}
+
+.dark ::selection {
+  background-color: rgba(234, 158, 64, 0.36);
+  color: #FAF8F5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
