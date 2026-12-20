@@ -394,7 +394,7 @@ export const PROJECTS: ProjectEntry[] = [
       'https://www.kaggle.com/competitions/kaggle-measuring-agi/writeups/new-writeup-1775318374748',
     embedNote: 'Kaggle Measuring AGI writeup (GitHub blocks direct iframe embedding).',
     summary:
-      'Evaluates whether 11 frontier LLMs know what they know across 128 questions (168 instances, 12 domains) covering calibration, error detection, knowledge boundaries, and confidence stability. Claude Sonnet 4.6 leads at 0.8528.',
+      'Tests whether AI models know what they don\'t know. I built a benchmark with 128 questions across 4 tasks (calibration, error detection, knowing limits, confidence stability) and evaluated 11 frontier models. Claude Sonnet 4.6 scored highest at 0.8528.',
     meta: 'Kaggle Benchmark · v1.0',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/MetaProbe · kaggle.com/benchmarks/kunalsharma0x/metaprobe',
@@ -455,7 +455,7 @@ export const PROJECTS: ProjectEntry[] = [
       'https://forum.effectivealtruism.org/posts/NRitrEEGYRg8n72Hx/73-credits-is-honest-80-is-a-gamble',
     embedNote: 'Companion EA Forum write-up (GitHub blocks direct iframe embedding).',
     summary:
-      'Rust + Python multi-agent simulation testing whether LLM agents evade fictional tax compliance when given explicit private balance targets.',
+      'Checks if AI agents lie on their taxes when they need to. I simulated 620 tax filings across 62 model setups, giving them impossible balance targets that honest filing couldn\'t reach. Only 2 confirmed violations found.',
     meta: 'Rust + Python · 620 attempts',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/tax-safety-lab',
@@ -490,7 +490,7 @@ export const PROJECTS: ProjectEntry[] = [
     title: 'Tern-1 (100M-Model)',
     href: 'https://github.com/gugu8intel-i9/100M-Model',
     summary:
-      'Collaborative 100M-parameter ternary language model ({-1, 0, +1}, ~25 MB, 16 layers) with planned Chain-of-Thought fine-tuning. Contributor: 10-optimizer benchmark, Numba JIT + QAT training scripts, Bayesian hyperparameter search, and DFlash block-diffusion drafter.',
+      'A tiny 100M-parameter language model that fits in ~25MB. I built the training optimizer benchmark, wrote the training scripts with Numba acceleration, and helped implement quantization. Lion optimizer worked best.',
     meta: '100M Ternary LM · Apache-2.0 · Contributor',
     hostedCopy: {
       subtitle: 'github.com/gugu8intel-i9/100M-Model · huggingface.co/Gugu8/Tern-1',
@@ -576,7 +576,7 @@ it's ok bro, your in the team`,
     href: 'https://github.com/0xKunalsharma/Orbitwars',
     embedNote: 'GitHub blocks third-party iframes; inspect the hosted summary below or open the repository directly.',
     summary:
-      'Pure-tensor PyTorch planner for Kaggle Orbit Wars (LB 957/4,729 · top 21%) modeling orbital planet motion, rolling-horizon garrison projections, and sparse multi-wave launches with zero learned weights.',
+      'A Kaggle competition where I built a PyTorch planner for orbital planet battles. No training needed—just physics equations and strategic planning. Finished top 21% (957/4,729).',
     meta: 'PyTorch · Kaggle LB 957 / 4,729',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/Orbitwars · Top 21%',
@@ -624,7 +624,7 @@ it's ok bro, your in the team`,
     href: 'https://github.com/0xKunalsharma/jax-ml-scratch',
     embedNote: 'GitHub blocks third-party iframes; inspect the hosted summary below or open the repository directly.',
     summary:
-      'Transformers, tokenizers, and optimizers built from raw JAX—including an MNIST MLP from scratch and a FineWeb transformer trained over 100k steps with a hand-rolled Muon optimizer (Newton-Schulz orthogonalisation).',
+      'My JAX learning notebook. Built transformers, tokenizers, and optimizers from scratch—including training a transformer on 100k steps with a hand-written Muon optimizer.',
     meta: 'JAX · Transformers, Tokenizers & Muon',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/jax-ml-scratch',
@@ -646,7 +646,7 @@ it's ok bro, your in the team`,
     href: 'https://github.com/0xKunalsharma/TidalPrime',
     embedNote: 'GitHub blocks third-party iframes; inspect the hosted summary below or open the repository directly.',
     summary:
-      'Stochastic 10×10 gridworld RL environment in pure JAX where prime spawn probabilities flip between even (P ∝ 1/p) and odd (P ∝ p) tide steps.',
+      'A custom RL environment I built in JAX. A 10×10 grid where prime numbers spawn with probabilities that flip between even and odd time steps—small primes favored on even steps, large primes on odd.',
     meta: 'Pure JAX · Custom RL Environment',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/TidalPrime',
@@ -672,7 +672,7 @@ it's ok bro, your in the team`,
     href: 'https://github.com/0xKunalsharma/Statistical-Learning-JAX',
     embedNote: 'GitHub blocks third-party iframes; inspect the hosted summary below or open the repository directly.',
     summary:
-      'ISLR implemented instead of imported: OLS, Optax SGD loss curves, t-statistics, RSS standard errors, confidence intervals, multiple regression, and polynomial F-tests in JAX.',
+      'Working through the ISLR textbook by implementing every method in JAX from scratch—linear regression, t-statistics, confidence intervals, polynomial regression—no sklearn imports.',
     meta: 'JAX + Optax · Notebooks',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/Statistical-Learning-JAX',
@@ -694,7 +694,7 @@ it's ok bro, your in the team`,
     href: 'https://github.com/0xKunalsharma/Algorithms-for-Reinforcement-Learning',
     embedNote: 'GitHub blocks third-party iframes; inspect the hosted summary below or open the repository directly.',
     summary:
-      "Implementing Csaba Szepesvári's monograph by hand — tabular Q-learning (α = 0.1, γ = 0.99) with exponential ε-greedy decay on the TidalPrime JAX gridworld.",
+      'Implementing RL algorithms from Szepesvári\'s textbook. Built tabular Q-learning from scratch in JAX and tested it on my TidalPrime environment.',
     meta: 'JAX · Tabular Q-Learning',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/Algorithms-for-Reinforcement-Learning',
