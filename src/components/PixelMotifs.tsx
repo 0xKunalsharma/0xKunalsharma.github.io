@@ -476,7 +476,7 @@ function drawJumpingCat(
 }
 
 /** Animated full-width Mistral pixel-mosaic footer strip where the cat continuously jumps and chases Tux */
-export function PixelFooterMeadow() {
+export function PixelFooterMeadow({ onSecretTrigger }: { onSecretTrigger?: () => void } = {}) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const boostRef = useRef<{ extraSpeed: number; extraJump: number; sparkle: { x: number; y: number; life: number } | null }>({
@@ -625,6 +625,14 @@ export function PixelFooterMeadow() {
         }
       }
 
+      // Hidden twinkling cerulean speck (subtle Easter egg trigger)
+      const speckX = Math.round(gridW * 0.88);
+      const twinkle = reducedMotion ? 0.8 : 0.45 + 0.55 * Math.abs(Math.sin(time * 2.1));
+      ctx.globalAlpha = twinkle;
+      ctx.fillStyle = twinkle > 0.78 ? '#E8FCFF' : '#8CE6F0';
+      px(ctx, speckX, GROUND_Y - 2, 1, 1);
+      ctx.globalAlpha = 1;
+
       // Dust puffs behind Tux & cat landings
       for (const d of dust) {
         ctx.globalAlpha = Math.max(0.15, (1 - d.life / 0.45) * 0.8);
@@ -682,6 +690,12 @@ export function PixelFooterMeadow() {
     if (!canvas) return;
     const gx = ((e.clientX - rect.left) / rect.width) * canvas.width;
     const gy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+    const speckX = Math.round(canvas.width * 0.88);
+    if (onSecretTrigger && Math.abs(gx - speckX) <= 10 && gy <= 28) {
+      boostRef.current.sparkle = { x: speckX, y: Math.max(8, gy), life: 0 };
+      onSecretTrigger();
+      return;
+    }
     boostRef.current.extraSpeed = 24;
     boostRef.current.extraJump = 5;
     boostRef.current.sparkle = { x: gx, y: Math.max(8, gy), life: 0 };

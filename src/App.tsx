@@ -16,6 +16,8 @@ import { WorkPreviewModal, WorkPreviewTarget } from './components/WorkPreviewMod
 import { RollingCatCursor } from './components/RollingCatCursor';
 import { SearchModal } from './components/SearchModal';
 import { CvPrintModal } from './components/CvPrintModal';
+import { HIDDEN_CAMEOS, HiddenCameo } from './components/HiddenCameo';
+import { playSfx } from './utils/sfx';
 import {
   EXPERIENCE,
   HUGGING_FACE_ARTIFACTS,
@@ -67,6 +69,16 @@ export default function App() {
     if (typeof window === 'undefined') return false;
     return localStorage.getItem('tufa-sfx') === 'on';
   });
+  const [cameoIndex, setCameoIndex] = useState<number | null>(null);
+  const [cameoRevealKey, setCameoRevealKey] = useState(0);
+  const soundEnabledRef = useRef(soundEnabled);
+  soundEnabledRef.current = soundEnabled;
+
+  const triggerCameo = () => {
+    setCameoIndex((prev) => (prev === null ? 0 : (prev + 1) % HIDDEN_CAMEOS.length));
+    setCameoRevealKey((k) => k + 1);
+    playSfx('chirp', soundEnabledRef.current);
+  };
 
   useEffect(() => {
     localStorage.setItem('tufa-cat-cursor', catCursorEnabled ? 'on' : 'off');
@@ -146,6 +158,47 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Hidden secret-word trigger for cameos ("shore", "wuwa", "keeper", "starlight")
+  useEffect(() => {
+    const keywords = ['shore', 'wuwa', 'keeper', 'starlight'];
+    let buffer = '';
+    let clearTimer: number | null = null;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key.length !== 1 || !/[a-z]/i.test(e.key)) return;
+
+      buffer = (buffer + e.key.toLowerCase()).slice(-12);
+      if (clearTimer !== null) window.clearTimeout(clearTimer);
+      clearTimer = window.setTimeout(() => {
+        buffer = '';
+      }, 2500);
+
+      if (keywords.some((word) => buffer.endsWith(word))) {
+        buffer = '';
+        setCameoIndex((prev) => (prev === null ? 0 : (prev + 1) % HIDDEN_CAMEOS.length));
+        setCameoRevealKey((k) => k + 1);
+        playSfx('chirp', soundEnabledRef.current);
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      if (clearTimer !== null) window.clearTimeout(clearTimer);
+    };
   }, []);
 
   // Scroll-spy navigation highlighting
@@ -360,6 +413,7 @@ export default function App() {
         <HeroArtwork
           soundEnabled={soundEnabled}
           onToggleSound={() => setSoundEnabled((prev) => !prev)}
+          onSecretSkyTrigger={triggerCameo}
         />
       </div>
 
@@ -929,9 +983,15 @@ export default function App() {
         </main>
       </div>
 
-      <PixelFooterMeadow />
+      <PixelFooterMeadow onSecretTrigger={triggerCameo} />
 
       <RollingCatCursor enabled={catCursorEnabled} soundEnabled={soundEnabled} />
+      <HiddenCameo
+        index={cameoIndex}
+        revealKey={cameoRevealKey}
+        onCycle={triggerCameo}
+        onClose={() => setCameoIndex(null)}
+      />
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}

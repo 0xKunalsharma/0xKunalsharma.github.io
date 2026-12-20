@@ -525,14 +525,134 @@ function drawHouse(
   }
 }
 
+function getBarnShorePose(
+  farmX: number,
+  cx: number,
+  time: number,
+  reducedMotion: boolean
+): { x: number; y: number; walking: boolean; facing: 1 | -1; visible: boolean } {
+  const hiddenX = farmX - 3;
+  const peekX = farmX - 16.5;
+
+  if (reducedMotion) {
+    return {
+      x: farmX - 13,
+      y: Math.round(midHillY(farmX - 13, cx)) + 1,
+      walking: false,
+      facing: -1,
+      visible: true,
+    };
+  }
+
+  const cycle = time % 15;
+  let x = hiddenX;
+  let walking = false;
+  let facing: 1 | -1 = -1;
+
+  if (cycle >= 4.5 && cycle < 7.0) {
+    const u = (cycle - 4.5) / 2.5;
+    const ease = u * u * (3 - 2 * u);
+    x = hiddenX + (peekX - hiddenX) * ease;
+    walking = true;
+    facing = -1;
+  } else if (cycle >= 7.0 && cycle < 10.5) {
+    x = peekX;
+    walking = false;
+    facing = -1;
+  } else if (cycle >= 10.5 && cycle < 13.0) {
+    const u = (cycle - 10.5) / 2.5;
+    const ease = u * u * (3 - 2 * u);
+    x = peekX + (hiddenX - peekX) * ease;
+    walking = true;
+    facing = 1;
+  }
+
+  return {
+    x,
+    y: Math.round(midHillY(x, cx)) + 1,
+    walking,
+    facing,
+    visible: x < farmX - 9.5,
+  };
+}
+
+function drawHiddenBarnShorekeeper(
+  ctx: CanvasRenderingContext2D,
+  pose: { x: number; y: number; walking: boolean; facing: 1 | -1 },
+  time: number
+) {
+  const sx = Math.round(pose.x);
+  const sy = Math.round(pose.y);
+  const step = pose.walking ? (Math.sin(time * 9) > 0 ? 1 : -1) : 0;
+  const sway = Math.sin(time * 2.4) > 0.3 ? 1 : 0;
+
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.scale(pose.facing, 1);
+
+  // Tiny shadow
+  ctx.fillStyle = '#3C543A';
+  px(ctx, -2, 0, 4, 1);
+
+  // Walking boots
+  ctx.fillStyle = '#2D3A58';
+  px(ctx, -1 + (step > 0 ? 1 : 0), -1, 1, 1);
+  px(ctx, 1 + (step < 0 ? -1 : 0), -1, 1, 1);
+
+  // Veiled cloak / dress with glowing cyan hem
+  ctx.fillStyle = '#6FE3EE';
+  px(ctx, -2, -2, 4, 1);
+  ctx.fillStyle = '#2D3A58';
+  px(ctx, -2, -4, 4, 2);
+  ctx.fillStyle = '#FAF9F6';
+  px(ctx, -2, -6, 4, 2);
+  px(ctx, -1, -5, 2, 2);
+  ctx.fillStyle = '#6FE3EE';
+  px(ctx, 0, -5, 1, 1);
+
+  // Soft cream face + violet eye hint
+  ctx.fillStyle = '#FFF3EA';
+  px(ctx, -1, -8, 3, 2);
+  ctx.fillStyle = '#A259E6';
+  px(ctx, 1, -7, 1, 1);
+
+  // Pale cerulean hair & warm hat crown
+  ctx.fillStyle = '#7AC3D4';
+  px(ctx, -2, -8, 1, 4);
+  px(ctx, -2 + sway, -5, 1, 2);
+  ctx.fillStyle = '#9FDCE6';
+  px(ctx, -2, -9, 3, 1);
+  ctx.fillStyle = '#F5E5B8';
+  px(ctx, -2, -10, 4, 1);
+  ctx.fillStyle = '#C47CF2';
+  px(ctx, -1, -10, 1, 1);
+
+  ctx.restore();
+
+  // Tiny glowing cyan butterfly fluttering beside her
+  const bx = sx + pose.facing * 5 + Math.round(Math.sin(time * 3.1));
+  const by = sy - 9 + Math.round(Math.cos(time * 4.2));
+  ctx.globalAlpha = 0.7 + 0.3 * Math.sin(time * 5);
+  ctx.fillStyle = '#6FE3EE';
+  px(ctx, bx, by, 1, 1);
+  ctx.fillStyle = '#E8FCFF';
+  px(ctx, bx + 1, by - (Math.sin(time * 10) > 0 ? 1 : 0), 1, 1);
+  ctx.globalAlpha = 1;
+}
+
 function drawFarm(
   ctx: CanvasRenderingContext2D,
   pal: Palette,
   farmX: number,
   cx: number,
-  time: number
+  time: number,
+  reducedMotion = false
 ) {
   const by = Math.round(midHillY(farmX, cx)) + 1;
+
+  // Hidden Shorekeeper figure behind the red barn (occluded as she emerges and steps back behind it)
+  const shorePose = getBarnShorePose(farmX, cx, time, reducedMotion);
+  drawHiddenBarnShorekeeper(ctx, shorePose, time);
 
   // Silo behind right side of barn
   ctx.fillStyle = pal.silo;
@@ -1181,9 +1301,10 @@ interface ActiveBubble {
 interface HeroArtworkProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
+  onSecretSkyTrigger?: () => void;
 }
 
-export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
+export function HeroArtwork({ soundEnabled, onToggleSound, onSecretSkyTrigger }: HeroArtworkProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const bubbleRef = useRef<HTMLDivElement | null>(null);
@@ -1191,6 +1312,7 @@ export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
   const lineIndexRef = useRef<Partial<Record<SpeakerId, number>>>({});
   const bubbleTimerRef = useRef<number | null>(null);
   const lastInteractionRef = useRef<number>(0);
+  const skyClicksRef = useRef<{ count: number; lastAt: number }>({ count: 0, lastAt: 0 });
 
   const [reducedMotion, setReducedMotion] = useState(false);
   const [bubble, setBubble] = useState<ActiveBubble | null>(null);
@@ -1230,6 +1352,9 @@ export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
     tuxPos: number;
     foxPos: number;
     bunnyPos: number;
+    shoreX: number;
+    shoreY: number;
+    shoreVisible: boolean;
     gridW: number;
     speakers: Record<SpeakerId, SpeakerAnchor>;
   }>({
@@ -1249,6 +1374,9 @@ export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
     tuxPos: 240,
     foxPos: 70,
     bunnyPos: 270,
+    shoreX: 100,
+    shoreY: 50,
+    shoreVisible: false,
     gridW: 320,
     speakers: {
       cat: { x: 150, y: 58 },
@@ -1527,6 +1655,10 @@ export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
       state.bunnyPos = cx + bunnyOff;
 
       const farmAnchorX = cx - 44;
+      const shorePose = getBarnShorePose(farmAnchorX, cx, reducedMotion ? 0 : time, reducedMotion);
+      state.shoreX = shorePose.x;
+      state.shoreY = shorePose.y;
+      state.shoreVisible = shorePose.visible;
       const pondAnchorX = cx + 68;
       state.speakers.cat = { x: state.catPos, y: fgGroundY(state.catPos, cx) - 18 };
       state.speakers.robot = { x: state.robotPos, y: fgGroundY(state.robotPos, cx) - 21 };
@@ -1647,9 +1779,9 @@ export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
         px(ctx, x, y, 1, GRID_H - y);
       }
 
-      // Prominent Cozy Farm (barn + silo + windmill + crops + fence + hay bale cat)
+      // Prominent Cozy Farm (barn + silo + windmill + crops + fence + hay bale cat + hidden barn cameo)
       const farmX = cx - 44;
-      drawFarm(ctx, pal, farmX, cx, reducedMotion ? 0 : time);
+      drawFarm(ctx, pal, farmX, cx, reducedMotion ? 0 : time, reducedMotion);
 
       // Foreground lush wide grass meadow stretching edge to edge
       for (let x = 0; x < gridW; x++) {
@@ -1916,11 +2048,27 @@ export function HeroArtwork({ soundEnabled, onToggleSound }: HeroArtworkProps) {
       state.bursts.push({ x: sp.duck.x, y: sp.duck.y - 2, life: 0, maxLife: 0.8, kind: 'sparkle' });
       playSfx('chirp', soundRef.current);
       say('duck');
+    } else if (
+      state.shoreVisible &&
+      Math.abs(gx - state.shoreX) <= 7 &&
+      Math.abs(gy - (state.shoreY - 5)) <= 10
+    ) {
+      state.bursts.push({ x: state.shoreX, y: state.shoreY - 6, life: 0, maxLife: 0.9, kind: 'sparkle' });
+      playSfx('chirp', soundRef.current);
+      onSecretSkyTrigger?.();
     } else if (hit('farm', 22, 16)) {
       state.bursts.push({ x: sp.farm.x, y: sp.farm.y, life: 0, maxLife: 0.8, kind: 'sparkle' });
       playSfx('blip', soundRef.current);
       say('farm');
     } else if (gy < 42) {
+      const now = performance.now();
+      const sky = skyClicksRef.current;
+      sky.count = now - sky.lastAt < 2800 ? sky.count + 1 : 1;
+      sky.lastAt = now;
+      if (sky.count >= 3) {
+        sky.count = 0;
+        onSecretSkyTrigger?.();
+      }
       state.birdScare = 7;
       state.bursts.push({ x: gx, y: gy, life: 0, maxLife: 0.75, kind: 'sparkle' });
       playSfx('chirp', soundRef.current);
