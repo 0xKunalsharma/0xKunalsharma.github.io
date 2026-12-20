@@ -155,11 +155,13 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [activeTab, setActiveTab] = useState<'copy' | 'embed'>('copy');
   const [copiedBibtex, setCopiedBibtex] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   useEffect(() => {
     if (!target) return;
     setActiveTab(target.initialTab ?? 'copy');
     setCopiedBibtex(false);
+    setCopiedLink(false);
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -175,6 +177,21 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
 
   const { item, kind } = target;
   const hasEmbed = Boolean(item.embedUrl);
+
+  const handleCopyLink = async () => {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('paper');
+      url.searchParams.delete('project');
+      url.searchParams.set(kind, item.id);
+      url.hash = '';
+      await navigator.clipboard.writeText(url.toString());
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Clipboard fallback ignored if blocked
+    }
+  };
 
   const handleCopyBibtex = async () => {
     if (kind !== 'paper') return;
@@ -264,6 +281,13 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
             </div>
 
             <div className="flex flex-wrap items-center gap-4 font-label text-xs">
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {copiedLink ? 'Link copied ✓' : 'Copy link'}
+              </button>
               {kind === 'paper' && (
                 <button
                   type="button"

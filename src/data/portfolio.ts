@@ -826,3 +826,24 @@ export const HUGGING_FACE_ARTIFACTS: HuggingFaceArtifact[] = [
     relatedPaperId: 'preference-persistence',
   },
 ];
+
+export const OPEN_QUESTIONS: { id: string; label: string; question: string }[] = [
+  {
+    id: 'preference-hiding',
+    label: 'Persistence',
+    question:
+      'When an MSM-installed preference is fine-tuned in reverse via AFT, does it leave the weights—or stay latent until elicited?',
+  },
+  {
+    id: 'calibration-noise',
+    label: 'Metacognition',
+    question:
+      'When can a model tell what it does not know, and how much of that signal is just formatting or calibration noise?',
+  },
+  {
+    id: 'function-vs-dgp',
+    label: 'Generalization',
+    question:
+      'Was a trained model always just a fixed function, or an approximation of the underlying data-generating process?',
+  },
+];

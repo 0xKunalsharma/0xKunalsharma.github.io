@@ -20,6 +20,7 @@ import {
   EXPERIENCE,
   HUGGING_FACE_ARTIFACTS,
   KAGGLE_COMPETITIONS,
+  OPEN_QUESTIONS,
   PAPERS,
   PROFILE,
   ProjectCategory,
@@ -74,6 +75,66 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('tufa-sfx', soundEnabled ? 'on' : 'off');
   }, [soundEnabled]);
+
+  // Dynamic canonical & og:url for root or subpath deploys
+  useEffect(() => {
+    const canonicalUrl = window.location.origin + window.location.pathname;
+    let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement('link');
+      link.rel = 'canonical';
+      document.head.appendChild(link);
+    }
+    link.href = canonicalUrl;
+
+    let ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.content = canonicalUrl;
+  }, []);
+
+  const deepLinkHydratedRef = useRef(false);
+
+  // Open paper/project modal from deep-link query or hash on initial load
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hash = window.location.hash.replace(/^#/, '');
+    const paperId = params.get('paper') ?? (hash.startsWith('paper:') ? hash.slice(6) : null);
+    const projectId = params.get('project') ?? (hash.startsWith('project:') ? hash.slice(8) : null);
+
+    if (paperId) {
+      const match = PAPERS.find((p) => p.id === paperId);
+      if (match) {
+        setPreviewTarget({ kind: 'paper', item: match, initialTab: 'copy' });
+      }
+    } else if (projectId) {
+      const match = PROJECTS.find((p) => p.id === projectId);
+      if (match) {
+        setPreviewTarget({ kind: 'project', item: match, initialTab: 'copy' });
+      }
+    }
+    deepLinkHydratedRef.current = true;
+  }, []);
+
+  // Keep URL query param synchronized with open preview modal
+  useEffect(() => {
+    if (!deepLinkHydratedRef.current) return;
+    const url = new URL(window.location.href);
+    const hadParams = url.searchParams.has('paper') || url.searchParams.has('project');
+    if (previewTarget) {
+      url.searchParams.delete('paper');
+      url.searchParams.delete('project');
+      url.searchParams.set(previewTarget.kind, previewTarget.item.id);
+      window.history.replaceState(null, '', url.toString());
+    } else if (hadParams) {
+      url.searchParams.delete('paper');
+      url.searchParams.delete('project');
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    }
+  }, [previewTarget]);
 
   // Global Cmd/Ctrl+K search shortcut
   useEffect(() => {
@@ -342,6 +403,20 @@ export default function App() {
               , where I share pre-registrations, benchmarks, and experiments that test what models
               actually do.
             </p>
+
+            <div className="border-t border-outline-variant pt-4 mt-1 flex flex-col gap-2.5">
+              <h3 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
+                Open Questions
+              </h3>
+              <ul className="flex flex-col gap-1.5 font-body text-[15px] leading-[23px] text-on-surface-variant text-pretty">
+                {OPEN_QUESTIONS.map((item) => (
+                  <li key={item.id}>
+                    <span className="font-semibold text-on-surface">{item.label}</span> —{' '}
+                    {item.question}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </section>
 
           {/* Writing & Research Section */}
