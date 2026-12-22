@@ -157,7 +157,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo record view (open external DOI if blocked by browser frame headers).',
     summary:
       'Human-designed, agent-executed pre-registered mech-interp study (v0.4, 569 items, 375-cluster power recompute) testing whether MSM-installed preferences survive behaviorally, stay decodable in activations, and re-emerge under elicitation.',
-    meta: 'Pre-registered Preprint (v0.4) · Human-designed, agent-executed · 2026-12-15',
+    meta: 'Pre-registered Study (v0.4) · Human-designed, agent-executed · 2026-12-15',
     bibtex: `@misc{sharma2026preference,
   author       = {Sharma, Kunal},
   title        = {Preference Persistence: Testing Whether an MSM-Induced Preference Survives Reversal Fine-Tuning},
@@ -217,7 +217,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record (or open Apart Research sprint page via References).',
     summary:
       'Budgeted zero-trust monitoring for LLM agent swarms: the Stop rule skips inspections the budget can no longer act on — 11.91% fewer under insider attack with identical outcomes across all 4,320 clean/attacked pairs.',
-    meta: '48h sprint · Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: '48h sprint · Research Paper · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
     bibtex: `@misc{lanzo2026bazt,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {BAZT + Stop: When Inspection Outlives Intervention},
@@ -260,7 +260,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record.',
     summary:
       'In 256 paired Qwen3.8-27B debates, early inter-round intervention cut recorded vote switches from 64 to 23 while correct final answers went 40 → 39; vote-history detector EpistemicGuard beat PREM by 4.14pp.',
-    meta: '48h sprint · Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: '48h sprint · Research Paper · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
     bibtex: `@misc{lanzo2026gammaf,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {GAMMAF: Fewer Recorded Vote Switches, No Net Gain in Correct Answers},
@@ -303,7 +303,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record.',
     summary:
       "GPT-3's 0.06pp ScienceQA lead over LaVIN-7B flips to a 7.68pp lead for LaVIN-7B once question sets are matched; four of twenty leaderboard comparisons reverse, and a WinoGrande adapter fix uncovered ≥48.8pp hidden both-correct gain.",
-    meta: '48h sprint · Preprint · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: '48h sprint · Research Paper · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
     bibtex: `@misc{lanzo2026questionsets,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {Question Sets and Answer Keys: Reverse Language Model Comparisons},
