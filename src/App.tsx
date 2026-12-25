@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CatAvatar } from './components/CatAvatar';
 import { ProfileModal } from './components/ProfileModal';
 import { HeroArtwork } from './components/HeroArtwork';
+import { ReadingProgress } from './components/ReadingProgress';
+import { ScrollReveal } from './components/ScrollReveal';
 import {
   PixelBookIcon,
   PixelCatIcon,
@@ -283,6 +286,7 @@ export default function App() {
 
   return (
     <>
+    <ReadingProgress />
     <div className="no-print min-h-screen w-full bg-surface text-on-surface pt-8 transition-colors duration-100 ease-out overflow-x-clip flex flex-col">
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
         {/* Top Bar */}
@@ -460,6 +464,7 @@ export default function App() {
               <span>About</span>
             </h2>
           </div>
+          <ScrollReveal>
           <section
             aria-labelledby="about-heading"
             className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-3.5 max-w-prose"
@@ -495,6 +500,7 @@ export default function App() {
               </ul>
             </div>
           </section>
+          </ScrollReveal>
 
           {/* Writing & Research Section */}
           <div className="md:pr-6 md:text-right pt-1">
@@ -506,6 +512,7 @@ export default function App() {
               <span>Writing &amp; Research</span>
             </h2>
           </div>
+          <ScrollReveal>
           <section
             id="papers"
             aria-labelledby="papers-heading"
@@ -522,18 +529,24 @@ export default function App() {
                   </span>
                   <div className="flex flex-col gap-1.5">
                     <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
-                      <a
-                        href={paper.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        to={`/paper/${paper.id}`}
                         className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
                       >
-                        {paper.title} ↗
-                      </a>
+                        {paper.title}
+                      </Link>
                       <span className="text-on-surface-variant"> — {paper.summary}</span>
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-label text-xs text-on-surface-variant tabular-nums">
                       <span>{paper.meta}</span>
+                      <a
+                        href={paper.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                      >
+                        Source ↗
+                      </a>
                       <button
                         type="button"
                         onClick={() =>
@@ -580,6 +593,7 @@ export default function App() {
               ))}
             </ol>
           </section>
+          </ScrollReveal>
 
           {/* Projects Section */}
           <div className="md:pr-6 md:text-right pt-1">
@@ -591,6 +605,7 @@ export default function App() {
               <span>Projects</span>
             </h2>
           </div>
+          <ScrollReveal>
           <section
             id="projects"
             aria-labelledby="projects-heading"
@@ -763,6 +778,7 @@ export default function App() {
               </ul>
             </div>
           </section>
+          </ScrollReveal>
 
           {/* Work & Competitions Section */}
           <div className="md:pr-6 md:text-right pt-1">
