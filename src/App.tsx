@@ -314,18 +314,16 @@ export default function App() {
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 const isRoute = item.href.startsWith('/');
+                const baseClass = "font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface py-2 px-1 -mx-1 rounded";
+                const activeClass = isActive ? 'text-on-surface bg-surface-container/50' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50';
                 return (
-                  <li key={item.id}>
+                  <li key={item.id} className="min-h-[44px] flex items-center">
                     {isRoute ? (
                       <Link
                         to={item.href}
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setActiveSection(item.id)}
-                        className={`font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface ${
-                          isActive
-                            ? 'text-on-surface'
-                            : 'text-on-surface-variant hover:text-on-surface'
-                        }`}
+                        className={`${baseClass} ${activeClass} md:hover:bg-transparent md:hover:shadow-none`}
                       >
                         {isActive ? `• ${item.label}` : item.label}
                       </Link>
@@ -334,11 +332,7 @@ export default function App() {
                         href={item.href}
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setActiveSection(item.id)}
-                        className={`font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface ${
-                          isActive
-                            ? 'text-on-surface'
-                            : 'text-on-surface-variant hover:text-on-surface'
-                        }`}
+                        className={`${baseClass} ${activeClass} md:hover:bg-transparent md:hover:shadow-none`}
                       >
                         {isActive ? `• ${item.label}` : item.label}
                       </a>
@@ -346,12 +340,12 @@ export default function App() {
                   </li>
                 );
               })}
-              <li>
+              <li className="min-h-[44px] flex items-center">
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface"
+                  className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface py-2 px-1 -mx-1 rounded hover:bg-surface-container/50 md:hover:bg-transparent md:hover:shadow-none"
                 >
                   GitHub
                 </a>
