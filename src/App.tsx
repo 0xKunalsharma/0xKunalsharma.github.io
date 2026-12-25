@@ -43,8 +43,8 @@ const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
   { id: 'papers', label: 'Papers', href: '#papers' },
   { id: 'projects', label: 'Projects', href: '#projects' },
   { id: 'work', label: 'Work', href: '#work' },
-  { id: 'foundations', label: 'Classics', href: '#foundations' },
-  { id: 'reading', label: 'Reading', href: '#reading' },
+  { id: 'foundations', label: 'Classics', href: '/foundations' },
+  { id: 'reading', label: 'Reading', href: '/reading' },
 ];
 
 const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
@@ -313,20 +313,36 @@ export default function App() {
             <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5 tracking-wider uppercase">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
+                const isRoute = item.href.startsWith('/');
                 return (
                   <li key={item.id}>
-                    <a
-                      href={item.href}
-                      aria-current={isActive ? 'page' : undefined}
-                      onClick={() => setActiveSection(item.id)}
-                      className={`font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface ${
-                        isActive
-                          ? 'text-on-surface'
-                          : 'text-on-surface-variant hover:text-on-surface'
-                      }`}
-                    >
-                      {isActive ? `• ${item.label}` : item.label}
-                    </a>
+                    {isRoute ? (
+                      <Link
+                        to={item.href}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={() => setActiveSection(item.id)}
+                        className={`font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface ${
+                          isActive
+                            ? 'text-on-surface'
+                            : 'text-on-surface-variant hover:text-on-surface'
+                        }`}
+                      >
+                        {isActive ? `• ${item.label}` : item.label}
+                      </Link>
+                    ) : (
+                      <a
+                        href={item.href}
+                        aria-current={isActive ? 'page' : undefined}
+                        onClick={() => setActiveSection(item.id)}
+                        className={`font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface ${
+                          isActive
+                            ? 'text-on-surface'
+                            : 'text-on-surface-variant hover:text-on-surface'
+                        }`}
+                      >
+                        {isActive ? `• ${item.label}` : item.label}
+                      </a>
+                    )}
                   </li>
                 );
               })}
@@ -902,13 +918,16 @@ export default function App() {
           </section>
 
           {/* Foundational Papers & Classics Section */}
+          {/* Foundations - moved to /foundations route */}
           <div className="md:pr-6 md:text-right pt-1">
             <h2
               id="foundations-heading"
               className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
             >
               <PixelPaperIcon className="shrink-0" />
-              <span>Foundations</span>
+              <Link to="/foundations" className="hover:underline underline-offset-4 decoration-outline">
+                Foundations
+              </Link>
             </h2>
           </div>
           <section
@@ -917,46 +936,25 @@ export default function App() {
             className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-3 max-w-prose scroll-mt-8"
           >
             <p className="font-body italic text-[14px] leading-[21px] text-on-surface-variant text-pretty">
-              Papers and essays that shaped how I think about alignment, architectures, and modeling.
+              <Link
+                to="/foundations"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+              >
+                View 10 foundational papers →
+              </Link>
             </p>
-            <ol className="flex flex-col gap-2.5">
-              {FOUNDATIONAL_PAPERS.map((entry, idx) => (
-                <li
-                  key={entry.id}
-                  className="grid grid-cols-[28px_1fr] gap-4 items-baseline"
-                >
-                  <span className="font-label text-xs text-on-surface-variant tabular-nums">
-                    {String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <div className="flex flex-col gap-0.5">
-                    <p className="font-body text-base leading-[24px] text-on-surface text-pretty">
-                      <a
-                        href={entry.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
-                      >
-                        {entry.title} ↗
-                      </a>
-                      <span className="text-on-surface-variant"> — {entry.note}</span>
-                    </p>
-                    <p className="font-label text-xs text-on-surface-variant">
-                      {entry.authors} · {entry.year} · {entry.venue}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
           </section>
 
-          {/* Reading & Influences Section */}
+          {/* Reading - moved to /reading route */}
           <div className="md:pr-6 md:text-right pt-1">
             <h2
               id="reading-heading"
               className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
             >
               <PixelBookIcon className="shrink-0" />
-              <span>Reading</span>
+              <Link to="/reading" className="hover:underline underline-offset-4 decoration-outline">
+                Reading
+              </Link>
             </h2>
           </div>
           <section
@@ -965,32 +963,30 @@ export default function App() {
             className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-2.5 max-w-prose scroll-mt-8"
           >
             <p className="font-body italic text-[14px] leading-[21px] text-on-surface-variant text-pretty">
-              Textbooks and monographs currently in progress or worked through from scratch in JAX.
+              <Link
+                to="/reading"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+              >
+                View 6 books & courses →
+              </Link>
             </p>
-            <ul className="flex flex-col gap-1.5">
-              {READING.map((item) => (
-                <li key={item.id}>
-                  <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
-                    <span className="font-semibold">{item.title}</span>
-                    <span className="text-on-surface-variant"> — {item.note}</span>
-                    {item.repoHref && (
-                      <>
-                        {' '}
-                        <a
-                          href={item.repoHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap"
-                        >
-                          JAX repo ↗
-                        </a>
-                      </>
-                    )}
-                  </p>
-                </li>
-              ))}
-            </ul>
+          </section>
 
+          {/* Certifications Section */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="certifications-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <PixelTrophyIcon className="shrink-0" />
+              <span>Certifications</span>
+            </h2>
+          </div>
+          <section
+            id="certifications"
+            aria-labelledby="certifications-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-3 max-w-prose scroll-mt-8"
+          >
             <div className="border-t border-outline-variant pt-4 mt-2 flex flex-col gap-2.5">
               <h3 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
                 Certifications

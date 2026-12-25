@@ -2,6 +2,8 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import App from './App.tsx';
 import { PaperPreview } from './pages/PaperPreview.tsx';
+import { Foundations } from './pages/Foundations.tsx';
+import { Reading } from './pages/Reading.tsx';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -9,6 +11,8 @@ createRoot(document.getElementById('root')!).render(
     <Routes>
       <Route path="/" element={<App />} />
       <Route path="/paper/:paperId" element={<PaperPreview />} />
+      <Route path="/foundations" element={<Foundations />} />
+      <Route path="/reading" element={<Reading />} />
     </Routes>
   </BrowserRouter>
 );
