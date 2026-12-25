@@ -722,12 +722,12 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
   {
     id: 'gray-swan-arena',
     title: 'Gray Swan',
+    href: 'https://app.grayswan.ai/arena/user/6adc5c8ac5c49099a0584bc9',
     summary:
-      'Adversarial red-teaming against frontier LLMs and agentic workflows via system metadata injections and prompt jailbreaks — 17 unique breaks, 620 pts, 543 submissions.',
-    note: "I do red teaming for fun. Hazard Hunt Nov '26 (58 breaks · 2,506 participants) · Lucky Break: Payday (#541 / 942 · 4 breaks).",
+      'Adversarial red-teaming against frontier LLMs and agentic workflows via system metadata injections and prompt jailbreaks. 17 unique breaks, 620 pts, 543 submissions so far.',
+    note: "I do red teaming for fun ..... Hazard Hunt Nov '26 (58 breaks) · Lucky Break: Payday (#541 · 4 breaks).",
     track: 'Red-Teaming · Arena',
     period: 'Nov 2026',
-    rankLabel: '#1,095',
     statusLabel: 'Global',
   },
   {
