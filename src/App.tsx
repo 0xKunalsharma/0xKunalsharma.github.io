@@ -1039,58 +1039,55 @@ export default function App() {
               <p className="font-body text-[15px] leading-[24px] text-on-surface text-pretty">
                 Email is fastest. I read everything.
               </p>
-              <ul className="divide-y divide-outline-variant/60">
-                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
-                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
-                    <a
-                      href={`mailto:${PROFILE.email}`}
-                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
-                    >
-                      {PROFILE.email}
-                    </a>
-                  </p>
-                  <p className="font-label text-xs text-on-surface-variant">Email</p>
-                </li>
-                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
-                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
-                    <a
-                      href="https://github.com/0xKunalsharma"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
-                    >
-                      GitHub ↗
-                    </a>
-                  </p>
-                  <p className="font-label text-xs text-on-surface-variant">Code and repos</p>
-                </li>
-                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
-                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
-                    <a
-                      href="https://app.grayswan.ai/arena/user/6adc5c8ac5c49099a0584bc9"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
-                    >
-                      Gray Swan Arena ↗
-                    </a>
-                  </p>
-                  <p className="font-label text-xs text-on-surface-variant">Arena profile</p>
-                </li>
-                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
-                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
-                    <a
-                      href={PROFILE.kaggleUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
-                    >
-                      Kaggle ↗
-                    </a>
-                  </p>
-                  <p className="font-label text-xs text-on-surface-variant">Competitions and benchmarks</p>
-                </li>
-              </ul>
+              <form
+                method="post"
+                action={`mailto:${PROFILE.email}`}
+                encType="text/plain"
+                className="flex flex-col gap-2"
+              >
+                <div>
+                  <label htmlFor="contact-name" className="sr-only">Name</label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    placeholder="Your name"
+                    className="w-full font-body text-[15px] leading-[24px] text-on-surface bg-surface-low border border-outline-variant rounded px-3 py-2 focus:outline-2 focus:outline-on-surface"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-email" className="sr-only">Email</label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    placeholder="Your email"
+                    className="w-full font-body text-[15px] leading-[24px] text-on-surface bg-surface-low border border-outline-variant rounded px-3 py-2 focus:outline-2 focus:outline-on-surface"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="contact-message" className="sr-only">Message</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={4}
+                    placeholder="Your message"
+                    className="w-full font-body text-[15px] leading-[24px] text-on-surface bg-surface-low border border-outline-variant rounded px-3 py-2 focus:outline-2 focus:outline-on-surface resize-y"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="font-label text-[13px] font-semibold text-on-surface bg-surface-container hover:bg-surface-container-high border border-outline-variant rounded px-4 py-2 cursor-pointer transition-colors duration-100 ease-out"
+                >
+                  Send via email →
+                </button>
+              </form>
+              <p className="font-label text-xs text-on-surface-variant pt-1">
+                Opens your default email client. Or reach me on{" "}
+                <a href="https://github.com/0xKunalsharma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-on-surface">GitHub</a>,{" "}
+                <a href="https://app.grayswan.ai/arena/user/6adc5c8ac5c49099a0584bc9" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-on-surface">Arena</a>, or{" "}
+                <a href={PROFILE.kaggleUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-on-surface">Kaggle</a>.
+              </p>
             </div>
           </section>
 
