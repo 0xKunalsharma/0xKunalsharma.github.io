@@ -314,10 +314,10 @@ export default function App() {
               {NAV_ITEMS.map((item) => {
                 const isActive = activeSection === item.id;
                 const isRoute = item.href.startsWith('/');
-                const baseClass = "font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface py-2 px-1 -mx-1 rounded";
+                const baseClass = "font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface px-1 -mx-1 rounded min-h-[44px] flex items-center";
                 const activeClass = isActive ? 'text-on-surface bg-surface-container/50' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50';
                 return (
-                  <li key={item.id} className="min-h-[44px] flex items-center">
+                  <li key={item.id}>
                     {isRoute ? (
                       <Link
                         to={item.href}
@@ -345,7 +345,7 @@ export default function App() {
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface py-2 px-1 -mx-1 rounded hover:bg-surface-container/50 md:hover:bg-transparent md:hover:shadow-none"
+                  className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface px-1 -mx-1 rounded min-h-[44px] flex items-center hover:bg-surface-container/50 md:hover:bg-transparent md:hover:shadow-none"
                 >
                   GitHub
                 </a>
