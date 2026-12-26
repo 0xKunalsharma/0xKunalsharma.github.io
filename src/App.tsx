@@ -324,7 +324,7 @@ export default function App() {
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setActiveSection(item.id)}
                         className={`${baseClass} ${activeClass} md:hover:bg-transparent md:hover:shadow-none`}
-                        style={{ minHeight: '44px' }}
+                        style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center' }}
                       >
                         {isActive ? `• ${item.label}` : item.label}
                       </Link>
@@ -334,7 +334,7 @@ export default function App() {
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setActiveSection(item.id)}
                         className={`${baseClass} ${activeClass} md:hover:bg-transparent md:hover:shadow-none`}
-                        style={{ minHeight: '44px' }}
+                        style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center' }}
                       >
                         {isActive ? `• ${item.label}` : item.label}
                       </a>
@@ -348,7 +348,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface px-1 -mx-1 rounded hover:bg-surface-container/50 md:hover:bg-transparent md:hover:shadow-none"
-                  style={{ minHeight: '44px' }}
+                  style={{ minHeight: '44px', display: 'inline-flex', alignItems: 'center' }}
                 >
                   GitHub
                 </a>
