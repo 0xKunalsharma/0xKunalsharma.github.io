@@ -324,6 +324,7 @@ export default function App() {
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setActiveSection(item.id)}
                         className={`${baseClass} ${activeClass} md:hover:bg-transparent md:hover:shadow-none`}
+                        style={{ minHeight: '44px' }}
                       >
                         {isActive ? `• ${item.label}` : item.label}
                       </Link>
@@ -333,6 +334,7 @@ export default function App() {
                         aria-current={isActive ? 'page' : undefined}
                         onClick={() => setActiveSection(item.id)}
                         className={`${baseClass} ${activeClass} md:hover:bg-transparent md:hover:shadow-none`}
+                        style={{ minHeight: '44px' }}
                       >
                         {isActive ? `• ${item.label}` : item.label}
                       </a>
@@ -340,12 +342,13 @@ export default function App() {
                   </li>
                 );
               })}
-              <li className="min-h-[44px] flex items-center">
+              <li>
                 <a
                   href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface px-1 -mx-1 rounded min-h-[44px] flex items-center hover:bg-surface-container/50 md:hover:bg-transparent md:hover:shadow-none"
+                  className="font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface px-1 -mx-1 rounded hover:bg-surface-container/50 md:hover:bg-transparent md:hover:shadow-none"
+                  style={{ minHeight: '44px' }}
                 >
                   GitHub
                 </a>
