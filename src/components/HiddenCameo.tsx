@@ -129,7 +129,7 @@ export function HiddenCameo({ index, revealKey, onCycle, onClose }: HiddenCameoP
           className="w-[74px] h-[74px] shrink-0 overflow-hidden rounded-sm border border-on-surface/80 bg-surface-low cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface cameo-bob"
         >
           <img
-            src="./assets/aistudio/image_ecd40403.png"
+            src="/assets/aistudio/image_ecd40403.png"
             alt="Shorekeeper illustration"
             className="w-full h-full object-cover origin-top-right scale-[1.16] select-none pointer-events-none"
           />

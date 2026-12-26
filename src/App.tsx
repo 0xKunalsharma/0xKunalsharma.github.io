@@ -1021,6 +1021,79 @@ export default function App() {
             </div>
           </section>
 
+          {/* Contact Section */}
+          <div className="md:pr-6 md:text-right pt-1">
+            <h2
+              id="contact-heading"
+              className="inline-flex items-center gap-2 md:justify-end font-label text-[13px] leading-[18px] tracking-[0.6px] font-medium text-on-surface"
+            >
+              <span>Contact</span>
+            </h2>
+          </div>
+          <section
+            id="contact"
+            aria-labelledby="contact-heading"
+            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-3 max-w-prose scroll-mt-8"
+          >
+            <div className="border-t border-outline-variant pt-4 mt-2 flex flex-col gap-2.5">
+              <p className="font-body text-[15px] leading-[24px] text-on-surface text-pretty">
+                Email is fastest. I read everything.
+              </p>
+              <ul className="divide-y divide-outline-variant/60">
+                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
+                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
+                    <a
+                      href={`mailto:${PROFILE.email}`}
+                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+                    >
+                      {PROFILE.email}
+                    </a>
+                  </p>
+                  <p className="font-label text-xs text-on-surface-variant">Email</p>
+                </li>
+                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
+                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
+                    <a
+                      href="https://github.com/0xKunalsharma"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+                    >
+                      GitHub ↗
+                    </a>
+                  </p>
+                  <p className="font-label text-xs text-on-surface-variant">Code and repos</p>
+                </li>
+                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
+                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
+                    <a
+                      href="https://app.grayswan.ai/arena/user/6adc5c8ac5c49099a0584bc9"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+                    >
+                      Gray Swan Arena ↗
+                    </a>
+                  </p>
+                  <p className="font-label text-xs text-on-surface-variant">Arena profile</p>
+                </li>
+                <li className="py-2 first:pt-0 last:pb-0 flex flex-col gap-0.5">
+                  <p className="font-body text-[15px] leading-[24px] text-on-surface">
+                    <a
+                      href={PROFILE.kaggleUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+                    >
+                      Kaggle ↗
+                    </a>
+                  </p>
+                  <p className="font-label text-xs text-on-surface-variant">Competitions and benchmarks</p>
+                </li>
+              </ul>
+            </div>
+          </section>
+
           {/* Footer */}
           <div className="hidden md:block" aria-hidden="true" />
           <footer className="md:border-l md:border-on-surface md:pl-8 pt-6 flex flex-wrap items-center justify-between gap-4">
