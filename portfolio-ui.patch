@@ -1,0 +1,158 @@
+diff --git a/index.html b/index.html
+index 0cb817f..4ceea88 100644
+--- a/index.html
++++ b/index.html
+@@ -5,16 +5,16 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+     <title>Kunal Sharma — ML Notes &amp; Experiments</title>
+-    <meta name="description" content="Public ML lab notebook by Kunal Sharma (@0xKunalsharma) featuring pre-registered papers, JAX implementations, benchmarks, and alignment evaluations." />
++    <meta name="description" content="Public ML lab notebook by Kunal Sharma (@0xKunalsharma) featuring preprints, a pre-registered study, JAX implementations, benchmarks, and alignment evaluations." />
+     <meta property="og:site_name" content="Kunal Sharma" />
+     <meta property="og:title" content="Kunal Sharma — ML Notes &amp; Experiments" />
+-    <meta property="og:description" content="Public ML lab notebook by Kunal Sharma (@0xKunalsharma) featuring pre-registered papers, JAX implementations, benchmarks, and alignment evaluations." />
++    <meta property="og:description" content="Public ML lab notebook by Kunal Sharma (@0xKunalsharma) featuring preprints, a pre-registered study, JAX implementations, benchmarks, and alignment evaluations." />
+     <meta property="og:type" content="website" />
+     <meta property="og:image" content="./og-card.jpg" />
+     <meta property="og:image:alt" content="Warm paper editorial banner with a minimalist pixel-art meadow, cat, and penguin" />
+     <meta name="twitter:card" content="summary_large_image" />
+     <meta name="twitter:title" content="Kunal Sharma — ML Notes &amp; Experiments" />
+-    <meta name="twitter:description" content="Public ML lab notebook by Kunal Sharma (@0xKunalsharma) featuring pre-registered papers, JAX implementations, benchmarks, and alignment evaluations." />
++    <meta name="twitter:description" content="Public ML lab notebook by Kunal Sharma (@0xKunalsharma) featuring preprints, a pre-registered study, JAX implementations, benchmarks, and alignment evaluations." />
+     <meta name="twitter:image" content="./og-card.jpg" />
+     <script type="application/ld+json">
+       {
+diff --git a/src/App.tsx b/src/App.tsx
+index d165500..79e5481 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -288,7 +288,7 @@ export default function App() {
+     <>
+     <ReadingProgress />
+     <div className="no-print min-h-screen w-full bg-surface text-on-surface pt-8 transition-colors duration-100 ease-out overflow-x-clip flex flex-col">
+-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
++      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
+         {/* Top Bar */}
+         <header className="flex flex-wrap items-center justify-between gap-6">
+           <button
+@@ -309,8 +309,8 @@ export default function App() {
+             </span>
+           </button>
+ 
+-          <nav aria-label="Primary navigation" className="order-3 w-full md:order-2 md:w-auto">
+-            <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-5 tracking-wider uppercase">
++          <nav aria-label="Primary navigation" className="order-3 w-full min-w-0 md:order-2 md:w-auto">
++            <ul className="flex flex-nowrap items-center gap-x-4 overflow-x-auto px-1 tracking-wider uppercase">
+               {NAV_ITEMS.map((item) => {
+                 const isActive = activeSection === item.id;
+                 const isRoute = item.href.startsWith('/');
+@@ -364,9 +364,6 @@ export default function App() {
+               className="inline-flex items-center gap-1.5 font-label text-xs text-on-surface border border-outline-variant hover:border-on-surface rounded-sm px-2.5 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+             >
+               <span>Search</span>
+-              <span className="hidden sm:inline text-on-surface-variant font-mono text-[10px]">
+-                ⌘K
+-              </span>
+             </button>
+ 
+             <button
+@@ -374,10 +371,9 @@ export default function App() {
+               onClick={() => setCatCursorEnabled((prev) => !prev)}
+               aria-pressed={catCursorEnabled}
+               aria-label={catCursorEnabled ? 'Hide rolling astronaut cat cursor buddy' : 'Show rolling astronaut cat cursor buddy'}
+-              className="inline-flex items-center gap-1.5 font-label text-xs text-on-surface border border-outline-variant hover:border-on-surface rounded-sm px-2.5 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
++              className="hidden md:inline-flex items-center gap-1.5 font-label text-xs text-on-surface border border-outline-variant hover:border-on-surface rounded-sm px-2.5 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+             >
+               <PixelCatIcon className={`w-3.5 h-3.5 ${catCursorEnabled ? '' : 'opacity-45'}`} />
+-              <span className="hidden sm:inline">{catCursorEnabled ? 'Cat on' : 'Cat off'}</span>
+             </button>
+ 
+             <button
+@@ -387,7 +383,6 @@ export default function App() {
+               className="inline-flex items-center gap-2 font-label text-xs text-on-surface border border-outline-variant hover:border-on-surface rounded-sm px-2.5 sm:px-3 py-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface"
+             >
+               {theme === 'light' ? <PixelMoonIcon /> : <PixelSunIcon />}
+-              <span className="hidden sm:inline">{theme === 'light' ? 'Dark ink' : 'Warm paper'}</span>
+             </button>
+           </div>
+         </header>
+@@ -410,13 +405,13 @@ export default function App() {
+                 onClick={(e) => { e.preventDefault(); jumpToSection('papers'); }}
+                 className="font-label text-[13px] font-semibold text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer transition-colors duration-100 ease-out"
+               >
+-                ⭐ Featured work →
++                Featured work →
+               </a>
+               <a
+                 href={`mailto:${PROFILE.email}`}
+                 className="font-label text-[13px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+               >
+-                📬 Contact me
++                Contact me
+               </a>
+             </div>
+ 
+@@ -464,7 +459,7 @@ export default function App() {
+         />
+       </div>
+ 
+-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8">
++      <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-8">
+         <main className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-y-10">
+ 
+           {/* About / Why Section */}
+@@ -1162,7 +1157,9 @@ export default function App() {
+ 
+       <PixelFooterMeadow onSecretTrigger={triggerCameo} />
+ 
+-      <RollingCatCursor enabled={catCursorEnabled} soundEnabled={soundEnabled} />
++      <div className="hidden md:block">
++        <RollingCatCursor enabled={catCursorEnabled} soundEnabled={soundEnabled} />
++      </div>
+       <HiddenCameo
+         index={cameoIndex}
+         revealKey={cameoRevealKey}
+diff --git a/src/data/portfolio.ts b/src/data/portfolio.ts
+index 670ed05..6f00911 100644
+--- a/src/data/portfolio.ts
++++ b/src/data/portfolio.ts
+@@ -115,7 +115,7 @@ export interface CertificationEntry {
+ }
+ 
+ export const RESEARCH_SUMMARY =
+-  'Independent ML researcher focused on how training methods shape internal representations, evaluation quirks, and model alignment under pressure. Across pre-registered Zenodo studies, the 11-model MetaProbe benchmark, the 10-optimizer Tern-1 training study, and from-scratch JAX implementations, my work emphasizes reproducible baselines and honest constraint-aware engineering—whether shipping a heuristic policy on zero compute budget or picking up unfamiliar domains like 3D cell tracking on the fly.';
++  'I study how training shapes what models represent and how they behave under pressure, and where evals mislead. Work so far: a pre-registered preference persistence study, agent monitoring and compliance experiments, the 11-model MetaProbe benchmark, a 10-optimizer training study and from-scratch JAX implementations.';
+ 
+ export const PROFILE = {
+   name: 'Kunal Sharma',
+@@ -126,8 +126,8 @@ export const PROFILE = {
+   kaggleStats: 'Joined Mar 2026 · 4 competitions · 5 benchmarks · 4 code · 4 discussions · 1 writeup',
+   email: 'neo.kunal.s@proton.me',
+   affiliation: 'Statistically self-employed · Antarctica (with Tux)',
+-  headline: 'Life is expensive... like softmax.',
+-  bio: "I'm Kunal Sharma (@0xKunalsharma), an ML researcher and builder estimating unknown functions just so I can put hats on variables (ŷ, f̂). Currently exploring Mamba-Transformer chimeras, metacognitive benchmarks, and agent compliance.",
++  headline: 'Does what training puts into a model stay there?',
++  bio: "I'm Kunal, an independent ML researcher working on alignment and evals. Life is expensive... like softmax.",
+   modalBio:
+     'Life is expensive... like softmax. Building benchmarks, agents, pure-tensor planners, and scratch JAX implementations. Read GEB once, now I will never lol.',
+   currentWork: {
+@@ -156,7 +156,7 @@ export const PAPERS: ResearchPaper[] = [
+     embedUrl: 'https://zenodo.org/records/25247697',
+     embedNote: 'Zenodo record view (open external DOI if blocked by browser frame headers).',
+     summary:
+-      'Human-designed, agent-executed pre-registered mech-interp study (v0.4, 569 items, 375-cluster power recompute) testing whether MSM-installed preferences survive behaviorally, stay decodable in activations, and re-emerge under elicitation.',
++      'Pre-registered test of whether a preference installed by midtraining survives reversal fine-tuning: in behavior, in activations, and under elicitation. Protocol v0.4; I designed it, agents execute it. First trained run (Dec 2026): the preference holds in unmerged adapter form (0.374) and drops to baseline level once weights are merged (0.241 bf16).',
+     meta: 'Pre-registered Study (v0.4) · Human-designed, agent-executed · 2026-12-15',
+     bibtex: `@misc{sharma2026preference,
+   author       = {Sharma, Kunal},
+@@ -179,6 +179,10 @@ export const PAPERS: ResearchPaper[] = [
+           heading: 'Pre-Registered Decision Gates',
+           body: 'Ships with committed gate thresholds (data/gates.json) and machine-checked verification (scripts/p1_gate.py): a 4-composition substrate discriminator (497 items), a TOST equivalence gate before any re-emergence claim, a preference-specific sibling control (M3′ pro-America MSM), a matched-dose recovery-speed test, and causal intervention requirements.',
+         },
++        {
++          heading: 'Results so far (Dec 2026, after deposit)',
++          body: 'Confirmatory gate passed: Δ +0.14, 90% cluster-bootstrap CI [+0.11, +0.18]. The first trained run registered MOVED (17.3 pts vs the registered reference); the co-primary reading attributes at least 13 pts to representation shift at merge, not fine-tuning (substrate-corrected −4.0, below the 5-pt instrument resolution). Behavior is 0.374 unmerged (published: 0.38) and 0.241 bf16 / 0.246 int8 merged. Interface dependence is the working hypothesis. Seed 2 is pending under the registered substrate amendment.',
++        },
+         {
+           heading: 'Artifacts',
+           body: 'Zero runs at deposit time so the first run cannot overfit or cheat. Companion reproduction harness on GitHub and pilot dataset (500×2) on Hugging Face.',
