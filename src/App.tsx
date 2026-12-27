@@ -298,7 +298,7 @@ export default function App() {
     <>
     <ReadingProgress />
     <div className="no-print min-h-screen w-full bg-surface text-on-surface pt-8 transition-colors duration-100 ease-out overflow-x-clip flex flex-col">
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
+      <div className="relative z-10 max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-8 flex flex-col gap-12">
         {/* Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-6">
           <button
@@ -474,7 +474,7 @@ export default function App() {
         />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-8">
+      <div className="relative z-10 max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-8">
         <main className="grid grid-cols-1 md:grid-cols-[140px_1fr] gap-y-10">
 
           {/* About / Why Section */}

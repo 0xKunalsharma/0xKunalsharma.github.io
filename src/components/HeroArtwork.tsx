@@ -1447,7 +1447,9 @@ export function HeroArtwork({ soundEnabled, onToggleSound, onSecretSkyTrigger }:
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const aspect = Math.max(1.4, rect.width / Math.max(1, rect.height));
-      gridW = Math.min(440, Math.max(160, Math.round(GRID_H * aspect)));
+      // Square pixels at every width: the bitmap must track the CSS box's aspect
+      // ratio, otherwise wide desktops stretch the mosaic horizontally.
+      gridW = Math.min(1600, Math.max(160, Math.round(GRID_H * aspect)));
       canvas.width = gridW;
       canvas.height = GRID_H;
       interactRef.current.gridW = gridW;
@@ -2140,7 +2142,7 @@ export function HeroArtwork({ soundEnabled, onToggleSound, onSecretSkyTrigger }:
           />
         </div>
       )}
-      <figcaption className="max-w-5xl mx-auto px-4 sm:px-8 pt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 font-label text-[11px] text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity duration-150 tabular-nums">
+      <figcaption className="max-w-5xl xl:max-w-6xl mx-auto px-4 sm:px-8 pt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 font-label text-[11px] text-on-surface-variant opacity-70 hover:opacity-100 transition-opacity duration-150 tabular-nums">
         <span>sky: {skyPhase}</span>
         <span aria-hidden="true">·</span>
         <button

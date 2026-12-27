@@ -499,7 +499,7 @@ export function PixelFooterMeadow({ onSecretTrigger }: { onSecretTrigger?: () =>
     const resize = () => {
       const rect = container.getBoundingClientRect();
       const aspect = Math.max(2.2, rect.width / Math.max(1, rect.height));
-      gridW = Math.min(520, Math.max(180, Math.round(GRID_H * aspect)));
+      gridW = Math.min(2400, Math.max(180, Math.round(GRID_H * aspect)));
       canvas.width = gridW;
       canvas.height = GRID_H;
     };
