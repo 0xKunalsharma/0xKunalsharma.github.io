@@ -44,27 +44,14 @@ export function HiddenFish({ revealKey, onClose }: { revealKey: number; onClose:
         .cairn-fish { animation: cairn-fish-bob 1600ms ease-in-out infinite; }
       `}</style>
       <div className="flex items-end gap-2">
-        <svg
-          width="40"
-          height="28"
-          viewBox="0 0 20 14"
-          shapeRendering="crispEdges"
-          aria-label="a small fish"
+        <img
+          src="/fish.gif"
+          alt="a small fish, demanding fish"
+          width={64}
+          height={64}
           className="cairn-fish shrink-0"
-        >
-          {/* body */}
-          <rect x="4" y="4" width="10" height="6" fill="#F8BE54" />
-          <rect x="5" y="3" width="8" height="8" fill="#F8BE54" />
-          {/* tail */}
-          <rect x="1" y="2" width="3" height="4" fill="#E2853F" />
-          <rect x="1" y="8" width="3" height="4" fill="#E2853F" />
-          <rect x="2" y="5" width="2" height="4" fill="#E2853F" />
-          {/* fin */}
-          <rect x="8" y="6" width="2" height="2" fill="#E2853F" />
-          {/* eye */}
-          <rect x="11" y="5" width="2" height="2" fill="#1B1B1B" />
-          <rect x="12" y="5" width="1" height="1" fill="#FFFFFF" />
-        </svg>
+          style={{ imageRendering: 'auto' }}
+        />
         <div className="rounded-sm border border-outline-variant bg-surface px-3 py-2">
           <p className="font-label text-[11px] uppercase tracking-wider text-on-surface">
             sudo gimme fish
