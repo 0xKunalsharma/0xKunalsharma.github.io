@@ -618,14 +618,14 @@ it's ok bro, your in the team`,
     href: 'https://github.com/0xKunalsharma/parameter-golf',
     embedNote: 'GitHub blocks third-party iframes; inspect the hosted summary below or open the repository directly.',
     summary:
-      'A 9-layer GQA transformer compressed to 15.87 MB via int8 + zlib (OpenAI PR #1038) to fit under the 16MB language model artifact cap.',
-    meta: '15.87 MB / 16 MB · OpenAI PR #1038',
+      'OpenAI Parameter Golf challenge participant (official $25 Runpod credit grant, Mar 2026). I ran the challenge\'s official template on ~$20.29 of rented H100 time and opened PR #1038 as a reproduction attempt; the files submitted are the challenge\'s reference record, not my own run\'s. No new architecture.',
+    meta: 'Challenge participant · reproduction attempt · PR #1038 closed',
     hostedCopy: {
-      subtitle: 'github.com/0xKunalsharma/parameter-golf · OpenAI PR #1038',
+      subtitle: 'github.com/0xKunalsharma/parameter-golf · OpenAI Parameter Golf challenge',
       sections: [
         {
-          heading: 'Compression Architecture',
-          body: 'Combines a 9-layer Grouped-Query Attention (GQA) transformer with int8 weight quantization and zlib bitstream compression, landing at 15.87 MB total serialized artifact size.',
+          heading: 'What this actually is',
+          body: 'I applied for and received the challenge\'s official $25 Runpod credit grant, deployed the official challenge template, and spent $20.29 of the grant on rented H100 time on 2026-03-27. The submission (PR #1038) is a reproduction attempt: the uploaded files are the challenge\'s reference record — the 15.87 MB int8 + zlib 9-layer GQA artifact — and not my own run\'s output. The PR is unmerged and closed. None of the architecture or compression work here is mine.',
         },
       ],
     },
