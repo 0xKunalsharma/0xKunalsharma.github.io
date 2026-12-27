@@ -17,7 +17,7 @@ Nothing below appears in the nav. All of it is typed at the page — not into a 
 
 | trigger | what happens |
 | --- | --- |
-| `gimmefish` | a pixel fish appears in the corner, demands fish, receives fish |
+| `gimmefish` | a fish appears in the corner, demands fish, receives fish |
 | `shore` · `wuwa` · `keeper` · `starlight` | a cameo opens: pixel butterflies and a line of prose |
 | click the meadow in the footer, or the sky in the hero | the same cameo, by hand |
 | `Ctrl/⌘ + K` | search over papers, projects, receipts |
