@@ -34,7 +34,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc II',
+    label: 'Arc III',
     title: 'The Blogger Sea',
     body: (
       <>
@@ -46,7 +46,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc III',
+    label: 'Arc IV',
     title: 'The Rented Current',
     body: (
       <>
@@ -58,7 +58,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc IV',
+    label: 'Arc V',
     title: 'The Paper Sea',
     body: (
       <>
@@ -70,7 +70,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc V',
+    label: 'Arc VI',
     title: 'The Terminator Tape',
     body: (
       <>
@@ -84,7 +84,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VI',
+    label: 'Arc VII',
     title: 'November 30th',
     body: (
       <>
@@ -96,7 +96,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VII',
+    label: 'Arc VIII',
     title: 'The Great AI Era',
     body: (
       <>
@@ -108,7 +108,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VIII',
+    label: 'Arc IX',
     title: 'The Rebuild Line',
     body: (
       <>
@@ -122,7 +122,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc IX',
+    label: 'Arc X',
     title: 'The Audit Arc',
     body: (
       <>
