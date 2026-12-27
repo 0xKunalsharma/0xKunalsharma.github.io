@@ -18,7 +18,8 @@ export function Receipts() {
     ['$25.00', 'Runpod credit granted by the OpenAI Parameter Golf challenge (participant credit request, March 2026)'],
     ['$20.29', 'Spent 2026-03-27 on GPU cloud — roughly an hour of 8×H100-class time'],
     ['$0.87', 'Two other sessions on the same grant (2026-03-22 and 2026-05-29)'],
-    ['$0', 'Kaggle, Colab and Hugging Face free tiers for everything else'],
+    ['Colab Pro', 'the one subscription I actually pay for — it is what made the CPU-only laptop survivable'],
+    ['$0', 'Kaggle free tier, Hugging Face and borrowed hands for everything else'],
   ];
 
   const grants = [
@@ -112,6 +113,12 @@ export function Receipts() {
             <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-4">
               Credits, not cash — they buy platform time, not rent. None of this would exist
               without two Apart Research sprints handing out compute to whoever showed up.
+            </p>
+            <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-3">
+              The rest was scavenged. Free tiers, a student subscription, credits that came from
+              asking people directly, and one generous stranger&apos;s idle GPU. Asking works far more
+              often than it should, which is either encouraging or evidence that the compute
+              shortage is mostly a distribution problem.
             </p>
           </section>
 
