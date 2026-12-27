@@ -9,6 +9,32 @@ import { Link } from 'react-router-dom';
 const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
   {
     label: 'Arc I',
+    title: 'The Turtle',
+    body: (
+      <>
+        Before the web there was Logo: a turtle, a pen, and a program that drew. Somebody put it
+        in front of me early, and it is still the cleanest thing I know about programming — you
+        describe a procedure, and a small dumb thing executes it exactly. That is the joke, and it
+        is also the entire discipline.
+      </>
+    ),
+  },
+  {
+    label: 'Arc II',
+    title: 'The Perceptron Footnote',
+    body: (
+      <>
+        I did not learn until much later that Logo came from Seymour Papert, who with Marvin
+        Minsky wrote <em>Perceptrons</em> in 1969 — the book that showed a single-layer perceptron
+        cannot represent XOR, and which is usually blamed for the first AI winter. So my first
+        programming language and the first honest statement of what neural networks could not do
+        came from the same man, thirty years apart, and I found that out by accident. It is still
+        the best lesson I have had about reading the primary source instead of the summary.
+      </>
+    ),
+  },
+  {
+    label: 'Arc II',
     title: 'The Blogger Sea',
     body: (
       <>
@@ -20,7 +46,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc II',
+    label: 'Arc III',
     title: 'The Rented Current',
     body: (
       <>
@@ -32,7 +58,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc III',
+    label: 'Arc IV',
     title: 'The Paper Sea',
     body: (
       <>
@@ -44,7 +70,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc IV',
+    label: 'Arc V',
     title: 'The Terminator Tape',
     body: (
       <>
@@ -58,7 +84,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc V',
+    label: 'Arc VI',
     title: 'November 30th',
     body: (
       <>
@@ -70,7 +96,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VI',
+    label: 'Arc VII',
     title: 'The Great AI Era',
     body: (
       <>
@@ -82,7 +108,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VII',
+    label: 'Arc VIII',
     title: 'The Rebuild Line',
     body: (
       <>
@@ -96,7 +122,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VIII',
+    label: 'Arc IX',
     title: 'The Audit Arc',
     body: (
       <>
@@ -151,7 +177,7 @@ export function Origin() {
               From Blogger to a laptop with no GPU
             </h1>
             <p className="font-body text-lg leading-relaxed text-on-surface-variant">
-              Nine arcs, in the order they happened. The short version is on the homepage; this
+              Ten arcs, in the order they happened. The short version is on the homepage; this
               is what does not fit in a paragraph.
             </p>
           </div>
