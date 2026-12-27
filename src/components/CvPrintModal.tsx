@@ -87,7 +87,6 @@ export function CvPrintModal({ open, onClose }: CvPrintModalProps) {
               <span>github.com/0xKunalsharma</span>
               <span>kaggle.com/kunalsharma0x</span>
               <span>huggingface.co/{PROFILE.huggingfaceHandle}</span>
-              <span>orcid.org/0009-0001-8969-8518</span>
             </p>
           </header>
 

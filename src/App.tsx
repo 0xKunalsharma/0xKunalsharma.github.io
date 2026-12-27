@@ -790,7 +790,6 @@ export default function App() {
               <p className="font-label text-xs text-on-surface-variant pt-1">
                 Opens your default email client. Or reach me on{" "}
                 <a href="https://github.com/0xKunalsharma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-accent">GitHub</a>,{" "}
-                <a href="https://app.grayswan.ai/arena/user/6adc5c8ac5c49099a0584bc9" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-accent">Arena</a>, or{" "}
                 <a href={PROFILE.kaggleUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-accent">Kaggle</a>.
               </p>
             </div>
@@ -844,14 +843,6 @@ export default function App() {
                 className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 LinkedIn ↗
-              </a>
-              <a
-                href={PROFILE.orcidUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
-              >
-                ORCID ↗
               </a>
               <button
                 type="button"

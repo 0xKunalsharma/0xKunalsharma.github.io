@@ -130,14 +130,6 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
           >
             LinkedIn ↗
           </a>
-          <a
-            href={PROFILE.orcidUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
-          >
-            ORCID ↗
-          </a>
           {onOpenCv && (
             <button
               type="button"
