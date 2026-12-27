@@ -183,6 +183,10 @@ export const PAPERS: ResearchPaper[] = [
           heading: 'Artifacts',
           body: 'Zero runs at deposit time so the first run cannot overfit or cheat. Companion reproduction harness on GitHub and pilot dataset (500×2) on Hugging Face.',
         },
+        {
+          heading: 'Review status',
+          body: 'No external review yet. The deposit is a pre-registered record with committed decision gates, not a peer-reviewed publication; results are reported against gates fixed before the runs. Reviewer feedback, when it arrives, will be posted here with a point-by-point response and the resulting version change.',
+        },
       ],
     },
     links: [
@@ -217,7 +221,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record (or open Apart Research sprint page via References).',
     summary:
       'Budgeted zero-trust monitoring for LLM agent swarms: the Stop rule skips inspections the budget can no longer act on — 11.91% fewer under insider attack with identical outcomes across all 4,320 clean/attacked pairs.',
-    meta: '48h sprint · Research Paper · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: 'Sprint report · open review · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research Swarm Alignment Hackathon · 2026-11-09',
     bibtex: `@misc{lanzo2026bazt,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {BAZT + Stop: When Inspection Outlives Intervention},
@@ -228,7 +232,7 @@ export const PAPERS: ResearchPaper[] = [
   url          = {https://doi.org/10.5281/zenodo.24755290}
 }`,
     hostedCopy: {
-      subtitle: 'Apart Research 48h Sprint Preprint · DOI: 10.5281/zenodo.24755290',
+      subtitle: 'Apart Research sprint report (open review) · not peer-reviewed · DOI: 10.5281/zenodo.24755290',
       sections: [
         {
           heading: 'Mechanism',
@@ -238,6 +242,10 @@ export const PAPERS: ResearchPaper[] = [
           heading: 'Verified Results',
           body: 'Reduced monitoring checks by 11.91% under insider attack while preserving identical downstream outcomes across all 4,320 paired clean and attacked evaluations. A post-hoc audit (PR #7) flagged initial figures, leading to full recomputation before publication.',
         },
+        {
+          heading: 'Review & Response',
+          body: 'Public reviewer feedback, Swarm Alignment Hackathon (2026-11-09). Credited: the budget framing, hypotheses written down before the runs, corrected paired tests, and ablations; the two-tier defence winning 19 of 28 comparisons with no utility loss was treated as a clear result. Accepted as stated in the report: the live evidence is thin (one outbreak seed for the qwen sweep, a two-episode deepseek pilot, and a live Stop test with no attacker), and the ablation cells carry two seeds each, so graduated actions are not yet established as the cause. Open item: the Table 1 accuracy interval does not contain its own point estimate (reported +10.56 pp inside [+0.69, +11.46]) — a table error rather than a change to the result, correction pending. Reviews are not peer review: Apart Research states that sprint projects are early-stage participant work, not Apart Research publications.',
+        },
       ],
     },
     links: [
@@ -246,7 +254,7 @@ export const PAPERS: ResearchPaper[] = [
         href: 'https://doi.org/10.5281/zenodo.24755290',
       },
       {
-        label: 'Apart Sprint',
+        label: 'Public review',
         href: 'https://apartresearch.com/sprints/projects/bazt-budgeted-agentic-zerotrust-enforcement-against-prompt-contagion-in-llm-agent-swarms-jhirf1t350',
       },
     ],
@@ -259,8 +267,8 @@ export const PAPERS: ResearchPaper[] = [
     embedUrl: 'https://zenodo.org/records/24756156',
     embedNote: 'Zenodo preprint record.',
     summary:
-      'In 256 paired Qwen3.8-27B debates, early inter-round intervention cut recorded vote switches from 64 to 23 while correct final answers went 40 → 39; vote-history detector EpistemicGuard beat PREM by 4.14pp.',
-    meta: '48h sprint · Research Paper · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+      'In 256 paired Qwen3.8-27B debates, early inter-round intervention cut recorded vote switches from 64 to 23; correct final answers moved 40 → 39, a comparison the sprint reviewer found confounded by prompt construction (see Review & Response). Vote-history detector EpistemicGuard beat PREM by 4.14pp.',
+    meta: 'Sprint report · open review · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research AI x Epistemics Research Sprint · 2026-11-16',
     bibtex: `@misc{lanzo2026gammaf,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {GAMMAF: Fewer Recorded Vote Switches, No Net Gain in Correct Answers},
@@ -271,7 +279,7 @@ export const PAPERS: ResearchPaper[] = [
   url          = {https://doi.org/10.5281/zenodo.24756156}
 }`,
     hostedCopy: {
-      subtitle: 'Apart Research 48h Sprint Preprint · DOI: 10.5281/zenodo.24756156',
+      subtitle: 'Apart Research sprint report (open review) · not peer-reviewed · DOI: 10.5281/zenodo.24756156',
       sections: [
         {
           heading: 'Findings',
@@ -281,6 +289,10 @@ export const PAPERS: ResearchPaper[] = [
           heading: 'EpistemicGuard Detector',
           body: 'Our vote-history detector, EpistemicGuard, matched XG-Guard and outperformed PREM by 4.14 percentage points on matched held-out debate archives.',
         },
+        {
+          heading: 'Review & Response',
+          body: 'Public reviewer feedback, AI x Epistemics Research Sprint (2026-11-16). Credited: the archive audit is the strongest part — changing votes from removed agents changes the benchmark score while leaving the delivered answer unchanged, and Table 2 applies different filters to the same final votes. Accepted, unremediated at v1: the live prompts passed answer-choice letters only (OPTIONS: ABCD) and never the choice text, so the 40 → 39 comparison does not establish an effect of intervention on normal question answering, and the 64 → 23 fall mixes behaviour change with counting eligibility (flagging changes who is able to switch). Both points are disclosed in the deposited version as limitations; passing the full choice text and rerunning the paired experiment, plus a switch measure over a fixed set of agents and rounds, are the open items. Reviews are not peer review: Apart Research states that sprint projects are early-stage participant work, not Apart Research publications.',
+        },
       ],
     },
     links: [
@@ -289,7 +301,7 @@ export const PAPERS: ResearchPaper[] = [
         href: 'https://doi.org/10.5281/zenodo.24756156',
       },
       {
-        label: 'Apart Sprint',
+        label: 'Public review',
         href: 'https://apartresearch.com/sprints/projects/fewer-recorded-vote-switches-no-net-gain-in-correct-answers-4oqc50md21',
       },
     ],
@@ -303,7 +315,7 @@ export const PAPERS: ResearchPaper[] = [
     embedNote: 'Zenodo preprint record.',
     summary:
       "GPT-3's 0.06pp ScienceQA lead over LaVIN-7B flips to a 7.68pp lead for LaVIN-7B once question sets are matched; four of twenty leaderboard comparisons reverse, and a WinoGrande adapter fix uncovered ≥48.8pp hidden both-correct gain.",
-    meta: '48h sprint · Research Paper · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research · 2026-12-02',
+    meta: 'Sprint report · open review · V. Lanzo, A. Galasso, R. Fitas, K. Sharma · Apart Research AI x Epistemics Research Sprint · 2026-11-16',
     bibtex: `@misc{lanzo2026questionsets,
   author       = {Lanzo, V. and Galasso, A. and Fitas, R. and Sharma, Kunal},
   title        = {Question Sets and Answer Keys: Reverse Language Model Comparisons},
@@ -314,7 +326,7 @@ export const PAPERS: ResearchPaper[] = [
   url          = {https://doi.org/10.5281/zenodo.24755059}
 }`,
     hostedCopy: {
-      subtitle: 'Apart Research 48h Sprint Preprint · DOI: 10.5281/zenodo.24755059',
+      subtitle: 'Apart Research sprint report (open review) · not peer-reviewed · DOI: 10.5281/zenodo.24755059',
       sections: [
         {
           heading: 'Benchmark Reversal',
@@ -324,6 +336,10 @@ export const PAPERS: ResearchPaper[] = [
           heading: 'Evaluation Integrity',
           body: 'On WinoGrande, fixing an evaluation adapter bug that silently dropped the context sentence revealed at least 48.8pp of hidden both-correct accuracy gain.',
         },
+        {
+          heading: 'Review & Response',
+          body: 'Public reviewer feedback, AI x Epistemics Research Sprint (2026-11-16). Credited: two audits every benchmark user should know how to run, both of which find real errors — the daily-double-column comparison and the adapter that scores option B correct on every question. Accepted: prevalence is not established, because the ScienceQA comparison set was selected after the LaVIN entry was spotted, so four-of-twenty reversals is not a pre-registered estimate; the headline comparison also rests on published best-of-ten-prompt scores rather than LaVIN-7B per-question responses. Open items: a WinoGrande rerun with retries to tighten the missing-response bounds, notifying the leaderboard and adapter maintainers, and reporting whether those entries are corrected. Reviews are not peer review: Apart Research states that sprint projects are early-stage participant work, not Apart Research publications.',
+        },
       ],
     },
     links: [
@@ -332,7 +348,7 @@ export const PAPERS: ResearchPaper[] = [
         href: 'https://doi.org/10.5281/zenodo.24755059',
       },
       {
-        label: 'Apart Sprint',
+        label: 'Public review',
         href: 'https://apartresearch.com/sprints/projects/question-sets-and-answer-keys-reverse-language-model-comparisons-dfxbn8lnii',
       },
     ],
@@ -466,7 +482,7 @@ export const PROJECTS: ProjectEntry[] = [
         },
         {
           heading: 'Repository Contents',
-          body: 'Ships the multi-agent runner, scenario arms, raw attempt logs (598 analyzed of 620 attempts across 62 model-condition groups), and analysis scripts behind the EA Forum post.',
+          body: 'Public repository ships the analysis script (python3 analysis/analyze_screen.py), the per-arm screen summary (data/screen_summary.csv), and sample sanitized transcripts; the multi-agent runner itself is not in the public tree.',
         },
       ],
     },
