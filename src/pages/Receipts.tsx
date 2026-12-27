@@ -9,11 +9,10 @@ import { Link } from 'react-router-dom';
  */
 export function Receipts() {
   const machine = [
-    ['Laptop', 'Dell Latitude 7490 (2019)'],
-    ['CPU', 'Intel Core i5-8350U · 4 cores / 8 threads'],
-    ['Memory', '8 GB (≈7 GiB usable)'],
-    ['GPU', 'Intel UHD 620 — integrated, no CUDA'],
-    ['OS', 'Arch Linux'],
+    ['Laptop', 'one laptop, bought in 2019'],
+    ['Memory', '8 GB'],
+    ['GPU', 'none — integrated graphics only'],
+    ['OS', 'Linux'],
   ];
 
   const rented = [
@@ -75,7 +74,9 @@ export function Receipts() {
             </dl>
             <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-4">
               CPU-only. Anything that needed a GPU was rented, borrowed from a free tier, or
-              ran small enough not to need one.
+              ran small enough not to need one. Exact hardware is left out on purpose: a specific
+              model, CPU, GPU and distro together are a fingerprint, and the number that matters
+              here is the budget, not the box.
             </p>
           </section>
 
