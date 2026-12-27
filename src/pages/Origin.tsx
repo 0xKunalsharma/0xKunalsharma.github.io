@@ -20,7 +20,9 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         one lesson the whole time: the interesting part is never the result, it is the
         improvisation that produced it. I also remember black holes being explained to me and
         asking whether you become a Cheeto if you fall in, which is still roughly my level of
-        cosmological precision.
+        cosmological precision. The career plan at that age was Diglett: after Pokémon I was
+        convinced the ideal life was sleeping underground with only a head showing and nobody
+        asking follow-up questions. The plan has not been fully abandoned.
       </>
     ),
   },
