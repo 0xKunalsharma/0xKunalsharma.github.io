@@ -9,8 +9,7 @@ import { Link } from 'react-router-dom';
  */
 export function Receipts() {
   const machine = [
-    ['Laptop', 'one laptop, bought in 2019'],
-    ['Memory', '8 GB'],
+    ['Laptop', 'one ageing laptop, bought second-hand in 2026 with my own money'],
     ['GPU', 'none — integrated graphics only'],
     ['OS', 'Linux'],
   ];
