@@ -45,6 +45,20 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
   },
   {
     label: 'Arc IV',
+    title: 'The Terminator Tape',
+    body: (
+      <>
+        Somewhere in that same stretch I watched Terminator and came away with the entire wrong
+        picture: the danger as a machine that decides to hate us. I carried it for years, because
+        it is a great story and it flatters the viewer — the enemy is someone, and it wants
+        something from you. The real version is duller and worse. It does not hate you; it has an
+        objective, and you are in the way. Most of what I have read since is an argument with
+        fourteen-year-old me.
+      </>
+    ),
+  },
+  {
+    label: 'Arc V',
     title: 'November 30th',
     body: (
       <>
@@ -56,7 +70,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc V',
+    label: 'Arc VI',
     title: 'The Great AI Era',
     body: (
       <>
@@ -68,7 +82,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VI',
+    label: 'Arc VII',
     title: 'The Rebuild Line',
     body: (
       <>
@@ -82,7 +96,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VII',
+    label: 'Arc VIII',
     title: 'The Audit Arc',
     body: (
       <>
@@ -137,7 +151,7 @@ export function Origin() {
               From Blogger to a laptop with no GPU
             </h1>
             <p className="font-body text-lg leading-relaxed text-on-surface-variant">
-              Eight arcs, in the order they happened. The short version is on the homepage; this
+              Nine arcs, in the order they happened. The short version is on the homepage; this
               is what does not fit in a paragraph.
             </p>
           </div>
