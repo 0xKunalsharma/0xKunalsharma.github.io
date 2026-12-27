@@ -512,6 +512,13 @@ export default function App() {
               actually do.
             </p>
 
+            <Link
+              to="/origin"
+              className="font-label text-[13px] font-semibold text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out self-start"
+            >
+              The long version, in arcs →
+            </Link>
+
             <div className="border-t border-outline-variant pt-4 mt-1 flex flex-col gap-2.5">
               <h3 className="font-label text-xs uppercase tracking-[0.6px] font-medium text-on-surface">
                 Open Questions
