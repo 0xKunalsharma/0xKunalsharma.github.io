@@ -12,13 +12,15 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     title: 'Five, and Watching People Build Things',
     body: (
       <>
-        Before any of the languages there was television: Discovery Science, History TV18, and
-        Man vs Wild on repeat. Not for the animals — for the procedure. Someone showing you how a
-        thing gets done with whatever happens to be at hand, which at five is pure magic and at
-        twenty-five is the only method I have. Bear Grylls building shelter out of a shoelace and
-        a rock is the same shape as rebuilding ISLR on a laptop with no GPU. It took me twenty
-        years to notice I had been watching one lesson the entire time: the interesting part is
-        never the result, it is the improvisation that produced it.
+        At five the television was Discovery Science and History TV18, and the shows that stuck
+        were the ones about procedure: How It&apos;s Made, MythBusters, Man vs Wild. How an object
+        gets manufactured, how a myth gets tested, how a shelter gets built out of a shoelace and
+        a rock. Not spectacle — method. Bear Grylls with a rock is the same shape as rebuilding
+        ISLR on a laptop with no GPU, and it took me twenty years to notice I had been watching
+        one lesson the whole time: the interesting part is never the result, it is the
+        improvisation that produced it. I also remember black holes being explained to me and
+        asking whether you become a Cheeto if you fall in, which is still roughly my level of
+        cosmological precision.
       </>
     ),
   },
@@ -100,6 +102,23 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
   },
   {
     label: 'Arc VIII',
+    title: 'The Subscription Curriculum',
+    body: (
+      <>
+        Then YouTube, which was the actual school. Veritasium and Physics Girl for physics,
+        3Blue1Brown for the mathematics I could not yet read, ElectroBOOM for circuits, NileRed and
+        Cody&apos;sLab for chemistry I was never allowed to do at home. Nobody assigned it and
+        nothing was graded, which is presumably why it stuck. The only two books I remember
+        attempting were Hawking&apos;s <em>Black Holes and Baby Universes</em> at fifteen —
+        interesting concepts, understanding them another matter entirely — and a Benjamin Franklin
+        biography a friend borrowed and returned to the library without me. The lesson I took from
+        Franklin, who spent the revolution being undermined by his loyalist son William, was never
+        have children.
+      </>
+    ),
+  },
+  {
+    label: 'Arc IX',
     title: 'November 30th',
     body: (
       <>
@@ -111,7 +130,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc IX',
+    label: 'Arc X',
     title: 'The Great AI Era',
     body: (
       <>
@@ -123,7 +142,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc X',
+    label: 'Arc XI',
     title: 'The Rebuild Line',
     body: (
       <>
@@ -137,7 +156,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc XI',
+    label: 'Arc XII',
     title: 'The Audit Arc',
     body: (
       <>
@@ -192,7 +211,7 @@ export function Origin() {
               From Blogger to a laptop with no GPU
             </h1>
             <p className="font-body text-lg leading-relaxed text-on-surface-variant">
-              Eleven arcs, in the order they happened. The short version is on the homepage; this
+              Twelve arcs, in the order they happened. The short version is on the homepage; this
               is what does not fit in a paragraph.
             </p>
           </div>
