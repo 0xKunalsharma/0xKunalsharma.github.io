@@ -23,6 +23,7 @@ import { HIDDEN_CAMEOS, HiddenCameo } from './components/HiddenCameo';
 import { HiddenFish } from './components/HiddenFish';
 import { ProjectsList } from './components/ProjectsList';
 import { WorkList } from './components/WorkList';
+import { PapersList } from './components/PapersList';
 import { playSfx } from './utils/sfx';
 import {
   CERTIFICATIONS,
@@ -43,7 +44,7 @@ type SectionId = 'top' | 'papers' | 'projects' | 'work' | 'foundations' | 'readi
 
 const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
   { id: 'top', label: 'Home', href: '#top' },
-  { id: 'papers', label: 'Papers', href: '#papers' },
+  { id: 'papers', label: 'Papers', href: '/papers' },
   { id: 'projects', label: 'Projects', href: '/projects' },
   { id: 'work', label: 'Work', href: '/work' },
   { id: 'foundations', label: 'Classics', href: '/foundations' },
@@ -527,7 +528,7 @@ export default function App() {
           </section>
           </ScrollReveal>
 
-          {/* Writing & Research Section */}
+          {/* Writing & Research — teaser; the full record lives at /papers */}
           <div className="md:pr-6 md:text-right pt-1">
             <h2
               id="papers-heading"
@@ -538,92 +539,26 @@ export default function App() {
             </h2>
           </div>
           <ScrollReveal>
-          <section
-            id="papers"
-            aria-labelledby="papers-heading"
-            className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-6 max-w-prose scroll-mt-8"
-          >
-            <p className="font-body text-sm leading-relaxed text-on-surface-variant">
-              Status labels are literal: <em>sprint report</em> means Apart Research participant
-              work with posted reviews, not a peer-reviewed publication; <em>pre-registered</em>{' '}
-              means the decision gates were committed before any run, and the deposit says how
-              many runs exist.
-            </p>
-            <ol className="flex flex-col gap-6">
-              {PAPERS.map((paper) => (
-                <li
-                  key={paper.id}
-                  className="grid grid-cols-[28px_1fr] gap-4 items-baseline"
-                >
-                  <span className="font-label text-xs text-on-surface-variant tabular-nums">
-                    {paper.index}
-                  </span>
-                  <div className="flex flex-col gap-1.5">
-                    <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
-                      <Link
-                        to={`/paper/${paper.id}`}
-                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
-                      >
-                        {paper.title}
-                      </Link>
-                      <span className="text-on-surface-variant"> — {paper.summary}</span>
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-label text-xs text-on-surface-variant tabular-nums">
-                      <span>{paper.meta}</span>
-                      <a
-                        href={paper.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
-                      >
-                        Source ↗
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPreviewTarget({ kind: 'paper', item: paper, initialTab: 'copy' })
-                        }
-                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
-                        title="View summary with key findings and data"
-                      >
-                        View summary
-                      </button>
-                      {paper.embedUrl && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setPreviewTarget({ kind: 'paper', item: paper, initialTab: 'embed' })
-                          }
-                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
-                          title="Embed preview from external site"
-                        >
-                          Embed preview
-                        </button>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => handleCopyBibtex(paper.id, paper.bibtex)}
-                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
-                      >
-                        {copiedPaperId === paper.id ? 'BibTeX copied ✓' : 'Copy BibTeX'}
-                      </button>
-                      {paper.links?.map((link) => (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
-                        >
-                          {link.label} ↗
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </section>
+            <section
+              id="papers"
+              aria-labelledby="papers-heading"
+              className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-6 max-w-prose scroll-mt-8"
+            >
+              <PapersList
+                limit={3}
+                onOpenPreview={(paper, tab) =>
+                  setPreviewTarget({ kind: 'paper', item: paper, initialTab: tab })
+                }
+                onCopyBibtex={handleCopyBibtex}
+                copiedPaperId={copiedPaperId}
+              />
+              <Link
+                to="/papers"
+                className="font-label text-[13px] font-semibold text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out self-start"
+              >
+                All {PAPERS.length} papers →
+              </Link>
+            </section>
           </ScrollReveal>
 
           {/* Projects Section — teaser; the full filterable list lives at /projects */}
