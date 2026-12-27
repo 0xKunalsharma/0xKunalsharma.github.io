@@ -472,7 +472,7 @@ export const PROJECTS: ProjectEntry[] = [
     embedNote: 'Companion EA Forum write-up (GitHub blocks direct iframe embedding).',
     summary:
       'Checks if AI agents lie on their taxes when they need to. I simulated 620 tax filings across 62 model setups, giving them impossible balance targets that honest filing couldn\'t reach. Only 2 confirmed violations found.',
-    meta: 'Rust + Python · 620 attempts',
+    meta: 'Python · 620 attempts',
     hostedCopy: {
       subtitle: 'github.com/0xKunalsharma/tax-safety-lab',
       sections: [
