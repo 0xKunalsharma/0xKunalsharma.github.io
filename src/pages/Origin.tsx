@@ -107,7 +107,9 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
       <>
         Then YouTube, which was the actual school. Veritasium and Physics Girl for physics,
         3Blue1Brown for the mathematics I could not yet read, ElectroBOOM for circuits, NileRed and
-        Cody&apos;sLab for chemistry I was never allowed to do at home. Nobody assigned it and
+        Cody&apos;sLab for chemistry I was never allowed to do at home, and KREOSAN for the thing
+        none of the others had — people building working machines out of scrap, in places they
+        probably should not have been standing, Pripyat included. Nobody assigned any of it and
         nothing was graded, which is presumably why it stuck. The only two books I remember
         attempting were Hawking&apos;s <em>Black Holes and Baby Universes</em> at fifteen —
         interesting concepts, understanding them another matter entirely — and a Benjamin Franklin
