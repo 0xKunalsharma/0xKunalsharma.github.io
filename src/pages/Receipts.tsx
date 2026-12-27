@@ -19,7 +19,7 @@ export function Receipts() {
   const rented = [
     ['$25.00', 'Runpod credit granted by the OpenAI Parameter Golf challenge (participant credit request, March 2026)'],
     ['$20.29', 'Spent 2026-03-27 on GPU cloud — roughly an hour of 8×H100-class time'],
-    ['$0.15', 'Two earlier sessions on the same grant'],
+    ['$0.87', 'Two other sessions on the same grant (2026-03-22 and 2026-05-29)'],
     ['$0', 'Kaggle, Colab and Hugging Face free tiers for everything else'],
   ];
 
