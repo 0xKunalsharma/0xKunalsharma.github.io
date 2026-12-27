@@ -325,7 +325,7 @@ export default function App() {
                 const isActive = activeSection === item.id;
                 const isRoute = item.href.startsWith('/');
                 const baseClass = "font-label text-[12px] sm:text-[13px] leading-[18px] tracking-[0.6px] font-medium whitespace-nowrap shrink-0 transition-colors duration-100 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-on-surface px-1 -mx-1 rounded min-h-[44px] flex items-center";
-                const activeClass = isActive ? 'text-on-surface bg-surface-container/50' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50';
+                const activeClass = isActive ? 'text-accent bg-surface-container/50' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container/50';
                 return (
                   <li key={item.id}>
                     {isRoute ? (
@@ -418,13 +418,13 @@ export default function App() {
               <a
                 href="#papers"
                 onClick={(e) => { e.preventDefault(); jumpToSection('papers'); }}
-                className="font-label text-[13px] font-semibold text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer transition-colors duration-100 ease-out"
+                className="font-label text-[13px] font-semibold text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer transition-colors duration-100 ease-out"
               >
                 ⭐ Featured work →
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="font-label text-[13px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                className="font-label text-[13px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
               >
                 📬 Contact me
               </a>
@@ -437,7 +437,7 @@ export default function App() {
                   href={PROFILE.currentWork.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
                 >
                   {PROFILE.currentWork.label} ↗
                 </a>{' '}
@@ -446,7 +446,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 {copiedEmail ? 'Email copied ✓' : 'Copy email'}
               </button>
@@ -501,7 +501,7 @@ export default function App() {
                 href="https://github.com/norvig/pytudes"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                className="underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
               >
                 Peter Norvig&apos;s pytudes ↗
               </a>
@@ -560,7 +560,7 @@ export default function App() {
                     <p className="font-body text-base leading-[26px] text-on-surface text-pretty">
                       <Link
                         to={`/paper/${paper.id}`}
-                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
                       >
                         {paper.title}
                       </Link>
@@ -572,7 +572,7 @@ export default function App() {
                         href={paper.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                       >
                         Source ↗
                       </a>
@@ -581,7 +581,7 @@ export default function App() {
                         onClick={() =>
                           setPreviewTarget({ kind: 'paper', item: paper, initialTab: 'copy' })
                         }
-                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                         title="View summary with key findings and data"
                       >
                         View summary
@@ -592,7 +592,7 @@ export default function App() {
                           onClick={() =>
                             setPreviewTarget({ kind: 'paper', item: paper, initialTab: 'embed' })
                           }
-                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                           title="Embed preview from external site"
                         >
                           Embed preview
@@ -601,7 +601,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => handleCopyBibtex(paper.id, paper.bibtex)}
-                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                       >
                         {copiedPaperId === paper.id ? 'BibTeX copied ✓' : 'Copy BibTeX'}
                       </button>
@@ -611,7 +611,7 @@ export default function App() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                         >
                           {link.label} ↗
                         </a>
@@ -684,7 +684,7 @@ export default function App() {
                         href={project.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                        className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
                       >
                         {project.title} ↗
                       </a>
@@ -703,7 +703,7 @@ export default function App() {
                         onClick={() =>
                           setPreviewTarget({ kind: 'project', item: project, initialTab: 'copy' })
                         }
-                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                        className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                         title="View summary with key findings and data"
                       >
                         View summary
@@ -714,7 +714,7 @@ export default function App() {
                           onClick={() =>
                             setPreviewTarget({ kind: 'project', item: project, initialTab: 'embed' })
                           }
-                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                           title="Embed preview from external site"
                         >
                           Embed preview
@@ -726,7 +726,7 @@ export default function App() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                          className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
                         >
                           {link.label} ↗
                         </a>
@@ -748,7 +748,7 @@ export default function App() {
                     href={PROFILE.huggingfaceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono text-[11px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap transition-colors duration-100 ease-out"
+                    className="font-mono text-[11px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap transition-colors duration-100 ease-out"
                   >
                     {PROFILE.huggingfaceHandle} ↗
                   </a>
@@ -773,7 +773,7 @@ export default function App() {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono text-[13px] leading-[20px] font-medium text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface truncate transition-colors duration-100 ease-out"
+                          className="font-mono text-[13px] leading-[20px] font-medium text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent truncate transition-colors duration-100 ease-out"
                         >
                           {item.name} ↗
                         </a>
@@ -792,7 +792,7 @@ export default function App() {
                                 initialTab: 'copy',
                               })
                             }
-                            className="font-label text-[11px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer transition-colors duration-100 ease-out"
+                            className="font-label text-[11px] text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer transition-colors duration-100 ease-out"
                           >
                             Paper
                           </button>
@@ -853,7 +853,7 @@ export default function App() {
                   href={PROFILE.kaggleUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap transition-colors duration-100 ease-out"
+                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap transition-colors duration-100 ease-out"
                 >
                   Profile ↗
                 </a>
@@ -876,7 +876,7 @@ export default function App() {
                                 href={comp.href}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                                className="underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
                               >
                                 {comp.title} ↗
                               </a>
@@ -893,7 +893,7 @@ export default function App() {
                                   href={comp.repoHref}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap"
+                                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap"
                                 >
                                   Repo ↗
                                 </a>
@@ -951,7 +951,7 @@ export default function App() {
             <p className="font-body italic text-[14px] leading-[21px] text-on-surface-variant text-pretty">
               <Link
                 to="/foundations"
-                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
               >
                 View 10 foundational papers →
               </Link>
@@ -978,7 +978,7 @@ export default function App() {
             <p className="font-body italic text-[14px] leading-[21px] text-on-surface-variant text-pretty">
               <Link
                 to="/reading"
-                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
               >
                 View 6 books & courses →
               </Link>
@@ -1016,7 +1016,7 @@ export default function App() {
                           href={cert.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+                          className="font-semibold underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
                         >
                           {cert.title} ↗
                         </a>
@@ -1100,9 +1100,9 @@ export default function App() {
               </form>
               <p className="font-label text-xs text-on-surface-variant pt-1">
                 Opens your default email client. Or reach me on{" "}
-                <a href="https://github.com/0xKunalsharma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-on-surface">GitHub</a>,{" "}
-                <a href="https://app.grayswan.ai/arena/user/6adc5c8ac5c49099a0584bc9" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-on-surface">Arena</a>, or{" "}
-                <a href={PROFILE.kaggleUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-on-surface">Kaggle</a>.
+                <a href="https://github.com/0xKunalsharma" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-accent">GitHub</a>,{" "}
+                <a href="https://app.grayswan.ai/arena/user/6adc5c8ac5c49099a0584bc9" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-accent">Arena</a>, or{" "}
+                <a href={PROFILE.kaggleUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 decoration-outline hover:decoration-accent">Kaggle</a>.
               </p>
             </div>
           </section>
@@ -1120,7 +1120,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 {copiedEmail ? 'Email copied ✓' : PROFILE.email}
               </button>
@@ -1128,7 +1128,7 @@ export default function App() {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 GitHub ↗
               </a>
@@ -1136,7 +1136,7 @@ export default function App() {
                 href={PROFILE.kaggleUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 Kaggle ↗
               </a>
@@ -1144,7 +1144,7 @@ export default function App() {
                 href={PROFILE.huggingfaceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 Hugging Face ↗
               </a>
@@ -1152,7 +1152,7 @@ export default function App() {
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 LinkedIn ↗
               </a>
@@ -1160,14 +1160,14 @@ export default function App() {
                 href={PROFILE.orcidUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 ORCID ↗
               </a>
               <button
                 type="button"
                 onClick={() => setCvOpen(true)}
-                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+                className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
               >
                 Print CV
               </button>

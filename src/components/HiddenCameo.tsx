@@ -159,7 +159,7 @@ export function HiddenCameo({ index, revealKey, onCycle, onClose }: HiddenCameoP
             <button
               type="button"
               onClick={onCycle}
-              className="font-label text-[10px] text-on-surface-variant hover:text-on-surface underline underline-offset-2 decoration-outline-variant hover:decoration-on-surface cursor-pointer"
+              className="font-label text-[10px] text-on-surface-variant hover:text-on-surface underline underline-offset-2 decoration-outline-variant hover:decoration-accent cursor-pointer"
             >
               next
             </button>

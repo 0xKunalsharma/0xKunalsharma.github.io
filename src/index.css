@@ -13,6 +13,7 @@
   --tufa-outline: #6B6965;
   --tufa-outline-variant: #D5D0C7;
   --tufa-tertiary: #7F2500;
+  --tufa-accent: #9A3412;
 }
 
 .dark {
@@ -27,6 +28,7 @@
   --tufa-outline: #8C8880;
   --tufa-outline-variant: #3A3834;
   --tufa-tertiary: #FFB59C;
+  --tufa-accent: #F8BE54;
 }
 
 @theme {
@@ -39,6 +41,7 @@
   --color-outline: var(--tufa-outline);
   --color-outline-variant: var(--tufa-outline-variant);
   --color-tertiary: var(--tufa-tertiary);
+  --color-accent: var(--tufa-accent);
 
   --font-display: "Schibsted Grotesk", sans-serif;
   --font-headline: "Schibsted Grotesk", sans-serif;

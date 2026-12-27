@@ -94,7 +94,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
           <button
             type="button"
             onClick={handleCopyEmail}
-            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
           >
             {copiedEmail ? 'Email copied ✓' : PROFILE.email}
           </button>
@@ -102,7 +102,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
           >
             GitHub ↗
           </a>
@@ -110,7 +110,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
             href={PROFILE.kaggleUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
           >
             Kaggle ↗
           </a>
@@ -118,7 +118,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
             href={PROFILE.huggingfaceUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
           >
             Hugging Face ↗
           </a>
@@ -126,7 +126,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
             href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
           >
             LinkedIn ↗
           </a>
@@ -134,7 +134,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
             href={PROFILE.orcidUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface transition-colors duration-100 ease-out"
+            className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
           >
             ORCID ↗
           </a>
@@ -145,7 +145,7 @@ export function ProfileModal({ open, onClose, onOpenCv }: ProfileModalProps) {
                 onClose();
                 onOpenCv();
               }}
-              className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
+              className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0 transition-colors duration-100 ease-out"
             >
               Print CV
             </button>

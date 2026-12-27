@@ -284,7 +284,7 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0"
               >
                 {copiedLink ? 'Link copied ✓' : 'Copy link'}
               </button>
@@ -292,7 +292,7 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
                 <button
                   type="button"
                   onClick={handleCopyBibtex}
-                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer whitespace-nowrap shrink-0"
+                  className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer whitespace-nowrap shrink-0"
                 >
                   {copiedBibtex ? 'BibTeX copied ✓' : 'Copy BibTeX'}
                 </button>
@@ -301,7 +301,7 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface whitespace-nowrap shrink-0"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent whitespace-nowrap shrink-0"
               >
                 Open original ↗
               </a>
@@ -379,7 +379,7 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
                   <button
                     type="button"
                     onClick={handleCopyBibtex}
-                    className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface cursor-pointer"
+                    className="font-label text-xs text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent cursor-pointer"
                   >
                     {copiedBibtex ? 'Copied ✓' : 'Copy'}
                   </button>
@@ -399,7 +399,7 @@ export function WorkPreviewModal({ target, onClose }: WorkPreviewModalProps) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+                    className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent"
                   >
                     {link.label} ↗
                   </a>

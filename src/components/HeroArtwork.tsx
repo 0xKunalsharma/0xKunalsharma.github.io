@@ -2110,7 +2110,7 @@ export function HeroArtwork({ soundEnabled, onToggleSound, onSecretSkyTrigger }:
       >
         <div
           ref={containerRef}
-          className="w-full h-[210px] sm:h-[260px] md:h-[300px] lg:h-[340px] bg-surface relative"
+          className="w-full h-[190px] sm:h-[230px] md:h-[260px] lg:h-[280px] bg-surface relative"
         >
           <canvas
             ref={canvasRef}
@@ -2148,7 +2148,7 @@ export function HeroArtwork({ soundEnabled, onToggleSound, onSecretSkyTrigger }:
         <button
           type="button"
           onClick={cycleWeather}
-          className="hover:text-on-surface underline underline-offset-4 decoration-outline-variant hover:decoration-on-surface cursor-pointer transition-colors duration-100"
+          className="hover:text-on-surface underline underline-offset-4 decoration-outline-variant hover:decoration-accent cursor-pointer transition-colors duration-100"
         >
           weather: {weather}
         </button>
@@ -2157,7 +2157,7 @@ export function HeroArtwork({ soundEnabled, onToggleSound, onSecretSkyTrigger }:
           type="button"
           onClick={onToggleSound}
           aria-pressed={soundEnabled}
-          className="hover:text-on-surface underline underline-offset-4 decoration-outline-variant hover:decoration-on-surface cursor-pointer transition-colors duration-100"
+          className="hover:text-on-surface underline underline-offset-4 decoration-outline-variant hover:decoration-accent cursor-pointer transition-colors duration-100"
         >
           sound: {soundEnabled ? 'on' : 'off'}
         </button>

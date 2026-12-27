@@ -16,7 +16,7 @@ export function PaperPreview() {
           </p>
           <Link
             to="/"
-            className="font-label text-sm text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+            className="font-label text-sm text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent"
           >
             ← Back to home
           </Link>
@@ -58,7 +58,7 @@ export function PaperPreview() {
               href={paper.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-sm text-tertiary underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+              className="font-mono text-sm text-tertiary underline underline-offset-4 decoration-outline hover:decoration-accent"
             >
               {paper.href} ↗
             </a>
@@ -153,7 +153,7 @@ export function PaperPreview() {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-label text-sm text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface"
+                      className="font-label text-sm text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent"
                     >
                       {link.label} ↗
                     </a>

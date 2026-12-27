@@ -56,7 +56,7 @@ export function Reading() {
                       href={book.repoHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-label text-sm text-on-surface underline underline-offset-4 decoration-outline hover:decoration-on-surface w-fit transition-colors duration-100 ease-out"
+                      className="font-label text-sm text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent w-fit transition-colors duration-100 ease-out"
                     >
                       View JAX implementations ↗
                     </a>
