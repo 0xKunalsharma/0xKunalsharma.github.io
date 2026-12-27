@@ -257,6 +257,18 @@ export const PAPERS: ResearchPaper[] = [
         label: 'Public review',
         href: 'https://apartresearch.com/sprints/projects/bazt-budgeted-agentic-zerotrust-enforcement-against-prompt-contagion-in-llm-agent-swarms-jhirf1t350',
       },
+      {
+        label: 'A. Galasso',
+        href: 'https://github.com/AntGalasso',
+      },
+      {
+        label: 'V. Lanzo',
+        href: 'https://github.com/VittoriaLanzo',
+      },
+      {
+        label: 'R. Fitas',
+        href: 'https://github.com/ricardofitas',
+      },
     ],
   },
   {
@@ -304,6 +316,18 @@ export const PAPERS: ResearchPaper[] = [
         label: 'Public review',
         href: 'https://apartresearch.com/sprints/projects/fewer-recorded-vote-switches-no-net-gain-in-correct-answers-4oqc50md21',
       },
+      {
+        label: 'A. Galasso',
+        href: 'https://github.com/AntGalasso',
+      },
+      {
+        label: 'V. Lanzo',
+        href: 'https://github.com/VittoriaLanzo',
+      },
+      {
+        label: 'R. Fitas',
+        href: 'https://github.com/ricardofitas',
+      },
     ],
   },
   {
@@ -350,6 +374,18 @@ export const PAPERS: ResearchPaper[] = [
       {
         label: 'Public review',
         href: 'https://apartresearch.com/sprints/projects/question-sets-and-answer-keys-reverse-language-model-comparisons-dfxbn8lnii',
+      },
+      {
+        label: 'A. Galasso',
+        href: 'https://github.com/AntGalasso',
+      },
+      {
+        label: 'V. Lanzo',
+        href: 'https://github.com/VittoriaLanzo',
+      },
+      {
+        label: 'R. Fitas',
+        href: 'https://github.com/ricardofitas',
       },
     ],
   },
