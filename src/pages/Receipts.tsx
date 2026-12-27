@@ -23,6 +23,10 @@ export function Receipts() {
     ['$0', 'Kaggle, Colab and Hugging Face free tiers for everything else'],
   ];
 
+  const grants = [
+    ['$1,000', 'AdaptionLabs platform credits from Apart Research sprint participation — the compute behind the swarm experiments and the 1,000-row AFT corpus'],
+  ];
+
   return (
     <div className="min-h-screen bg-surface text-on-surface">
       <header className="border-b border-outline-variant">
@@ -50,7 +54,8 @@ export function Receipts() {
             </h1>
             <p className="font-body text-lg leading-relaxed text-on-surface-variant">
               Every experiment on this site ran either on the machine below or on rented time
-              I can show a bill for. No cluster, no grant, no lab.
+              paid for by someone's grant. No cluster, no lab: two sprint grants and about
+              twenty dollars.
             </p>
           </div>
 
@@ -88,6 +93,26 @@ export function Receipts() {
                 </div>
               ))}
             </dl>
+          </section>
+
+          <section className="border-t border-outline-variant pt-6">
+            <h2 className="font-label text-xs uppercase tracking-wider text-on-surface mb-4">
+              The grants
+            </h2>
+            <dl className="flex flex-col gap-3">
+              {grants.map(([amt, what]) => (
+                <div key={what} className="grid grid-cols-[80px_1fr] gap-4 items-baseline">
+                  <dt className="font-body text-base text-on-surface tabular-nums">{amt}</dt>
+                  <dd className="font-body text-base leading-relaxed text-on-surface-variant">
+                    {what}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-4">
+              Credits, not cash — they buy platform time, not rent. None of this would exist
+              without two Apart Research sprints handing out compute to whoever showed up.
+            </p>
           </section>
 
           <section className="border-t border-outline-variant pt-6">
