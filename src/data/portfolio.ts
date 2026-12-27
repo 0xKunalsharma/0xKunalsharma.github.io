@@ -767,8 +767,20 @@ export const KAGGLE_COMPETITIONS: CompetitionEntry[] = [
       "Authored and submitted evaluation tasks targeting frontier-model failure modes for Google DeepMind's reliability benchmark on Kaggle.",
     track: 'Benchmark · Kaggle',
     period: 'Recent',
-    statusLabel: 'Submitted',
+    statusLabel: 'Entered',
     href: 'https://www.kaggle.com/benchmarks/deepmind/hfe',
+  },
+  {
+    id: 'ai-agent-security',
+    title: 'AI Agent Security — Multi-Step Tool Attacks',
+    summary:
+      'Develop attack algorithms that find reproducible multi-step failures in tool-using AI agents. OpenAI-hosted, $50,000 prize pool, 4,186 teams.',
+    note: 'My weakest finished result and the most instructive one: it is where the tool-use failure modes stopped being abstract.',
+    track: 'Red-Teaming · Kaggle',
+    period: 'Jun–Sep 2026',
+    rank: 2677,
+    teams: 4186,
+    href: 'https://www.kaggle.com/competitions/ai-agent-security-multi-step-tool-attacks',
   },
   {
     id: 'gray-swan-arena',
