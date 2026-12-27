@@ -124,7 +124,7 @@ export const PROFILE = {
   kaggleHandle: 'kunalsharma0x',
   kaggleRole: 'AI Safety Nerd',
   kaggleStats: 'Joined Mar 2026 · 4 competitions · 5 benchmark entries (one benchmark, 4 task pages) · 4 code · 4 discussions · 1 writeup',
-  email: 'neo.kunal.s@proton.me',
+  email: '0xkunal@duck.com',
   affiliation: 'Statistically self-employed · Antarctica (with Tux)',
   headline: 'Life is expensive... like softmax.',
   bio: "I'm Kunal Sharma (@0xKunalsharma), an ML researcher and builder estimating unknown functions just so I can put hats on variables (ŷ, f̂). Currently exploring Mamba-Transformer chimeras, metacognitive benchmarks, and agent compliance.",
