@@ -6,6 +6,7 @@ import { Foundations } from './pages/Foundations.tsx';
 import { Reading } from './pages/Reading.tsx';
 import { Receipts } from './pages/Receipts.tsx';
 import { Projects } from './pages/Projects.tsx';
+import { Work } from './pages/Work.tsx';
 import './index.css';
 
 createRoot(document.getElementById('root')!).render(
@@ -17,6 +18,7 @@ createRoot(document.getElementById('root')!).render(
       <Route path="/reading" element={<Reading />} />
       <Route path="/receipts" element={<Receipts />} />
       <Route path="/projects" element={<Projects />} />
+      <Route path="/work" element={<Work />} />
     </Routes>
   </BrowserRouter>
 );
