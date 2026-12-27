@@ -9,6 +9,21 @@ import { Link } from 'react-router-dom';
 const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
   {
     label: 'Arc I',
+    title: 'Five, and Watching People Build Things',
+    body: (
+      <>
+        Before any of the languages there was television: Discovery Science, History TV18, and
+        Man vs Wild on repeat. Not for the animals — for the procedure. Someone showing you how a
+        thing gets done with whatever happens to be at hand, which at five is pure magic and at
+        twenty-five is the only method I have. Bear Grylls building shelter out of a shoelace and
+        a rock is the same shape as rebuilding ISLR on a laptop with no GPU. It took me twenty
+        years to notice I had been watching one lesson the entire time: the interesting part is
+        never the result, it is the improvisation that produced it.
+      </>
+    ),
+  },
+  {
+    label: 'Arc II',
     title: 'The Turtle',
     body: (
       <>
@@ -20,7 +35,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc II',
+    label: 'Arc III',
     title: 'The Perceptron Footnote',
     body: (
       <>
@@ -34,7 +49,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc III',
+    label: 'Arc IV',
     title: 'The Blogger Sea',
     body: (
       <>
@@ -46,7 +61,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc IV',
+    label: 'Arc V',
     title: 'The Rented Current',
     body: (
       <>
@@ -58,7 +73,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc V',
+    label: 'Arc VI',
     title: 'The Paper Sea',
     body: (
       <>
@@ -70,7 +85,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VI',
+    label: 'Arc VII',
     title: 'The Terminator Tape',
     body: (
       <>
@@ -84,7 +99,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VII',
+    label: 'Arc VIII',
     title: 'November 30th',
     body: (
       <>
@@ -96,7 +111,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc VIII',
+    label: 'Arc IX',
     title: 'The Great AI Era',
     body: (
       <>
@@ -108,7 +123,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc IX',
+    label: 'Arc X',
     title: 'The Rebuild Line',
     body: (
       <>
@@ -122,7 +137,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    label: 'Arc X',
+    label: 'Arc XI',
     title: 'The Audit Arc',
     body: (
       <>
@@ -177,7 +192,7 @@ export function Origin() {
               From Blogger to a laptop with no GPU
             </h1>
             <p className="font-body text-lg leading-relaxed text-on-surface-variant">
-              Ten arcs, in the order they happened. The short version is on the homepage; this
+              Eleven arcs, in the order they happened. The short version is on the homepage; this
               is what does not fit in a paragraph.
             </p>
           </div>
