@@ -57,7 +57,7 @@ const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
 
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('top');
-  const [projectCategory, setProjectCategory] = useState<ProjectCategory>('benchmarks');
+  const [projectCategory, setProjectCategory] = useState<ProjectCategory>('all');
   const [profileOpen, setProfileOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
