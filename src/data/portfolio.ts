@@ -123,7 +123,7 @@ export const PROFILE = {
   pronouns: 'he/him',
   kaggleHandle: 'kunalsharma0x',
   kaggleRole: 'AI Safety Nerd',
-  kaggleStats: 'Joined Mar 2026 · 4 competitions · 5 benchmarks · 4 code · 4 discussions · 1 writeup',
+  kaggleStats: 'Joined Mar 2026 · 4 competitions · 5 benchmark entries (one benchmark, 4 task pages) · 4 code · 4 discussions · 1 writeup',
   email: 'neo.kunal.s@proton.me',
   affiliation: 'Statistically self-employed · Antarctica (with Tux)',
   headline: 'Life is expensive... like softmax.',
