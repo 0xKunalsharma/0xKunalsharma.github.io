@@ -20,6 +20,7 @@ import { RollingCatCursor } from './components/RollingCatCursor';
 import { SearchModal } from './components/SearchModal';
 import { CvPrintModal } from './components/CvPrintModal';
 import { HIDDEN_CAMEOS, HiddenCameo } from './components/HiddenCameo';
+import { HiddenFish } from './components/HiddenFish';
 import { playSfx } from './utils/sfx';
 import {
   CERTIFICATIONS,
@@ -79,6 +80,7 @@ export default function App() {
   });
   const [cameoIndex, setCameoIndex] = useState<number | null>(null);
   const [cameoRevealKey, setCameoRevealKey] = useState(0);
+  const [fishRevealKey, setFishRevealKey] = useState(0);
   const soundEnabledRef = useRef(soundEnabled);
   soundEnabledRef.current = soundEnabled;
 
@@ -193,6 +195,13 @@ export default function App() {
       clearTimer = window.setTimeout(() => {
         buffer = '';
       }, 2500);
+
+      if (buffer.endsWith('gimmefish')) {
+        buffer = '';
+        setFishRevealKey((k) => k + 1);
+        playSfx('chirp', soundEnabledRef.current);
+        return;
+      }
 
       if (keywords.some((word) => buffer.endsWith(word))) {
         buffer = '';
@@ -1176,6 +1185,7 @@ export default function App() {
         onCycle={triggerCameo}
         onClose={() => setCameoIndex(null)}
       />
+      <HiddenFish revealKey={fishRevealKey} onClose={() => setFishRevealKey(0)} />
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
