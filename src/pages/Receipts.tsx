@@ -1,0 +1,126 @@
+import { Link } from 'react-router-dom';
+
+/**
+ * Receipts — the compute ledger.
+ *
+ * Deliberately boring and verifiable: every figure here comes from a bill, a
+ * grant email, or the machine itself. If a number can't be backed by a
+ * screenshot, it doesn't belong on this page.
+ */
+export function Receipts() {
+  const machine = [
+    ['Laptop', 'Dell Latitude 7490 (2019)'],
+    ['CPU', 'Intel Core i5-8350U · 4 cores / 8 threads'],
+    ['Memory', '8 GB (≈7 GiB usable)'],
+    ['GPU', 'Intel UHD 620 — integrated, no CUDA'],
+    ['OS', 'Arch Linux'],
+  ];
+
+  const rented = [
+    ['$25.00', 'Runpod credit granted by the OpenAI Parameter Golf challenge (participant credit request, March 2026)'],
+    ['$20.29', 'Spent 2026-03-27 on GPU cloud — roughly an hour of 8×H100-class time'],
+    ['$0.15', 'Two earlier sessions on the same grant'],
+    ['$0', 'Kaggle, Colab and Hugging Face free tiers for everything else'],
+  ];
+
+  return (
+    <div className="min-h-screen bg-surface text-on-surface">
+      <header className="border-b border-outline-variant">
+        <div className="max-w-5xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between">
+          <Link
+            to="/"
+            className="font-label text-sm text-on-surface-variant hover:text-on-surface transition-colors"
+          >
+            ← Back
+          </Link>
+          <span className="font-label text-xs uppercase tracking-wider text-on-surface-variant">
+            Receipts
+          </span>
+        </div>
+      </header>
+
+      <main className="max-w-3xl mx-auto px-4 sm:px-8 py-12">
+        <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-4">
+            <span className="font-label text-xs uppercase tracking-wider text-on-surface-variant">
+              Compute Ledger
+            </span>
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-on-surface">
+              What this cost
+            </h1>
+            <p className="font-body text-lg leading-relaxed text-on-surface-variant">
+              Every experiment on this site ran either on the machine below or on rented time
+              I can show a bill for. No cluster, no grant, no lab.
+            </p>
+          </div>
+
+          <section className="border-t border-outline-variant pt-6">
+            <h2 className="font-label text-xs uppercase tracking-wider text-on-surface mb-4">
+              The machine
+            </h2>
+            <dl className="flex flex-col gap-3">
+              {machine.map(([k, v]) => (
+                <div key={k} className="grid grid-cols-[110px_1fr] gap-4 items-baseline">
+                  <dt className="font-label text-xs uppercase tracking-wider text-on-surface-variant">
+                    {k}
+                  </dt>
+                  <dd className="font-body text-base text-on-surface tabular-nums">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-4">
+              CPU-only. Anything that needed a GPU was rented, borrowed from a free tier, or
+              ran small enough not to need one.
+            </p>
+          </section>
+
+          <section className="border-t border-outline-variant pt-6">
+            <h2 className="font-label text-xs uppercase tracking-wider text-on-surface mb-4">
+              The rented time
+            </h2>
+            <dl className="flex flex-col gap-3">
+              {rented.map(([amt, what]) => (
+                <div key={what} className="grid grid-cols-[80px_1fr] gap-4 items-baseline">
+                  <dt className="font-body text-base text-on-surface tabular-nums">{amt}</dt>
+                  <dd className="font-body text-base leading-relaxed text-on-surface-variant">
+                    {what}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
+          <section className="border-t border-outline-variant pt-6">
+            <h2 className="font-label text-xs uppercase tracking-wider text-on-surface mb-4">
+              What the money bought
+            </h2>
+            <p className="font-body text-base leading-relaxed text-on-surface-variant">
+              One reproduction attempt of the then-SOTA 2048-context record in the Parameter Golf
+              challenge. The attempt is worth describing plainly: the submitted files were the
+              challenge&apos;s own reference record rather than my run&apos;s output, the pull request
+              was unmerged and has since been closed, and the log from the rented run was not
+              kept. Half a result and a whole lesson, for twenty dollars of someone else&apos;s
+              grant money.
+            </p>
+          </section>
+
+          <section className="border-t border-outline-variant pt-6">
+            <h2 className="font-label text-xs uppercase tracking-wider text-on-surface mb-4">
+              Out of pocket
+            </h2>
+            <p className="font-body text-lg leading-relaxed text-on-surface">
+              About <span className="tabular-nums">$20</span> — and not my $20.
+            </p>
+            <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-3">
+              If a number here matters to you, ask for the screenshot. I keep them.
+            </p>
+          </section>
+
+          <p className="font-label text-xs uppercase tracking-wider text-on-surface-variant border-t border-outline-variant pt-6">
+            Last verified 2026-12-27
+          </p>
+        </div>
+      </main>
+    </div>
+  );
+}

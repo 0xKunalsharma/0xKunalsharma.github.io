@@ -36,7 +36,7 @@ import {
   RESEARCH_SUMMARY,
 } from './data/portfolio';
 
-type SectionId = 'top' | 'papers' | 'projects' | 'work' | 'foundations' | 'reading';
+type SectionId = 'top' | 'papers' | 'projects' | 'work' | 'foundations' | 'reading' | 'receipts';
 
 const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
   { id: 'top', label: 'Home', href: '#top' },
@@ -45,6 +45,7 @@ const NAV_ITEMS: { id: SectionId; label: string; href: string }[] = [
   { id: 'work', label: 'Work', href: '#work' },
   { id: 'foundations', label: 'Classics', href: '/foundations' },
   { id: 'reading', label: 'Reading', href: '/reading' },
+  { id: 'receipts', label: 'Receipts', href: '/receipts' },
 ];
 
 const PROJECT_FILTERS: { id: ProjectCategory; label: string }[] = [
@@ -531,6 +532,12 @@ export default function App() {
             aria-labelledby="papers-heading"
             className="md:border-l md:border-on-surface md:pl-8 flex flex-col gap-6 max-w-prose scroll-mt-8"
           >
+            <p className="font-body text-sm leading-relaxed text-on-surface-variant">
+              Status labels are literal: <em>sprint report</em> means Apart Research participant
+              work with posted reviews, not a peer-reviewed publication; <em>pre-registered</em>{' '}
+              means the decision gates were committed before any run, and the deposit says how
+              many runs exist.
+            </p>
             <ol className="flex flex-col gap-6">
               {PAPERS.map((paper) => (
                 <li
