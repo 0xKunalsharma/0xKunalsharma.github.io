@@ -16,7 +16,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         were the ones about procedure: How It&apos;s Made, MythBusters, Man vs Wild. How an object
         gets manufactured, how a myth gets tested, how a shelter gets built out of a shoelace and
         a rock. Not spectacle — method. Bear Grylls with a rock is the same shape as rebuilding
-        ISLR on a laptop with no GPU, and it took me twenty years to notice I had been watching
+        ISLR on a laptop with no GPU, and it took me fourteen years to notice I had been watching
         one lesson the whole time: the interesting part is never the result, it is the
         improvisation that produced it. I also remember black holes being explained to me and
         asking whether you become a Cheeto if you fall in, which is still roughly my level of
@@ -47,8 +47,9 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         Minsky wrote <em>Perceptrons</em> in 1969 — the book that showed a single-layer perceptron
         cannot represent XOR, and which is usually blamed for the first AI winter. So my first
         programming language and the first honest statement of what neural networks could not do
-        came from the same man, thirty years apart, and I found that out by accident. It is still
-        the best lesson I have had about reading the primary source instead of the summary.
+        came from the same man, two years apart — and I found that out by accident, decades
+        later. It is still the best lesson I have had about reading the primary source instead of
+        the summary.
       </>
     ),
   },
