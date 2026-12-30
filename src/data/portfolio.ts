@@ -363,6 +363,10 @@ export const PAPERS: ResearchPaper[] = [
           heading: 'Review & Response',
           body: 'Public reviewer feedback, AI x Epistemics Research Sprint (2026-11-16). Credited: two audits every benchmark user should know how to run, both of which find real errors — the daily-double-column comparison and the adapter that scores option B correct on every question. Accepted: prevalence is not established, because the ScienceQA comparison set was selected after the LaVIN entry was spotted, so four-of-twenty reversals is not a pre-registered estimate; the headline comparison also rests on published best-of-ten-prompt scores rather than LaVIN-7B per-question responses. Open items: a WinoGrande rerun with retries to tighten the missing-response bounds, notifying the leaderboard and adapter maintainers, and reporting whether those entries are corrected. Reviews are not peer review: Apart Research states that sprint projects are early-stage participant work, not Apart Research publications.',
         },
+        {
+          heading: 'Upstream fix',
+          body: 'Filed against the ScienceQA leaderboard itself (Dec 2026): 26 of 109 rows reported subset scores as all-question averages. Maintainers updated the leaderboard and README within 3 days (github.com/lupantech/ScienceQA/issues/24).',
+        },
       ],
     },
     links: [
