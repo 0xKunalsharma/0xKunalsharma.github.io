@@ -365,7 +365,7 @@ export const PAPERS: ResearchPaper[] = [
         },
         {
           heading: 'Upstream fix',
-          body: 'Filed against the ScienceQA leaderboard itself (Dec 2026): 26 of 109 rows reported subset scores as all-question averages. Maintainers updated the leaderboard and README within 3 days (github.com/lupantech/ScienceQA/issues/24).',
+          body: 'Filed against the ScienceQA leaderboard itself (issue #24, opened 2026-12-27): 26 of 109 rows reported subset scores as all-question averages, so the GPT-3 vs LaVIN-7B row compared a 4,241-question score against a 2,017-image-question score. The maintainers accepted it and updated the leaderboard within three days. Checked after the fix: LaVIN-7B\'s 75.11 now sits in the IMG column with no Avg, and only 3 of those 26 rows still carry no domain cells.',
         },
       ],
     },
