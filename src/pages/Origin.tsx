@@ -83,13 +83,15 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
     body: (
       <>
         Databases and desktop publishing at the same time, which in hindsight is one skill seen
-        from two ends: schemas in OpenOffice Base on one side, GIMP, Scribus, Photoshop and
-        InDesign on the other. Rendering the same content as a row, a page and a print file
-        teaches you more about abstraction than most lectures. The first real deadline was a
-        newspaper — three years of laying out pages for a small family-run paper, which is where I
-        learned that a print run does not care how elegant your file structure is. It is also
-        where I learned to work to someone else&apos;s spec and someone else&apos;s schedule, both of
-        which turned out to be more useful later than the software was.
+        from two ends: schemas in OpenOffice Base on one side, page layout on the other. InDesign,
+        Photoshop and CorelDRAW, all of it on Windows, learned well enough to be fast — and then I
+        wiped the disk and moved to Linux, which took most of that muscle memory with it. Scribus
+        is what I use now; the rest would need re-learning. Rendering the same content as a row, a
+        page and a print file still teaches you more about abstraction than most lectures, and the
+        first real deadline was a newspaper: three years laying out pages for a small family-run
+        paper, where a print run does not care how elegant your file structure is, and where
+        working to someone else&apos;s spec and someone else&apos;s schedule turned out to be more useful
+        later than the software was.
       </>
     ),
   },
