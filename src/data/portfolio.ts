@@ -971,8 +971,8 @@ export const EXPERIENCE: ExperienceEntry[] = [
     period: 'Jun 2024–',
     title: 'Independent AI Evaluation & Red Teaming',
     summary:
-      'Freelance contract work in LLM post-training, red-teaming and multimodal annotation for frontier labs and evaluation platforms — RLHF, SFT, RLVR, rejection sampling, custom evaluation rubrics, adversarial testing, and computer-vision labelling (bounding boxes and OTS).',
-    meta: 'Freelance · Independent · client names under NDA',
+      'Freelance contract work for frontier labs and evaluation platforms, starting on multimodal annotation and prompt work before moving into rubric design, adversarial testing and post-training data — RLHF, SFT, RLVR, rejection sampling, custom evaluation rubrics, and computer-vision labelling (bounding boxes and OTS).',
+    meta: 'Freelance · Independent · platforms named above, labs under NDA',
   },
 ];
 
