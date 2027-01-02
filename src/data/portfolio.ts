@@ -966,6 +966,14 @@ export const EXPERIENCE: ExperienceEntry[] = [
       'Contract post-training and eval work spanning RLHF, SFT, RLVR, multi-hop research prompts, custom benchmark environments, and frontier-model red-teaming.',
     meta: 'Contract · Remote',
   },
+  {
+    id: 'freelance-evals',
+    period: 'Jun 2024–',
+    title: 'Independent AI Evaluation & Red Teaming',
+    summary:
+      'Freelance contract work in LLM post-training, red-teaming and multimodal annotation for frontier labs and evaluation platforms — RLHF, SFT, RLVR, rejection sampling, custom evaluation rubrics, adversarial testing, and computer-vision labelling (bounding boxes and OTS).',
+    meta: 'Freelance · Independent · client names under NDA',
+  },
 ];
 
 export const HUGGING_FACE_ARTIFACTS: HuggingFaceArtifact[] = [
