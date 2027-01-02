@@ -85,7 +85,11 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         Databases and desktop publishing at the same time, which in hindsight is one skill seen
         from two ends: schemas in OpenOffice Base on one side, GIMP, Scribus, Photoshop and
         InDesign on the other. Rendering the same content as a row, a page and a print file
-        teaches you more about abstraction than most lectures.
+        teaches you more about abstraction than most lectures. The first real deadline was a
+        newspaper — three years of laying out pages for a small family-run paper, which is where I
+        learned that a print run does not care how elegant your file structure is. It is also
+        where I learned to work to someone else&apos;s spec and someone else&apos;s schedule, both of
+        which turned out to be more useful later than the software was.
       </>
     ),
   },
