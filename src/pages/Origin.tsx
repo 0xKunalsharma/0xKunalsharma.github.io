@@ -88,10 +88,10 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         wiped the disk and moved to Linux, which took most of that muscle memory with it. Scribus
         is what I use now; the rest would need re-learning. Rendering the same content as a row, a
         page and a print file still teaches you more about abstraction than most lectures, and the
-        first real deadline was a newspaper: three years laying out pages for a small family-run
-        paper, where a print run does not care how elegant your file structure is, and where
-        working to someone else&apos;s spec and someone else&apos;s schedule turned out to be more useful
-        later than the software was.
+        first real deadline was a newspaper: three years laying out pages on a print schedule,
+        where a print run does not care how elegant your file structure is, and where working to
+        someone else&apos;s spec and someone else&apos;s schedule turned out to be more useful later than
+        the software was.
       </>
     ),
   },
