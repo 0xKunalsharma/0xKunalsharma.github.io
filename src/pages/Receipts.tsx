@@ -138,6 +138,31 @@ export function Receipts() {
 
           <section className="border-t border-outline-variant pt-6">
             <h2 className="font-label text-xs uppercase tracking-wider text-on-surface mb-4">
+              What came back
+            </h2>
+            <p className="font-body text-base leading-relaxed text-on-surface-variant">
+              <span className="tabular-nums">1</span> correction accepted upstream — the ScienceQA
+              leaderboard, December 2026. 26 of its 109 rows reported subset scores as all-question
+              averages, so a full-test score sat in the same column as an image-only one; the
+              maintainers changed the table within three days of the issue and moved the image
+              results into their own column.{' '}
+              <a
+                href="https://github.com/lupantech/ScienceQA/issues/24"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-on-surface underline underline-offset-4 decoration-outline hover:decoration-accent transition-colors duration-100 ease-out"
+              >
+                issue #24 ↗
+              </a>
+            </p>
+            <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-3">
+              One is not a record. It is, however, the only entry here that cost nothing but a
+              careful read, and the only one where someone else had to change something.
+            </p>
+          </section>
+
+          <section className="border-t border-outline-variant pt-6">
+            <h2 className="font-label text-xs uppercase tracking-wider text-on-surface mb-4">
               Out of pocket
             </h2>
             <p className="font-body text-lg leading-relaxed text-on-surface">
