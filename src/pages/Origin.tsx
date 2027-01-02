@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Spoiler } from '../components/Spoiler.tsx';
 
 /**
  * Origin — the long version, told in arcs.
@@ -20,9 +21,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         one lesson the whole time: the interesting part is never the result, it is the
         improvisation that produced it. I also remember black holes being explained to me and
         asking whether you become a Cheeto if you fall in, which is still roughly my level of
-        cosmological precision. The career plan at that age was Diglett: after Pokémon I was
-        convinced the ideal life was sleeping underground with only a head showing and nobody
-        asking follow-up questions. The plan has not been fully abandoned.
+        cosmological precision. <Spoiler hint="lore">The career plan at that age was Diglett: after Pokémon I was convinced the ideal life was sleeping underground with only a head showing and nobody asking follow-up questions. The plan has not been fully abandoned.</Spoiler>
       </>
     ),
   },
@@ -103,8 +102,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         picture: the danger as a machine that decides to hate us. I carried it for years, because
         it is a great story and it flatters the viewer — the enemy is someone, and it wants
         something from you. The real version is duller and worse. It does not hate you; it has an
-        objective, and you are in the way. Most of what I have read since is an argument with
-        fourteen-year-old me.
+        objective, and you are in the way. <Spoiler hint="lore">Most of what I have read since is an argument with fourteen-year-old me.</Spoiler>
       </>
     ),
   },
@@ -121,9 +119,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         nothing was graded, which is presumably why it stuck. The only two books I remember
         attempting were Hawking&apos;s <em>Black Holes and Baby Universes</em> at fifteen —
         interesting concepts, understanding them another matter entirely — and a Benjamin Franklin
-        biography a friend borrowed and returned to the library without me. The lesson I took from
-        Franklin, who spent the revolution being undermined by his loyalist son William, was never
-        have children.
+        biography a friend borrowed and returned to the library without me. <Spoiler hint="lore">The lesson I took from Franklin, who spent the revolution being undermined by his loyalist son William, was never have children.</Spoiler>
       </>
     ),
   },
