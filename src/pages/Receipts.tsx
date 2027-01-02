@@ -156,8 +156,8 @@ export function Receipts() {
               </a>
             </p>
             <p className="font-body text-sm leading-relaxed text-on-surface-variant mt-3">
-              One is not a record. It is, however, the only entry here that cost nothing but a
-              careful read, and the only one where someone else had to change something.
+              One correction, accepted by the maintainers. It is the only entry on this page that
+              cost nothing but time.
             </p>
           </section>
 

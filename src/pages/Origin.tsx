@@ -160,8 +160,7 @@ const ARCS: { label: string; title: string; body: React.ReactNode }[] = [
         Szepesvári&apos;s Q-learning, a gridworld, a transformer and a tokenizer from raw arrays.
         Then weekend sprints — forty-eight hours, a fixed track question, people I had never met —
         which is where the first three reports came from, and where a public reviewer told me my
-        headline comparison did not establish the effect. It did not. That sentence lives in the
-        deposit now, next to the number it kills.
+        headline comparison did not establish the effect. It did not. That sentence is in the deposit now, next to the number.
       </>
     ),
   },
